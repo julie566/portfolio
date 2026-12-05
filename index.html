@@ -67,9 +67,13 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .cap .d{color:var(--muted)}
 .cap .meta{font-size:15px;color:var(--muted);margin-top:8px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 .cap .meta a{color:var(--ink);text-underline-offset:4px;font-weight:700}
-.nb{width:48px;height:48px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);cursor:pointer;display:grid;place-items:center;transition:transform .2s var(--ease),opacity .2s}
-.nb:hover{transform:scale(1.08)}
-.nb:disabled{opacity:.22;cursor:default;transform:none}
+.nb{width:48px;height:48px;border-radius:8px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:opacity .2s}
+.nb svg{transition:translate .25s var(--ease),scale .12s ease}
+.nb:hover svg{translate:3px 0}
+.nb.l:hover svg{translate:-3px 0}
+.nb:active svg{scale:.86}
+.nb:disabled{opacity:.22;cursor:default}
+.nb:disabled svg{translate:none;scale:none}
 
 /* tiho hero: the input line as in the app, and the voice sheet */
 .tg{--a-ink:#1f2023;--a-mute:#74746f;--a-soft:#f1f0ec;--a-ai:#e9e7fb;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:.9em;width:26em;max-width:100%;margin:0 auto;padding:1.6em 0 .4em;min-height:15em;font-family:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;line-height:1.35;text-align:left}
@@ -117,8 +121,8 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .tw{display:flex;align-items:center;justify-content:center;gap:7%;padding:0 6%}
 .tw .tg{flex:none;width:22em;margin:0;font-size:calc(var(--th) / 30)}
 .tphone{position:relative;flex:none;height:86%;aspect-ratio:600/1301;border:calc(var(--th) / 70) solid #111;border-radius:calc(var(--th) / 14);overflow:hidden;background:#111;box-shadow:0 14px 30px rgba(0,0,0,.35)}
-/* prev and next, after the arrows on New York subway signs */
-.nb svg{width:26px;height:26px;display:block}
+/* prev and next: bare arrows, after New York subway signs */
+.nb svg{width:34px;height:34px;display:block}
 .nb.l svg{transform:scaleX(-1)}
 
 /* footer: time on the left (maria), pill tabs in the middle (thano) */
@@ -163,7 +167,7 @@ dialog[open]{animation:pop .42s var(--ease)}
   .foot .t{display:none}.tabs{justify-self:start}
   .fan img{width:110px}.fan{height:180px}
 }
-@media (prefers-reduced-motion:reduce){.sq,dialog[open]{animation:none}.tile,.win img,.ptr,.fan img{transition:none}.ptr{display:none}}
+@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq,dialog[open]{animation:none}.tile,.win img,.ptr,.fan img{transition:none}.ptr{display:none}}
 </style>
 </head>
 <body>

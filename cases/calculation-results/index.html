@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<!--
+  Case study page. One file: markup, styles, script. Images live in ./img.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculation results case study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: section navigation fixed on the left, one reading column, figures on tinted plates that run wider. */
+:root{
+  /* Swiss-style neutrals: warm paper instead of pure white, charcoal instead of pure black.
+     Every text pair below is at least 4.5:1 (WCAG AA). */
+  --paper:#faf8f3;
+  --tint:#f0ede5;          /* plate behind every figure */
+  --ink:#0b1f4b;           /* navy: headings, the one filled block */
+  --text:#2a3350;
+  --muted:#5c657c;
+  --faint:#666e84;         /* inactive nav item */
+  --line:rgba(11,31,75,.13);
+  --block:#0b1f4b;
+  --on-block:#faf8f3;
+  --on-block-muted:#c5cbda;
+  --signal:#2748c9;        /* focus, active nav item */
+  --rrp:#6d28d9;  --rrp-bg:#efe9fb;
+  --rsa:#1d4ed8;  --rsa-bg:#e4eafb;
+  --man:#b83d0b;  --man-bg:#f8e8dc;
+  --font-display:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;
+  --font-body:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;
+  --col:700px;
+  --ease:cubic-bezier(.4,0,.2,1);
+  --i-check:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.17 4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+  --paper:#18191b; --tint:#222326; --ink:#f1ede4; --text:#d3cfc6; --muted:#a5a29a; --faint:#96938c;
+  --line:rgba(241,237,228,.14); --block:#2b2d31; --on-block:#f1ede4; --on-block-muted:#bdb9b0;
+  --signal:#9db7ff;
+  --rrp:#c9bbff; --rrp-bg:#2c2545; --rsa:#9db7ff; --rsa-bg:#1f2b4a; --man:#ffad7d; --man-bg:#42281b;
+  color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#18191b; --tint:#222326; --ink:#f1ede4; --text:#d3cfc6; --muted:#a5a29a; --faint:#96938c;
+  --line:rgba(241,237,228,.14); --block:#2b2d31; --on-block:#f1ede4; --on-block-muted:#bdb9b0;
+  --signal:#9db7ff;
+  --rrp:#c9bbff; --rrp-bg:#2c2545; --rsa:#9db7ff; --rsa-bg:#1f2b4a; --man:#ffad7d; --man-bg:#42281b;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--text);font-family:var(--font-body);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased;transition:background-color .3s var(--ease),color .3s var(--ease)}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--font-display);color:var(--ink);text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,4.6vw,52px);line-height:1.05;letter-spacing:-.035em;font-weight:700}
+h2{font-size:clamp(25px,3.2vw,34px);line-height:1.12;letter-spacing:-.028em;font-weight:700}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+p{margin:0;text-wrap:pretty}
+.num{font-variant-numeric:tabular-nums}
+
+/* ---------- frame: top bar, then section nav on the left (plain text list, current item in accent) ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1400px;margin-inline:auto;padding:16px 24px 0;font-size:15px}
+.crumb{display:flex;gap:8px;align-items:center;color:var(--faint)}
+.crumb a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--faint);transition:color .2s var(--ease)}
+.crumb a:hover{color:var(--ink)}
+.crumb svg{width:16px;height:16px}.crumb .chev{width:14px;height:14px}
+.crumb b{color:var(--ink);font-weight:400}
+.shell{display:grid;grid-template-columns:204px minmax(0,1fr);max-width:1400px;margin-inline:auto}
+.side{position:sticky;top:0;align-self:start;padding:min(200px,24vh) 0 24px 24px}
+.rail{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.rail a{font-size:15px;line-height:1;color:var(--faint);text-decoration:none;transition:color .2s var(--ease)}
+.rail a:hover,.rail a[aria-current="true"]{color:var(--signal)}
+.content{min-width:0;padding:22px clamp(20px,4vw,56px) 0 clamp(20px,3vw,44px)}
+.wrap{max-width:var(--col)}
+.wide{max-width:1040px}
+.icon-btn{appearance:none;border:1px solid var(--line);background:transparent;color:var(--ink);width:38px;height:38px;flex:0 0 auto;border-radius:999px;display:grid;place-items:center;cursor:pointer;transition:background-color .2s var(--ease),transform .1s ease-out}
+.icon-btn:hover{background:var(--tint)}
+.icon-btn:active{transform:scale(.92)}
+.icon-btn svg{width:20px;height:20px}
+.ulink{text-decoration:none;position:relative;color:var(--muted);transition:color .15s ease-out}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.ulink:hover{color:var(--ink)}
+.ulink:hover::after{transform:scaleX(1)}
+
+
+/* ---------- figures ---------- */
+.plate{background:var(--tint);border-radius:18px;overflow:hidden;position:relative}
+.plate.pad{padding:clamp(12px,2.6vw,32px)}
+.plate.pad img{border-radius:10px;box-shadow:0 1px 2px rgba(11,31,75,.06),0 18px 40px -18px rgba(11,31,75,.28)}
+.plate img{transition:opacity .6s var(--ease),filter .6s var(--ease),transform .6s var(--ease)}
+.js .plate.pending img{opacity:0;filter:blur(8px);transform:scale(.985)}
+.js .plate.pending{animation:pulse 2s var(--ease) infinite}
+@keyframes pulse{50%{opacity:.6}}
+figure{margin:0;display:grid;gap:10px}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted)}
+figcaption b{color:var(--ink);font-weight:500}
+/* animated walkthrough: three real states of the screen, a cursor moves and clicks between them */
+.stage{position:relative;display:grid;border-radius:10px;box-shadow:0 1px 2px rgba(11,31,75,.06),0 18px 40px -18px rgba(11,31,75,.28)}
+.plate .stage img{grid-area:1/1;width:100%;opacity:0;box-shadow:none;transition:opacity .35s var(--ease)}
+.plate .stage img.on{opacity:1}
+.cursor{position:absolute;left:var(--x,86%);top:var(--y,62%);width:2.3%;min-width:15px;z-index:2;pointer-events:none;opacity:0;transition:left .95s cubic-bezier(.5,0,.15,1),top .95s cubic-bezier(.5,0,.15,1),opacity .3s var(--ease);filter:drop-shadow(0 2px 3px rgba(0,0,0,.28))}
+.cursor svg{display:block;width:100%;height:auto;transform:translate(-16%,-8%)}
+.stage.playing .cursor{opacity:1}
+.cursor i{position:absolute;left:0;top:0;width:260%;aspect-ratio:1;margin:-130% 0 0 -130%;border-radius:50%;background:var(--signal);opacity:0;transform:scale(.2)}
+.cursor.tap i{animation:tap .5s var(--ease)}
+@keyframes tap{0%{opacity:.45;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
+.stage-cap{transition:opacity .25s var(--ease)}
+.stage-cap.swap{opacity:0}
+.scrollx{overflow-x:auto;scrollbar-width:thin}
+.scrollx img{max-width:none;width:max(100%,1700px)}
+.title{padding:40px 0 0;display:grid;gap:28px}
+.js h1 .w{display:inline-block;animation:word .55s var(--ease) both}
+.js h1.done .w{animation:none}
+@keyframes word{from{opacity:0;filter:blur(4px);transform:translateY(.18em)}to{opacity:1;filter:none;transform:none}}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;font-size:15px;line-height:1.45;margin:0}
+.meta dt{color:var(--muted)}
+.meta dd{margin:0;color:var(--ink)}
+.meta div{display:grid;gap:2px;align-content:start}
+
+.outcome{margin-top:40px;background:var(--block);color:var(--on-block);border-radius:18px;padding:clamp(22px,4vw,32px);display:grid;gap:20px}
+.outcome h2{color:var(--on-block-muted);font-size:15px;letter-spacing:0;font-weight:500}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kpi{display:grid;gap:6px;align-content:start}
+.kpi .v{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.kpi .v s{font-size:.45em;font-weight:500;color:var(--on-block-muted);letter-spacing:0}
+.kpi p{font-size:14.5px;line-height:1.4;color:var(--on-block-muted)}
+.outcome .note{font-size:13.5px;color:var(--on-block-muted)}
+
+/* ---------- sections ---------- */
+main{padding-bottom:40px}
+section{padding-top:clamp(64px,9vw,108px);scroll-margin-top:8px}
+.sec{display:grid;gap:18px}
+.label{font-size:15px;color:var(--muted)}
+.sec>p,.sec li{max-width:60ch}
+.sec ul{margin:0;padding-left:1.1em;display:grid;gap:8px}
+.sec strong{color:var(--ink);font-weight:700}
+.fig{margin-top:14px}
+.hint{font-size:14px;color:var(--muted)}
+.js [data-reveal].pending{opacity:0;filter:blur(5px);transform:translateY(14px)}
+[data-reveal]{transition:opacity .55s var(--ease),filter .55s var(--ease),transform .55s var(--ease);transition-delay:var(--d,0ms)}
+
+/* live demo: pick a price */
+.demo{background:var(--tint);border-radius:18px;padding:clamp(14px,2.6vw,24px);display:grid;gap:8px;margin-top:6px}
+.demo-row{display:grid;grid-template-columns:minmax(0,1.1fr) repeat(3,minmax(0,1fr));gap:8px;align-items:center}
+.demo-head{font-size:12.5px;line-height:1.25;color:var(--muted);padding-bottom:2px}
+.demo-head span{display:grid;gap:1px;text-align:right;padding-right:12px}
+.demo-head b{font-size:12px;letter-spacing:.05em}
+.demo-head .rrp b{color:var(--rrp)} .demo-head .rsa b{color:var(--rsa)} .demo-head .man b{color:var(--man)}
+.demo-name{font-size:15px;color:var(--ink);font-weight:500;min-width:0}
+.cell{appearance:none;border:0;background:var(--paper);color:var(--muted);border-radius:10px;padding:11px 12px;font-size:14.5px;text-align:right;font-variant-numeric:tabular-nums;cursor:pointer;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis;transition:background-color .3s var(--ease),color .3s var(--ease),transform .12s ease-out}
+.cell:hover{color:var(--ink)}
+.cell:active{transform:scale(.96)}
+.cell[aria-pressed="true"]{font-weight:700}
+.cell[aria-pressed="true"]::before{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:.3em;vertical-align:-.22em;background:currentColor;-webkit-mask:var(--i-check) center/contain no-repeat;mask:var(--i-check) center/contain no-repeat}
+.cell.rrp[aria-pressed="true"]{background:var(--rrp-bg);color:var(--rrp)}
+.cell.rsa[aria-pressed="true"]{background:var(--rsa-bg);color:var(--rsa)}
+.cell.man[aria-pressed="true"]{background:var(--man-bg);color:var(--man)}
+.cell.pop{animation:pop .45s var(--ease)}
+@keyframes pop{0%{transform:scale(.9)}55%{transform:scale(1.05)}100%{transform:none}}
+.demo-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px;padding:6px 12px 0 0}
+.demo-total>span{font-size:14px;color:var(--muted)}
+.demo-total b{font-family:var(--font-display);font-size:clamp(24px,3.4vw,32px);letter-spacing:-.03em;color:var(--ink);line-height:1}
+
+blockquote{margin:6px 0 0;padding:0 0 0 20px;border-left:2px solid var(--ink);font-family:var(--font-display);font-size:clamp(21px,2.8vw,27px);line-height:1.25;letter-spacing:-.02em;color:var(--ink);max-width:26ch}
+blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;color:var(--muted);margin-top:10px}
+
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:6px}
+.facts div{padding:6px 0;display:grid;gap:4px;align-content:start}
+.facts b{font-family:var(--font-display);font-size:34px;line-height:1;letter-spacing:-.03em;color:var(--ink);font-weight:700}
+.facts span{font-size:14.5px;line-height:1.35;color:var(--muted)}
+
+.steps{list-style:none;margin:0;padding:0;display:grid;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:44px 1fr;gap:4px 0;padding:12px 0;max-width:none}
+.steps li::before{content:counter(s,decimal-leading-zero);font-size:14px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:4px}
+.steps h3,.steps p{grid-column:2}
+.steps p{font-size:16px;color:var(--muted);max-width:56ch}
+
+.goal{font-family:var(--font-display);font-size:clamp(23px,3.2vw,32px);line-height:1.16;letter-spacing:-.025em;font-weight:700;color:var(--ink);text-wrap:balance;padding:8px 0 0;margin-top:8px;max-width:none!important}
+
+/* rejected options: hover a line, see the sketch */
+.opts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start;margin-top:18px}
+.opt-list li{cursor:default;transition:opacity .25s var(--ease)}
+.opt-list li h3,.opt-list li p{transition:color .25s var(--ease)}
+.opt-list li:not(.on) h3{color:var(--muted)}
+.opt-list li:not(.on) p{color:var(--faint)}
+.opt-list li:focus-visible{outline-offset:-2px}
+.opt-hint{display:flex;align-items:center;gap:8px;margin-top:14px}
+.opt-hint svg{width:18px;height:18px;flex:0 0 auto}
+.h-tap{display:none}
+@media (hover:none){.h-hover{display:none}.h-tap{display:inline}}
+.opt-view{display:grid}
+.sk{grid-area:1/1;background:var(--paper);border-radius:10px;padding:16px 18px 18px;font-size:13px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums;opacity:0;transform:translateY(8px) scale(.985);transition:opacity .3s var(--ease),transform .3s var(--ease);pointer-events:none;box-shadow:0 1px 2px rgba(11,31,75,.06),0 14px 30px -18px rgba(11,31,75,.28)}
+.sk.on{opacity:1;transform:none}
+.sk-bar{display:flex;justify-content:space-between;align-items:center;padding-bottom:12px}
+.sk-bar span{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.sk-title{font-family:var(--font-display);font-weight:700;font-size:18px;padding-bottom:10px}
+.sk-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding-bottom:12px}
+.sk-tiles div{background:var(--tint);border-radius:8px;padding:10px;display:grid;gap:3px;min-width:0}
+.sk i{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em}
+.c-rrp{color:var(--rrp)} .c-rsa{color:var(--rsa)} .c-man{color:var(--man)}
+.sk-row{position:relative;display:grid;grid-template-columns:1fr auto;gap:10px;padding:8px 0}
+.sk-row.g4{grid-template-columns:1.1fr repeat(3,1fr)} .sk-row.g3{grid-template-columns:1.2fr 1fr 1fr}
+.sk-row span+span{text-align:right}
+.sk-row.g3 span:nth-child(2){text-align:left}
+.sk-h{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.sk-sel{display:inline-flex;align-items:center;gap:2px;font-style:normal;font-weight:700;font-size:12px;background:var(--tint);border-radius:6px;padding:2px 4px 2px 8px}
+.sk .ic{width:16px;height:16px;flex:0 0 auto}
+.sk-back{display:inline-flex;align-items:center;gap:6px}
+.sk-menu{position:absolute;left:38%;top:100%;z-index:1;width:54%;background:var(--paper);border-radius:8px;padding:4px;box-shadow:0 0 0 1px rgba(11,31,75,.06),0 10px 24px -10px rgba(11,31,75,.35)}
+.sk-menu div{display:flex;justify-content:space-between;gap:8px;padding:6px 8px;border-radius:6px}
+.sk-menu .cur{background:var(--tint)}
+.sk-row.open{margin-bottom:96px}
+.sk-note{margin-top:14px;font-size:12.5px;color:var(--muted)}
+
+/* result bars */
+.bars{display:grid;gap:0;margin-top:6px}
+.bar-row{display:grid;gap:8px;padding:16px 0;border-top:1px solid var(--line)}
+.bar-row>p{font-size:16px;color:var(--ink);font-weight:500}
+.bar{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--muted)}
+.bar i{font-style:normal;flex:0 0 52px}
+.bar>span{flex:0 0 calc(var(--w) * .58%);height:12px;border-radius:6px;background:var(--line);transform-origin:left;transition:transform 1s var(--ease) .15s}
+.bar.after>span{background:var(--ink)}
+.bar b{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:500;white-space:nowrap}
+.bar.after b{color:var(--ink);font-weight:700}
+.js .pending .bar>span{transform:scaleX(0)}
+
+/* before / after: drag to compare */
+.cmp{position:relative;display:grid;--pos:50%;border-radius:10px;touch-action:pan-y}
+.cmp>img,.cmp-before img{grid-area:1/1;width:100%}
+.cmp-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.cmp-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:var(--block);pointer-events:none}
+.cmp-line::after{content:"";position:absolute;top:50%;left:50%;width:38px;height:38px;margin:-19px 0 0 -19px;border-radius:50%;background:var(--block) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4z'/%3E%3C/svg%3E") center/20px no-repeat;box-shadow:0 4px 14px rgba(11,31,75,.35)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.cmp input:focus-visible+.cmp-line::after{outline:2px solid var(--signal);outline-offset:3px}
+.cmp-tag{position:absolute;top:10px;padding:4px 10px;border-radius:999px;background:var(--block);color:var(--on-block);font-size:12.5px;pointer-events:none}
+.cmp-tag.l{left:10px} .cmp-tag.r{right:10px}
+
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.princ{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 28px;margin-top:6px}
+.princ.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.princ div{display:grid;gap:6px;align-content:start;border-top:1px solid var(--line);padding-top:14px}
+.princ p{font-size:16px;line-height:1.45;color:var(--muted)}
+
+/* phones */
+.phones-head{display:flex;justify-content:space-between;align-items:end;gap:16px}
+.phones-nav{display:flex;gap:8px}
+.phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:thin}
+.phone{flex:0 0 auto;width:clamp(210px,58vw,250px);min-width:0;scroll-snap-align:start;display:grid;gap:12px;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.js .phone.pending{opacity:0;transform:translateY(28px)}
+.device{aspect-ratio:390/844;border-radius:34px;border:7px solid var(--ink);background:var(--tint);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
+.device::-webkit-scrollbar{display:none}
+.device img{width:100%}
+.phone figcaption b{display:block}
+
+.next{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding:26px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.next nav{display:flex;gap:20px;flex-wrap:wrap}
+
+@media (max-width:1000px){.opts{grid-template-columns:1fr}.princ{grid-template-columns:1fr}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:759px){
+  body{font-size:17px}
+  .shell{display:block}
+  .side{z-index:5;padding:12px 20px;background:var(--paper);border-bottom:1px solid var(--line)}
+  .rail{flex-direction:row;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .rail::-webkit-scrollbar{display:none}
+  .topbar{padding:14px 20px 0}
+  section{scroll-margin-top:64px}
+  .content{padding:20px 20px 0}
+  .kpis,.facts,.pair,.princ.two{grid-template-columns:1fr}
+  .steps li{grid-template-columns:34px 1fr}
+  .demo-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .demo-name,.demo-head em{grid-column:1/-1}
+  .scrollx img{width:max(100%,1200px)}
+  .demo-head em{display:none}
+  .cell{padding:10px 6px;font-size:12.5px}
+  .cell[aria-pressed="true"]::before{margin-right:.25em}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+.related{margin-top:clamp(64px,9vw,108px);display:grid;gap:14px}
+.related a{display:grid;gap:6px;background:var(--tint);border-radius:18px;padding:clamp(20px,3vw,28px);text-decoration:none;transition:transform .3s var(--ease)}
+.related a:hover{transform:translateY(-3px)}
+.related b{font-family:var(--font-display);font-size:clamp(20px,2.6vw,26px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
+.related span{font-size:15px;color:var(--muted)}
+.related a+a{margin-top:12px}
+
+.aside{display:flex;gap:14px;align-items:flex-start;background:var(--tint);border-radius:14px;padding:16px 18px;margin-top:24px}
+.aside p{margin:0;font-size:15.5px}
+.aside .emo{font-size:28px;line-height:1;flex:none;display:inline-block;transform-origin:50% 85%;animation:wig 1.3s var(--ease) .35s 2}
+.aside.pending .emo{animation:none}
+.aside:hover .emo{animation:wig 1.3s var(--ease) 1}
+@keyframes wig{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg) scale(1.12)}45%{transform:rotate(11deg) scale(1.12)}70%{transform:rotate(-6deg)}}
+@media (prefers-reduced-motion:reduce){.aside .emo{animation:none}}
+
+.aside .ico{width:40px;height:40px;flex:none;color:var(--ink);overflow:visible}
+.ico *{transform-box:fill-box}
+.i-beard .grow{transform-origin:50% 0;animation:beard 2.2s var(--ease) .3s 2 both}
+.i-doubt .star{transform-origin:50% 50%;animation:spin 2.2s var(--ease) .3s 2}
+.i-doubt .q{transform-origin:50% 100%;animation:wig 1.4s var(--ease) .5s 2}
+.i-car .body{animation:bump .5s ease-in-out .3s 6 alternate}
+.i-car .road{animation:road .5s linear .3s 6}
+.i-peek .eye{transform-origin:50% 50%;animation:blink 2.4s var(--ease) .4s 2}
+.aside.pending .ico *{animation:none}
+.aside:hover .ico *{animation-iteration-count:infinite}
+@keyframes beard{0%{transform:scaleY(.35)}60%,100%{transform:scaleY(1)}}
+@keyframes spin{0%,100%{transform:rotate(0) scale(1)}50%{transform:rotate(90deg) scale(1.15)}}
+@keyframes bump{to{transform:translateY(-1.5px)}}
+@keyframes road{to{transform:translateX(-6px)}}
+@keyframes blink{0%,30%,100%{transform:scaleY(1)}40%,55%{transform:scaleY(.08)}65%{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.aside .ico *{animation:none}}
+
+.kit{background:#f3f3f3;border-radius:10px;padding:clamp(14px,2.4vw,28px);font-family:Roboto,Arial,Helvetica,sans-serif;color:#121212;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px;font-size:13px;line-height:1.3;text-align:left}
+.kit h4{font:500 12px/1 Roboto,Arial,sans-serif;color:#7b7a7a;margin:0 0 10px;letter-spacing:.02em}
+.kit .full{grid-column:1/-1}
+.kit .ramp{display:flex;border-radius:6px;overflow:hidden;margin-bottom:6px}
+.kit .ramp i{flex:1;height:26px}
+.kit .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.kit .b{height:34px;min-width:92px;padding:0 14px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;font:500 11px/1 Roboto,Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:#08cc62;border:1px solid transparent}
+.kit .b.h{background:#06ad49}.kit .b.d{background:#bfbfbf}
+.kit .b.s{background:transparent;border-color:#08cc62;color:#06ad49}.kit .b.s.a{background:#d3fde3;border-color:#06ad49}.kit .b.s.d{border-color:#ccc;color:#bfbfbf}
+.kit .tab{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:14px;padding-bottom:6px;border-bottom:2px solid transparent;color:#575757}
+.kit .tab.on{color:#121212;border-color:#5ed600}
+.kit .tab b{font-weight:500;background:#e6e5e5;border-radius:6px;padding:2px 6px;font-size:13px}.kit .tab.on b{background:#5ed600;color:#fff}
+.kit .st{display:inline-flex;align-items:center;gap:6px;margin-right:6px;white-space:nowrap}.kit .st i{width:8px;height:8px;border-radius:50%}
+.kit .in{position:relative;height:40px;border:1px solid #bfbfbf;border-radius:8px;padding:0 12px;display:flex;align-items:center;background:#fff;flex:1 1 150px;min-width:0}
+.kit .in u{position:absolute;top:-7px;left:9px;background:#fff;padding:0 4px;font-size:10px;text-decoration:none;color:#7b7a7a}
+.kit .in.ok{border-color:#08cc62}.kit .in.ok u{color:#06ad49}.kit .in.er{border-color:#cb3007}.kit .in.er u{color:#cb3007}.kit .in.dis{background:#e6e5e5;color:#bfbfbf}
+.kit .chip{height:30px;padding:0 14px;border-radius:8px;border:1px solid #ccc;background:#f3f3f3;display:inline-flex;align-items:center}
+.kit .chip.a{background:#d3fde3}.kit .chip.p{background:#d3fde3;border-color:#08cc62}.kit .chip.d{background:#bfbfbf;color:#fff;border-color:#bfbfbf}
+.kit .tr{display:grid;grid-template-columns:32px 1.2fr 1fr 1.1fr 1fr;gap:8px;align-items:center;height:36px;padding:0 10px;background:#fff;border-bottom:1px solid #e6e5e5;white-space:nowrap}
+.kit .tr.hv{background:#f2ffe7;border-radius:6px;border-color:transparent}.kit .tr.ds{background:#e6e5e5;color:#bfbfbf;border-radius:6px}.kit .tr.ds .st i{background:#bfbfbf!important}
+.kit .tr.hd{background:none;color:#575757;font-size:12px}
+.kit .pg{display:inline-flex;gap:4px}.kit .pg i{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-size:12px}.kit .pg i.on{background:#5ed600;color:#fff}
+@media (max-width:700px){.kit{grid-template-columns:1fr}.kit .tr{grid-template-columns:26px 1fr 1fr;}.kit .tr span:nth-child(3),.kit .tr span:nth-child(5){display:none}}
+#mobile{grid-template-columns:minmax(0,1fr)}#mobile>*{min-width:0}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="crumb"><a href="../../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>work</a><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.3 6.7 10.7 5.3 17.4 12l-6.7 6.7-1.4-1.4 5.3-5.3z"/></svg><b>calculation results</b></div>
+  <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch between light and dark theme">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
+  </button>
+</div>
+
+<div class="shell">
+<aside class="side">
+  <nav class="rail" aria-label="Case sections" id="rail">
+    <a href="#overview">overview</a>
+    <a href="#problem">problem</a>
+    <a href="#research">research</a>
+    <a href="#decisions">decisions</a>
+    <a href="#shipped">version 1</a>
+    <a href="#results">results</a>
+    <a href="#redesign">version 2</a>
+    <a href="#mobile">mobile</a>
+    <a href="#next">takeaways</a>
+  </nav>
+</aside>
+
+<div class="content">
+<header class="wide">
+  <figure>
+    <div class="plate pad" data-media>
+      <div class="stage" id="stage">
+        <img class="on" data-state="a" src="img/hero.png" width="2400" height="1440" alt="Estimate screen, compare view: a table of car parts with three price columns. On every line one price is filled with its source colour and ticked. Under the table, the parts total is broken down: before wear, wear and discount, small parts. Three cards show what the parts would cost from each single price source. The estimate total is on the right.">
+        <img data-state="b" src="img/s_rsa.png" width="2400" height="1440" alt="" aria-hidden="true">
+        <img data-state="active" src="img/s_active.png" width="2400" height="1440" alt="" aria-hidden="true">
+        <span class="cursor" id="cursor" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M4 2l15 9.6-6.7 1.3-3.2 6.5z" fill="#111827" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+      </div>
+    </div>
+    <figcaption class="stage-bar">
+      <span class="stage-cap" id="stageCap"><b>Version 2, live since 2026.</b> Pick a price on any line and every total follows.</span>
+      <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+      </button>
+    </figcaption>
+  </figure>
+</header>
+
+<main>
+  <div class="wrap title">
+    <h1 id="h1">experts couldn’t explain their own totals. now every price shows where it came from.</h1>
+    <dl class="meta">
+      <div><dt>role</dt><dd>product designer</dd></div>
+      <div><dt>when</dt><dd>2025–2026</dd></div>
+      <div><dt>team</dt><dd>PM, developers</dd></div>
+      <div><dt>product</dt><dd>car insurance claims platform (NDA)</dd></div>
+    </dl>
+  </div>
+
+  <div class="wrap">
+    <aside class="outcome" data-reveal aria-labelledby="outcome-h">
+      <h2 id="outcome-h">after version 1, early 2025</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="v num"><s>21%</s><span data-count data-from="21" data-to="15" data-suffix="%">15%</span></div><p>estimates sent back with a price question</p></div>
+        <div class="kpi"><div class="v num"><s>6%</s><span data-count data-from="6" data-to="2" data-suffix="%">2%</span></div><p>estimates closed with a missing price</p></div>
+        <div class="kpi"><div class="v num"><s>~30</s><span>~19</span></div><p>support requests about the total, per month</p></div>
+      </div>
+      <p class="note">The screen had no analytics. I counted by hand: support requests and returned estimates, three months before and after.</p>
+    </aside>
+  </div>
+
+  <section id="overview" class="wrap sec">
+    <p class="label">overview</p>
+    <h2 data-reveal>one part, three prices. the expert picks one</h2>
+    <p data-reveal>After a car accident, an expert lists the parts to replace. The insurer pays by that list, so it checks every price.</p>
+    <div class="demo" id="demo" data-reveal>
+      <div class="demo-row demo-head" aria-hidden="true">
+        <em></em>
+        <span class="rrp"><b>RRP</b>Manufacturer</span>
+        <span class="rsa"><b>RSA</b>Insurance list</span>
+        <span class="man"><b>MANUAL</b>By hand</span>
+      </div>
+      <div class="demo-row" data-row role="group" aria-label="Hood">
+        <span class="demo-name">Hood</span>
+        <button type="button" class="cell rrp" data-src="rrp" data-v="108500.00" aria-pressed="false">108 500.00</button>
+        <button type="button" class="cell rsa" data-src="rsa" data-v="110599.03" aria-pressed="true">110 599.03</button>
+        <button type="button" class="cell man" data-src="man" data-v="105634.00" aria-pressed="false">105 634.00</button>
+      </div>
+      <div class="demo-row" data-row role="group" aria-label="Headlight">
+        <span class="demo-name">Headlight</span>
+        <button type="button" class="cell rrp" data-src="rrp" data-v="42000.00" aria-pressed="false">42 000.00</button>
+        <button type="button" class="cell rsa" data-src="rsa" data-v="43949.92" aria-pressed="false">43 949.92</button>
+        <button type="button" class="cell man" data-src="man" data-v="40874.00" aria-pressed="true">40 874.00</button>
+      </div>
+      <div class="demo-row" data-row role="group" aria-label="Antenna base">
+        <span class="demo-name">Antenna base</span>
+        <button type="button" class="cell rrp" data-src="rrp" data-v="320.00" aria-pressed="false">320.00</button>
+        <button type="button" class="cell rsa" data-src="rsa" data-v="174.50" aria-pressed="true">174.50</button>
+        <button type="button" class="cell man" data-src="man" data-v="438.00" aria-pressed="false">438.00</button>
+      </div>
+      <div class="demo-row" data-row role="group" aria-label="Antenna rod">
+        <span class="demo-name">Antenna rod</span>
+        <button type="button" class="cell rrp" data-src="rrp" data-v="400.00" aria-pressed="false">400.00</button>
+        <button type="button" class="cell rsa" data-src="rsa" data-v="174.50" aria-pressed="false">174.50</button>
+        <button type="button" class="cell man" data-src="man" data-v="453.00" aria-pressed="true">453.00</button>
+      </div>
+      <div class="demo-total">
+        <span id="demoMix">2 from the insurance list, 2 by hand</span>
+        <b class="num"><span id="demoTotal">152 100.53</span> ₽</b>
+      </div>
+    </div>
+    <p class="hint">Try it: click any price and the total follows. Demonstration data.</p>
+    <p data-reveal>The insurance list is the default. But a part can be missing from it, or its price can be out of date. Then the expert switches the source and has to be able to say why.</p>
+  </section>
+
+    <section id="problem" class="wrap sec">
+    <p class="label">problem</p>
+    <h2 data-reveal>the complaint: “the total doesn’t add up”</h2>
+    <p data-reveal>There was no results screen at all. Experts copied prices into Excel and added them up there. Every returned estimate meant rework for the expert and a later payout for the client.</p>
+    <p data-reveal>The brief: show three totals, one per price list.</p>
+    <blockquote data-reveal>“OK, the totals differ. But which lines make the difference?”
+      <footer>An expert, paraphrased</footer>
+    </blockquote>
+    <p data-reveal>I showed the PM five returned estimates where three totals would not have helped. That bought two weeks of research.</p>
+  </section>
+
+    <section id="research" class="wrap sec">
+    <p class="label">research</p>
+    <h2 data-reveal>the maths was right. nobody could see it</h2>
+    <div class="facts" data-reveal>
+      <div><b class="num">3</b><span>experts I watched at work</span></div>
+      <div><b class="num">60</b><span>support requests I read</span></div>
+      <div><b class="num">40</b><span>estimates insurers sent back</span></div>
+    </div>
+    <ol class="steps">
+      <li data-reveal><h3>you couldn’t see which price a line used</h3><p>Experts rebuilt estimates in Excel to check them.</p></li>
+      <li data-reveal><h3>a part with no price vanished from the total</h3><p>No warning. The total was simply too low.</p></li>
+      <li data-reveal><h3>insurers kept asking “why this price?”</h3><p>Experts had nothing to show in reply.</p></li>
+    </ol>
+    <p class="goal" data-reveal>new goal: an expert can explain the total, line by line.</p>
+  </section>
+
+    <section id="decisions" class="sec">
+    <div class="wrap sec">
+      <p class="label">decisions</p>
+      <h2 data-reveal>three options I turned down</h2>
+    </div>
+    <div class="wide opts" id="opts" data-reveal>
+      <div>
+        <ol class="steps opt-list">
+          <li tabindex="0" data-opt="1" class="on"><h3>only three totals, as in the brief</h3><p>Shows that the totals differ. Doesn’t show which line is the reason.</p></li>
+          <li tabindex="0" data-opt="2"><h3>a separate comparison page</h3><p>The expert loses the line they were working on.</p></li>
+          <li tabindex="0" data-opt="3"><h3>one price per line with a dropdown</h3><p>Fast, but hides the alternatives. It stayed as the short view, one click away.</p></li>
+        </ol>
+        <p class="hint opt-hint"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.08-.01-.15-.03-.24-.03-.31 0-.59.13-.79.33l-.79.8 4.94 4.94c.27.27.65.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38z"/></svg><span class="h-hover">hover an option to see how it looked</span><span class="h-tap">tap an option to see how it looked</span></p>
+      </div>
+      <div class="plate pad opt-view" aria-live="polite">
+        <div class="sk on" data-opt="1" role="img" aria-label="three total tiles above a table that shows one price per line.">
+          <div class="sk-bar"><b>Calculation results</b></div>
+          <div class="sk-tiles">
+            <div><i class="c-rrp">RRP</i><b>140 028.78</b></div>
+            <div><i class="c-rsa">RSA</i><b>143 202.14</b></div>
+            <div><i class="c-man">Manual</i><b>136 491.12</b></div>
+          </div>
+          <div class="sk-row sk-h"><span>Part</span><span>Price</span></div>
+          <div class="sk-row"><span>Hood</span><span>110 599.03</span></div>
+          <div class="sk-row"><span>Headlight</span><span>40 874.00</span></div>
+          <div class="sk-row"><span>Antenna base</span><span>174.50</span></div>
+          <div class="sk-row"><span>Antenna rod</span><span>453.00</span></div>
+          <p class="sk-note">Which line makes the totals differ? Not visible.</p>
+        </div>
+        <div class="sk" data-opt="2" role="img" aria-label="a separate page titled Compare prices with a back link and a table of three prices per part.">
+          <div class="sk-bar"><b class="sk-back"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>Back to estimate</b></div>
+          <div class="sk-title">Compare prices</div>
+          <div class="sk-row sk-h g4"><span>Part</span><span class="c-rrp">RRP</span><span class="c-rsa">RSA</span><span class="c-man">Manual</span></div>
+          <div class="sk-row g4"><span>Hood</span><span>108 500.00</span><span>110 599.03</span><span>105 634.00</span></div>
+          <div class="sk-row g4"><span>Headlight</span><span>42 000.00</span><span>43 949.92</span><span>40 874.00</span></div>
+          <div class="sk-row g4"><span>Antenna base</span><span>320.00</span><span>174.50</span><span>438.00</span></div>
+          <div class="sk-row g4"><span>Antenna rod</span><span>400.00</span><span>174.50</span><span>453.00</span></div>
+          <p class="sk-note">Wear, discounts and the total stay on the other page.</p>
+        </div>
+        <div class="sk" data-opt="3" role="img" aria-label="a table with one price per line and an open dropdown listing three prices for one part.">
+          <div class="sk-bar"><b>Calculation results</b></div>
+          <div class="sk-row sk-h g3"><span>Part</span><span>Source</span><span>Price</span></div>
+          <div class="sk-row g3"><span>Hood</span><span><em class="sk-sel c-rsa">RSA<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></em></span><span>110 599.03</span></div>
+          <div class="sk-row g3 open"><span>Headlight</span><span><em class="sk-sel c-man">Manual<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="m12 8-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg></em></span><span>40 874.00</span>
+            <div class="sk-menu"><div><i class="c-rrp">RRP</i>42 000.00</div><div><i class="c-rsa">RSA</i>43 949.92</div><div class="cur"><i class="c-man">Manual</i>40 874.00</div></div>
+          </div>
+          <div class="sk-row g3"><span>Antenna base</span><span><em class="sk-sel c-rsa">RSA<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></em></span><span>174.50</span></div>
+          <div class="sk-row g3"><span>Antenna rod</span><span><em class="sk-sel c-man">Manual<svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.59 8.59 12 13.17 7.41 8.59 6 10l6 6 6-6z"/></svg></em></span><span>453.00</span></div>
+          <p class="sk-note">Other prices appear only after a click, one line at a time.</p>
+        </div>
+      </div>
+    </div>
+    <div class="wrap sec" style="margin-top:22px">
+      <p data-reveal><strong>What development limited.</strong> Every price change recalculates the whole estimate on the server, so I added a “recalculating” state instead of freezing the screen.</p>
+    </div>
+  </section>
+
+  <section id="shipped" class="sec">
+    <div class="wrap sec">
+      <p class="label">version 1, early 2025</p>
+      <h2 data-reveal>built fast, on what we had</h2>
+      <div class="aside" data-reveal><svg class="ico i-peek" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="eye"><path d="M4 20c5-8.5 27-8.5 32 0-5 8.5-27 8.5-32 0z" fill="var(--signal)" fill-opacity=".18" stroke="var(--signal)"/><circle cx="20" cy="20" r="4.2"/><circle cx="20" cy="20" r="1.2" fill="currentColor"/></g><path class="lash" d="M9 10l2 3M20 7v3.5M31 10l-2 3" stroke-width="1.6"/></svg><p>The first version was made quickly, just to have a results screen at all. I am not proud of how it looks. That is exactly why it is on this page.</p></div>
+      <ol class="steps" style="margin-top:22px">
+        <li data-reveal><h3>all three prices side by side</h3><p>The chosen one is marked on every line.</p></li>
+        <li data-reveal><h3>a missing price is flagged</h3><p>The total says “Incomplete” and names the lines.</p></li>
+        <li data-reveal><h3>a total for each price list</h3><p>Cards under the table. Pick which price lists to show, close the rest.</p></li>
+      </ol>
+    </div>
+    <figure class="wide fig">
+      <div class="plate pad scrollx" data-media tabindex="0" aria-label="Shipped screen, scroll sideways"><img loading="lazy" src="img/before_full.png" width="2322" height="1025" alt="The shipped All sources view: a wide table with twelve columns. Manual, RRP and RSA prices have orange, green and blue headers; the chosen price on each line is bold with a small dot. Under the table, four cards show totals for Manual, RRP, RSA and the active mix."></div>
+      <figcaption><b>Version 1.</b> Scroll sideways to see all twelve columns. Rebuilt in English, demonstration data.</figcaption>
+    </figure>
+  </section>
+
+    <section id="results" class="wrap sec">
+    <p class="label">results of version 1</p>
+    <h2 data-reveal>fewer estimates came back</h2>
+    <div class="bars">
+      <div class="bar-row" data-reveal><p>Estimates sent back with a price question</p>
+        <div class="bar"><i>Before</i><span style="--w:100"></span><b>21%</b></div>
+        <div class="bar after"><i>After</i><span style="--w:71"></span><b>15%</b></div></div>
+      <div class="bar-row" data-reveal><p>Estimates closed with a missing price</p>
+        <div class="bar"><i>Before</i><span style="--w:100"></span><b>6%</b></div>
+        <div class="bar after"><i>After</i><span style="--w:33"></span><b>2%</b></div></div>
+      <div class="bar-row" data-reveal><p>Support requests about the total, per month</p>
+        <div class="bar"><i>Before</i><span style="--w:100"></span><b>~30</b></div>
+        <div class="bar after"><i>After</i><span style="--w:63"></span><b>~19</b></div></div>
+    </div>
+    <ul>
+      <li data-reveal><strong>Not zero.</strong> Sometimes a price really is unavailable, so an estimate can still be closed with a warning.</li>
+      <li data-reveal><strong>Speed.</strong> Nobody timed the work before, so I don’t claim a change.</li>
+      <li data-reveal><strong>What didn’t work.</strong> Twelve columns are hard to read in one glance. Long estimates still went to Excel.</li>
+    </ul>
+  </section>
+
+  <section id="redesign" class="sec">
+    <div class="wrap sec">
+      <p class="label">version 2, shipped 2026</p>
+      <h2 data-reveal>same data, easier to read</h2>
+      <p data-reveal>Twelve columns became eight. Nothing was lost: the same prices and the same totals. The breakdown of the chosen prices moved out of a fourth card and into the table, right above the parts total.</p>
+    </div>
+    <figure class="wide fig">
+      <div class="plate pad" data-media>
+        <div class="cmp" id="cmp">
+          <img loading="lazy" src="img/hero.png" width="2400" height="1440" alt="Version 2: eight columns. The chosen price on each line is filled with its source colour and ticked.">
+          <div class="cmp-before"><img loading="lazy" src="img/before.png" width="2400" height="1440" alt="Version 1 at the same scale: a dense table with three coloured column groups and total cards below."></div>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare version 1 with version 2">
+          <div class="cmp-line"></div>
+          <span class="cmp-tag l">Version 1</span><span class="cmp-tag r">Version 2</span>
+        </div>
+      </div>
+      <figcaption><b>Drag the line.</b> Version 1 on the left, version 2 on the right, same scale.</figcaption>
+    </figure>
+    <div class="wrap sec" style="margin-top:22px">
+      <div class="princ">
+        <div data-reveal><h3>colour is the price source</h3><p>Violet, blue, orange. A tick marks the chosen one.</p></div>
+        <div data-reveal><h3>green is only for buttons</h3><p>One colour, one meaning.</p></div>
+        <div data-reveal><h3>the total stays in view</h3><p>On every tab, next to the table.</p></div>
+      <div data-reveal><h3>one total, one path</h3><p>The estimate total reads from top to bottom. Its first line is the parts total from under the table, so the two numbers meet.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="mobile" class="sec">
+    <div class="wrap sec">
+      <p class="label">mobile, version 2</p>
+      <div class="phones-head">
+        <h2 data-reveal>next to the car, one hand is free</h2>
+        <div class="phones-nav">
+          <button class="icon-btn" type="button" id="phPrev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
+          <button class="icon-btn" type="button" id="phNext" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+        </div>
+      </div>
+      <p data-reveal>Experts already fill in the inspection report on a phone. Results were the one step that sent them back to a desk.</p>
+    </div>
+    <div class="wide" style="margin-top:14px">
+      <div class="phones" id="phones" tabindex="0" aria-label="Mobile screens. Use the arrow keys to move between them.">
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_summary.png" width="780" height="1862" alt="Mobile results summary: the estimate total on top, then parts, labour and paint, then subtotal, rounding, discount and deductible down to the same total."></div><figcaption><b>1. summary</b>The total first, then how it adds up.</figcaption></figure>
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_parts.png" width="780" height="1878" alt="Mobile parts list in the active price view: each part shows its chosen source, its price and a Change link."></div><figcaption><b>2. parts</b>One chosen price per line.</figcaption></figure>
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_sheet.png" width="780" height="1688" alt="Bottom sheet for one part with three source options; the manual price is selected."></div><figcaption><b>3. change a price</b>Tap a line. Three large options.</figcaption></figure>
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_all.png" width="780" height="2838" alt="Mobile all sources view: three equal price tiles per part, the chosen one in its source colour. Below, what the parts would cost from each single source."></div><figcaption><b>4. all sources</b>Every price side by side. Tap one to choose it.</figcaption></figure>
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_noprice.png" width="780" height="2722" alt="Mobile parts list with a warning banner and a line that has no price."></div><figcaption><b>5. missing price</b>Flagged, with the fix right there.</figcaption></figure>
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_keypad.png" width="780" height="1688" alt="Sheet for entering a manual price with a large number keypad."></div><figcaption><b>6. enter a price</b>A keypad, not a form.</figcaption></figure>
+        <figure class="phone" data-phone><div class="device"><img loading="lazy" src="img/m_sheet_dark.png" width="780" height="1688" alt="The source sheet in the dark theme."></div><figcaption><b>7. dark theme</b>For a dim garage.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+    <section id="next" class="wrap sec">
+    <p class="label">takeaways</p>
+    <h2 data-reveal>what I learned, and what’s next</h2>
+    <div class="princ two">
+      <div data-reveal><h3>the brief asked for totals. the problem was lines</h3><p>Five real estimates convinced the PM faster than any argument.</p></div>
+      <div data-reveal><h3>version 1 proved the idea</h3><p>Its density was the price of shipping fast. Version 2 pays that back.</p></div>
+    </div>
+    <ul>
+      <li data-reveal><strong>Measure.</strong> Add analytics to the screen, so the next result isn’t counted by hand.</li>
+      <li data-reveal><strong>Long estimates.</strong> Add a filter by price source.</li>
+      <li data-reveal><strong>Reasons.</strong> Let experts note why they changed a price.</li>
+    </ul>
+  </section>
+
+  <div class="wrap related">
+    <p class="label">related cases</p>
+    <a href="../photos-and-ai/"><b>photos and AI</b><span>Photos lived apart from the car. Now each one is tied to a part, and AI makes the first guess.</span></a>
+    <a href="../claim-setup/"><b>claim setup</b><span>One long sheet of 53 fields became three short pages that say what is missing.</span></a>
+  </div>
+
+  <footer class="wrap next">
+    <span>Julie Semtsova, product designer</span>
+    <nav aria-label="Footer">
+      <a class="ulink" href="../../">All work</a>
+      <a class="ulink" href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
+      <a class="ulink" href="#h1">Back to top</a>
+    </nav>
+  </footer>
+</main>
+</div>
+</div>
+
+<script>
+(function(){
+  var root=document.documentElement; root.classList.add('js');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasIO='IntersectionObserver' in window;
+  function all(sel,el){return [].slice.call((el||document).querySelectorAll(sel));}
+
+  /* theme: light or navy */
+  var KEY='case-theme';
+  function isDark(){var t=root.getAttribute('data-theme');return t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches;}
+  try{var saved=localStorage.getItem(KEY);if(saved==='dark'||saved==='light')root.setAttribute('data-theme',saved);}catch(e){}
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var next=isDark()?'light':'dark';root.setAttribute('data-theme',next);
+    try{localStorage.setItem(KEY,next);}catch(e){}
+  });
+
+
+  /* headline: words arrive one by one */
+  var h1=document.getElementById('h1');
+  if(!reduce){
+    var words=h1.textContent.trim().split(/\s+/);h1.textContent='';
+    words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.textContent=w;s.style.animationDelay=(80+i*55)+'ms';h1.appendChild(s);h1.appendChild(document.createTextNode(' '));});
+    setTimeout(function(){h1.classList.add('done');},80+words.length*55+700);
+  }
+
+  /* numbers count from the old value to the new one */
+  function count(el){
+    var from=parseFloat(el.dataset.from),to=parseFloat(el.dataset.to),suf=el.dataset.suffix||'',t0=null,d=1100;
+    function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/d);var e=1-Math.pow(1-p,3);el.textContent=Math.round(from+(to-from)*e)+suf;if(p<1)requestAnimationFrame(step);}
+    requestAnimationFrame(step);
+  }
+
+  /* reveal on scroll. Only what starts below the first screen is held back; siblings arrive one after another. */
+  var held=all('[data-reveal],[data-media],[data-phone]');
+  if(!reduce&&hasIO){
+    var vh=window.innerHeight;
+    var io=new IntersectionObserver(function(es){
+      var n=0;
+      es.forEach(function(e){
+        if(!e.isIntersecting)return;var el=e.target;io.unobserve(el);
+        el.style.setProperty('--d',(n++*90)+'ms');
+        var img=el.querySelector&&el.querySelector('img');
+        function show(){el.classList.remove('pending');all('[data-count]',el).forEach(count);setTimeout(function(){el.style.removeProperty('--d');},900);}
+        if(img&&!img.complete){img.addEventListener('load',show,{once:true});img.addEventListener('error',show,{once:true});setTimeout(show,2500);}else show();
+      });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    held.forEach(function(el){if(el.getBoundingClientRect().top>vh*.92){el.classList.add('pending');io.observe(el);}});
+  }
+
+  /* hero walkthrough: a cursor clicks through three real states of the screen */
+  var stage=document.getElementById('stage'),cur=document.getElementById('cursor'),capEl=document.getElementById('stageCap'),tog=document.getElementById('stageToggle'),icon=document.getElementById('stageIcon');
+  var PAUSE='M6 19h4V5H6v14zm8-14v14h4V5h-4z',PLAY='M8 5v14l11-7z';
+  var steps=[
+    {x:51.3,y:37.2,to:'b',cap:'<b>Pick another price.</b> The line, the cards and the total update.'},
+    {x:59.8,y:37.2,to:'a',cap:'<b>Change it back</b> in one click.'},
+    {x:60.2,y:19.4,to:'active',cap:'<b>Short view.</b> One chosen price per line.'},
+    {x:68.3,y:19.4,to:'a',cap:'<b>Compare view.</b> Three prices per line, the chosen one filled.'}];
+  var si2=0,stTimer=0,userPaused=false,inView=false,running=false;
+  function setState(k){all('img',stage).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});}
+  function setCap(h){capEl.classList.add('swap');setTimeout(function(){capEl.innerHTML=h;capEl.classList.remove('swap');},250);}
+  function stepOnce(){
+    var st=steps[si2%steps.length];
+    cur.style.setProperty('--x',st.x+'%');cur.style.setProperty('--y',st.y+'%');
+    stTimer=setTimeout(function(){
+      cur.classList.remove('tap');void cur.offsetWidth;cur.classList.add('tap');
+      stTimer=setTimeout(function(){setState(st.to);setCap(st.cap);si2++;stTimer=setTimeout(stepOnce,1900);},160);
+    },1050);
+  }
+  function sync(){
+    var should=inView&&!userPaused;
+    if(should&&!running){running=true;stage.classList.add('playing');stTimer=setTimeout(stepOnce,700);}
+    if(!should&&running){running=false;clearTimeout(stTimer);}
+    icon.setAttribute('d',userPaused?PLAY:PAUSE);
+    tog.setAttribute('aria-label',userPaused?'Play the walkthrough':'Pause the walkthrough');
+  }
+  if(!reduce&&hasIO){
+    tog.hidden=false;
+    tog.addEventListener('click',function(){userPaused=!userPaused;sync();});
+    new IntersectionObserver(function(es){inView=es[0].isIntersecting;sync();},{threshold:.35}).observe(stage);
+  }
+
+  /* rejected options: hover, focus or tap a line to see its sketch */
+  var opts=document.getElementById('opts');
+  function showOpt(k){all('[data-opt]',opts).forEach(function(el){el.classList.toggle('on',el.dataset.opt===k);});}
+  all('.opt-list li',opts).forEach(function(li){
+    ['mouseenter','focus','click'].forEach(function(ev){li.addEventListener(ev,function(){showOpt(li.dataset.opt);});});
+  });
+
+  /* live demo: pick a price, the total follows. Plays by itself until someone touches it. */
+  var demo=document.getElementById('demo'),out=document.getElementById('demoTotal'),mixEl=document.getElementById('demoMix');
+  var rows=all('[data-row]',demo),shown=152100.53,raf=0,touched=false;
+  function fmt(n){var s=n.toFixed(2).split('.');return s[0].replace(/\B(?=(\d{3})+(?!\d))/g,' ')+'.'+s[1];}
+  function chosen(r){return r.querySelector('[aria-pressed="true"]');}
+  function sum(){return rows.reduce(function(a,r){return a+parseFloat(chosen(r).dataset.v);},0);}
+  function tween(to){
+    cancelAnimationFrame(raf);
+    if(reduce){shown=to;out.textContent=fmt(to);return;}
+    var from=shown,t0=null;
+    (function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/500),e=1-Math.pow(1-p,3);shown=from+(to-from)*e;out.textContent=fmt(shown);if(p<1)raf=requestAnimationFrame(step);else shown=to;})(performance.now());
+  }
+  function mix(){
+    var c={rrp:0,rsa:0,man:0},names={rrp:'manufacturer',rsa:'from the insurance list',man:'by hand'},parts=[];
+    rows.forEach(function(r){c[chosen(r).dataset.src]++;});
+    ['rrp','rsa','man'].forEach(function(k){if(c[k])parts.push(c[k]+' '+names[k]);});
+    mixEl.textContent=parts.join(', ');
+  }
+  function pick(btn){
+    all('.cell',btn.parentNode).forEach(function(b){b.setAttribute('aria-pressed','false');});
+    btn.setAttribute('aria-pressed','true');
+    btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
+    tween(sum());mix();
+  }
+  demo.addEventListener('click',function(e){var b=e.target.closest('.cell');if(!b)return;touched=true;pick(b);});
+  if(!reduce&&hasIO){
+    var seq=[[1,0],[0,2],[2,2],[3,1],[1,2],[0,1],[2,1],[3,2]],si=0,timer=0;
+    new IntersectionObserver(function(es){
+      clearInterval(timer);
+      if(es[0].isIntersecting&&!touched)timer=setInterval(function(){
+        if(touched){clearInterval(timer);return;}
+        var s=seq[si++%seq.length];pick(all('.cell',rows[s[0]])[s[1]]);
+      },1700);
+    },{threshold:.5}).observe(demo);
+  }
+
+  /* before / after: drag, or it sweeps once by itself */
+  var cmp=document.getElementById('cmp'),rng=cmp.querySelector('input'),moved=false;
+  function setPos(v){cmp.style.setProperty('--pos',v+'%');}
+  rng.addEventListener('input',function(){moved=true;setPos(rng.value);});
+  if(!reduce&&hasIO){
+    var co=new IntersectionObserver(function(es){
+      if(!es[0].isIntersecting)return;co.disconnect();
+      var t0=null,d=2600;
+      (function step(t){
+        if(moved)return;if(!t0)t0=t;var p=Math.min(1,(t-t0)/d);
+        var v=50+32*Math.sin(p*Math.PI*2)*(1-p*.25);
+        setPos(v);rng.value=v;
+        if(p<1)requestAnimationFrame(step);else{setPos(50);rng.value=50;}
+      })(performance.now());
+    },{threshold:.6});co.observe(cmp);
+  }
+
+  /* phones */
+  var ph=document.getElementById('phones');
+  function move(dir){var first=ph.querySelector('.phone');var w=first?first.getBoundingClientRect().width+22:280;ph.scrollBy({left:dir*w,behavior:reduce?'auto':'smooth'});}
+  document.getElementById('phPrev').addEventListener('click',function(){move(-1);});
+  document.getElementById('phNext').addEventListener('click',function(){move(1);});
+  ph.addEventListener('keydown',function(e){if(e.key==='ArrowLeft'){e.preventDefault();move(-1);}if(e.key==='ArrowRight'){e.preventDefault();move(1);}});
+
+  /* left nav: current section and reading progress */
+  var rail=document.getElementById('rail'),links=all('a',rail),map={};
+  links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+  function mark(id){
+    links.forEach(function(a){a.removeAttribute('aria-current');});
+    var a=map[id];if(!a)return;a.setAttribute('aria-current','true');
+    if(rail.scrollWidth>rail.clientWidth+2)rail.scrollTo({left:a.offsetLeft-rail.clientWidth/2+a.offsetWidth/2,behavior:reduce?'auto':'smooth'});
+  }
+  if(hasIO){
+    var so=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)mark(e.target.id);});},{rootMargin:'-30% 0px -60% 0px'});
+    Object.keys(map).forEach(function(id){var s=document.getElementById(id);if(s)so.observe(s);});
+  }
+  var tick=false;
+  function prog(){tick=false;var max=document.documentElement.scrollHeight-window.innerHeight;rail.style.setProperty('--p',max>0?Math.min(1,window.scrollY/max):0);}
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(prog);}},{passive:true});
+  prog();
+})();
+</script>
+</body>
+</html>

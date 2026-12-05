@@ -1,7 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#18191b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Julie Semtsova, product designer</title>
 <style>
@@ -21,8 +23,6 @@ a{color:inherit}
 .ava{width:40px;height:40px;border-radius:50%;background:var(--plate);color:var(--on-plate);display:grid;place-items:center;font:700 15px var(--sans);overflow:hidden;flex:none}
 .ava img{width:100%;height:100%;object-fit:cover;display:block}
 .top{margin-left:-172px}
-.top #theme{margin-left:auto;font:inherit;color:var(--ink);background:none;border:0;width:44px;height:44px;border-radius:50%;cursor:pointer}
-.top #theme:hover{background:var(--line)}
 .side{position:fixed;left:max(28px,calc(50% - 612px));top:42vh;display:flex;flex-direction:column;gap:2px;align-items:flex-start;z-index:4}
 .side a,.side button{font:inherit;color:var(--muted);background:none;border:0;padding:6px 0 6px 18px;text-decoration:none;cursor:pointer;position:relative}
 .side a:hover,.side button:hover,.side .on{color:var(--ink)}
@@ -115,7 +115,6 @@ dialog[open]::backdrop{animation:fade .3s ease}
 <div class="page">
   <header class="top">
     <a class="me" href="./"><span class="ava"><img src="img/me.jpg" alt="" onerror="this.replaceWith('js')"></span>Julie Semtsova</a>
-    <button type="button" id="theme" aria-label="Switch between light and dark">◐</button>
   </header>
   <nav class="side" aria-label="Main">
     <a class="on" href="#work">work</a>
@@ -189,10 +188,6 @@ dialog[open]::backdrop{animation:fade .3s ease}
 <script>
 (function(){
   var root=document.documentElement,d=document.getElementById('sq'),cur=document.getElementById('cur');
-  try{var t=localStorage.getItem('theme');if(t)root.dataset.theme=t;}catch(e){}
-  document.getElementById('theme').addEventListener('click',function(){
-    var dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-    root.dataset.theme=dark?'light':'dark';try{localStorage.setItem('theme',root.dataset.theme);}catch(e){}});
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('.fc').forEach(function(c){var ims=c.querySelectorAll('.fv img'),ptr=c.querySelector('.ptr'),steps=JSON.parse(c.dataset.steps),win=c.querySelector('.win'),n=0,t=null;
     function go(){var s=steps[n%steps.length];ptr.style.transform='translate('+(win.clientWidth*s[0]/100)+'px,'+(win.clientHeight*s[1]/100)+'px)';

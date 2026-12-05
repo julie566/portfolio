@@ -627,6 +627,9 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 }
 
 @media (max-width:1199px){.side .rail{padding-right:96px}}
+@media (min-width:760px){.content .wrap,.content .wide{margin-inline:auto}}
+@media (min-width:1200px){.content{padding-top:76px}}
+.dock a.on{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* work and about, always at the bottom */
 .dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);font:16px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif}
 .dock a{display:block;padding:10px 18px;border-radius:999px;color:#b2b3b7;text-decoration:none}
@@ -652,7 +655,7 @@ body{padding-bottom:88px}
 .hey-me b{display:block;font-size:18px;font-weight:500}
 .hey small{display:block;color:#b2b3b7;font-size:13px}
 .hey ul{list-style:none;margin:0;padding:0}
-.hey li a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px;border-radius:12px;color:inherit;text-decoration:none}
+.hey li a{display:flex;align-items:center;gap:12px;min-height:44px;padding:6px 10px;border-radius:12px;color:inherit;text-decoration:none}
 .hey li a:hover{background:rgba(243,236,220,.08)}
 .hey li svg{flex:none;width:20px;height:20px;color:#b2b3b7}
 @media (max-width:760px){.hey{top:10px;right:10px}}
@@ -664,7 +667,7 @@ body{padding-bottom:88px}
   <button class="hey-btn" type="button" aria-expanded="false" aria-controls="heyPop" aria-label="Contact julie s"><span class="hey-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg></button>
   <div class="hey-pop" id="heyPop" role="group" aria-label="Contacts">
     <div class="hey-me"><span class="hey-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><span><b>julie s</b><small>product designer, tbilisi</small></span></div>
-    <ul><li><a href="mailto:yuliyasuxui@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email<small>yuliyasuxui@gmail.com</small></span></a></li><li><a href="https://t.me/deinade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram</span></a></li><li><a href="https://wa.me/995599002336"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp</span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin<small>yuliya-s-uxui</small></span></a></li><li><a href="https://github.com/julie566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github<small>julie566</small></span></a></li><li><a href="../../resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>resume<small>PDF</small></span></a></li></ul>
+    <ul><li><a href="mailto:yuliyasuxui@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email</span></a></li><li><a href="https://t.me/deinade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram</span></a></li><li><a href="https://wa.me/995599002336"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp</span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin</span></a></li><li><a href="https://github.com/julie566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github</span></a></li><li><a href="../../resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>resume</span></a></li></ul>
   </div>
 </div>
 <script>
@@ -682,9 +685,6 @@ body{padding-bottom:88px}
 })();
 </script>
 
-<div class="topbar">
-  <div class="crumb"><a href="../../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>work</a><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.3 6.7 10.7 5.3 17.4 12l-6.7 6.7-1.4-1.4 5.3-5.3z"/></svg><b>design system</b></div>
-</div>
 
 <div class="shell">
 <aside class="side">
@@ -1038,6 +1038,6 @@ body{padding-bottom:88px}
   }
 })();
 </script>
-<nav class="dock" aria-label="Main"><a class="on" href="../../">work</a><a href="../../about.html">about</a></nav>
+<nav class="dock" aria-label="Main"><a href="../../">work</a><a class="on" href="#" aria-current="page" title="Back to the top">design system</a><a href="../../about.html">about</a></nav>
 </body>
 </html>

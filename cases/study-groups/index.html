@@ -434,8 +434,52 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 @media (prefers-reduced-motion:reduce){.aside .emo{animation:none}}
 .outcome .note{margin:0;font-size:14px;opacity:.75}
 </style>
+<style>
+/* contact button: always in the top right corner, opens my links */
+.hey{position:fixed;top:14px;right:16px;z-index:60;font:15px/1.35 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#f3ecdc;text-align:left}
+.hey-btn{display:flex;align-items:center;gap:8px;height:50px;padding:4px 14px 4px 4px;border:1px solid rgba(243,236,220,.18);border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:inherit;font:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background-color .2s}
+.hey-btn:hover,.hey.open .hey-btn{background:#2e2f33}
+.hey-btn>svg{width:22px;height:22px}
+.hey-btn:focus-visible,.hey a:focus-visible{outline:3px solid #f3ecdc;outline-offset:3px}
+.hey-ava{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#f3ecdc;color:#18191b;display:grid;place-items:center;font-weight:700}
+.hey-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.hey-pop{position:absolute;right:0;top:calc(100% + 8px);width:300px;max-width:calc(100vw - 20px);padding:12px;border-radius:20px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:100% 0;transition:opacity .18s,transform .18s,visibility 0s .18s}
+.hey-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.hey.open .hey-pop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.hey-me{display:flex;align-items:center;gap:12px;padding:4px 6px 12px;margin-bottom:4px;border-bottom:1px solid rgba(243,236,220,.12)}
+.hey-me .hey-ava{width:52px;height:52px}
+.hey-me b{display:block;font-size:18px;font-weight:500}
+.hey small{display:block;color:#b2b3b7;font-size:13px}
+.hey ul{list-style:none;margin:0;padding:0}
+.hey li a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px;border-radius:12px;color:inherit;text-decoration:none}
+.hey li a:hover{background:rgba(243,236,220,.08)}
+.hey li svg{flex:none;width:20px;height:20px;color:#b2b3b7}
+@media (max-width:760px){.hey{top:10px;right:10px}}
+@media (prefers-reduced-motion:reduce){.hey-pop,.hey.open .hey-pop{transition:none}}
+</style>
 </head>
 <body>
+<div class="hey" id="hey">
+  <button class="hey-btn" type="button" aria-expanded="false" aria-controls="heyPop" aria-label="Contact julie s"><span class="hey-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg></button>
+  <div class="hey-pop" id="heyPop" role="group" aria-label="Contacts">
+    <div class="hey-me"><span class="hey-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><span><b>julie s</b><small>product designer, tbilisi</small></span></div>
+    <ul><li><a href="mailto:yuliyasuxui@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email<small>yuliyasuxui@gmail.com</small></span></a></li><li><a href="#todo-telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram<small>add the username</small></span></a></li><li><a href="#todo-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp<small>add the number</small></span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin<small>yuliya-s-uxui</small></span></a></li><li><a href="https://github.com/julie566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github<small>julie566</small></span></a></li><li><a href="../../resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>resume<small>PDF</small></span></a></li></ul>
+  </div>
+</div>
+<script>
+(function(){
+  var h=document.getElementById('hey');if(!h)return;var b=h.querySelector('.hey-btn'),pinned=false,t=0;
+  function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');if(!o)pinned=false;}
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    h.addEventListener('mouseenter',function(){clearTimeout(t);set(true);});
+    h.addEventListener('mouseleave',function(){if(!pinned)t=setTimeout(function(){set(false);},220);});
+  }
+  b.addEventListener('click',function(){if(pinned){set(false);}else{set(true);pinned=true;}});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
+  h.addEventListener('focusout',function(e){if(!pinned&&!h.contains(e.relatedTarget))set(false);});
+})();
+</script>
 
 <div class="topbar">
   <div class="crumb"><a href="../../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>work</a><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.3 6.7 10.7 5.3 17.4 12l-6.7 6.7-1.4-1.4 5.3-5.3z"/></svg><b>study groups</b></div>
@@ -650,7 +694,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
   </div>
 
   <footer class="wrap next">
-    <span>Julie Semtsova, product designer</span>
+    <span>julie s, product designer</span>
     <nav aria-label="Footer">
       <a class="ulink" href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
       <a class="ulink" href="#h1">Back to top</a>

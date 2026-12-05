@@ -434,18 +434,6 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 @media (prefers-reduced-motion:reduce){.aside .emo{animation:none}}
 
 .hint{font-size:14px;color:var(--muted)}
-.gen{max-width:420px;margin:0 auto;padding:28px 0 8px;display:flex;flex-direction:column;gap:14px;min-height:230px;justify-content:flex-end}
-.gen-card{background:var(--paper);border-radius:22px;padding:18px 20px;box-shadow:0 10px 30px rgba(11,31,75,.10);transition:opacity .35s var(--ease),transform .35s var(--ease)}
-.gen-card.out{opacity:0;transform:translateY(10px) scale(.98)}
-.gen-k{margin:0;font-size:13px;color:var(--muted)}
-.gen-t{margin:2px 0 0;font:600 22px/1.2 var(--font-display);color:var(--ink)}
-.gen-s{margin:4px 0 0;font-size:15px;color:var(--text)}
-.gen-line{height:60px;border-radius:999px;background:var(--paper);box-shadow:inset 0 0 0 1.5px var(--line);display:flex;align-items:center;gap:10px;padding:0 8px}
-.gen-cam,.gen-mic{width:44px;height:44px;border-radius:50%;flex:none;background:var(--tint)}
-.gen-mic{background:var(--ink)}
-.gen-txt{font-size:17px;color:var(--ink);white-space:nowrap;overflow:hidden}
-.gen-caret{width:2px;height:22px;background:var(--signal);animation:blink 1s steps(1) infinite;margin-right:auto}
-@keyframes blink{50%{opacity:0}}
 .thread{position:relative;padding-left:34px;margin-top:8px}
 .thread-line{position:absolute;left:7px;top:6px;bottom:6px;width:2px;background:var(--line);border-radius:2px}
 .thread-line i{position:absolute;left:0;top:0;width:100%;height:0;background:var(--signal);border-radius:2px}
@@ -475,14 +463,6 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .pile .card.drag{cursor:grabbing;transform:rotate(0) scale(1.06);box-shadow:0 22px 44px rgba(11,31,75,.30);transition:none}
 .pile .card:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 
-.gen-wrap{position:relative;margin-top:38px}
-.gen-ring{position:absolute;inset:-3px;border-radius:999px;background:conic-gradient(from var(--ga,0deg),transparent 0 62%,rgba(39,72,201,.55) 78%,rgba(226,152,112,.75) 90%,transparent 100%);filter:blur(5px);animation:gspin 5s linear infinite;opacity:.9}
-@property --ga{syntax:"<angle>";inherits:false;initial-value:0deg}
-@keyframes gspin{to{--ga:360deg}}
-.gen-line{position:relative}
-.gen-masc{position:absolute;right:64px;bottom:38px;animation:peek 7s var(--ease) infinite;transform-origin:50% 100%}
-@keyframes peek{0%,12%{transform:translateY(64px)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-4px) rotate(3deg)}82%,100%{transform:translateY(64px)}}
-.gen-card{position:relative;z-index:1}
 .said{display:grid;gap:10px;margin:18px 0 0}
 .said blockquote{margin:0;padding:14px 18px;border-radius:16px 16px 16px 4px;background:var(--tint);max-width:46ch}
 .said blockquote:nth-child(even){margin-left:28px}
@@ -501,7 +481,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .pile .card.wide-card{width:210px}
 @media (max-width:520px){.pile{height:440px}.pile .card.wide-card{width:160px}.pile .card{width:104px}.pile .card{left:calc(var(--x) * .6)}}
 @media (max-width:760px){.vers{gap:8px}.pile .card.wide-card{width:180px}.said blockquote:nth-child(even){margin-left:14px}}
-@media (prefers-reduced-motion:reduce){.gen-ring,.gen-masc{animation:none}.ver{transition:none}}
+@media (prefers-reduced-motion:reduce){.ver{transition:none}}
 
 .zoom{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(11,31,75,0);transition:background .35s var(--ease);padding:24px}
 .zoom.in{background:rgba(8,16,40,.94)}
@@ -542,10 +522,99 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .ph.live img:first-child{transition:opacity .4s var(--ease)}
 .ph.live.buzz{animation:buzz .28s linear}
 @media (max-width:760px){.phones-row.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pile .card{width:150px}.thread{padding-left:28px}.knot::before{left:-28px}}
-@media (prefers-reduced-motion:reduce){.gen-caret{animation:none}.gen-card,.pile .card{transition:none}}
+@media (prefers-reduced-motion:reduce){.pile .card{transition:none}}
+/* tiho hero: the input line as in the app, and the voice sheet */
+.tg{--a-ink:#1f2023;--a-mute:#74746f;--a-soft:#f1f0ec;--a-ai:#e9e7fb;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:.9em;width:26em;max-width:100%;margin:0 auto;padding:1.6em 0 .4em;min-height:15em;font-family:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;line-height:1.35;text-align:left}
+.tg-card{position:relative;z-index:1;background:#fff;color:var(--a-ink);border-radius:1.4em;padding:1.1em 1.25em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);transition:opacity .35s ease,transform .35s ease}
+.tg-card.out{opacity:0;transform:translateY(.6em) scale(.98)}
+.tg-k{margin:0;font-size:.8em;color:var(--a-mute)}
+.tg-t{margin:.15em 0 0;font-size:1.35em;font-weight:600;line-height:1.2}
+.tg-s{margin:.25em 0 0;font-size:.92em;color:#3c3d41}
+.tg-wrap{position:relative;margin-top:2.4em}
+.tg-ring{position:absolute;inset:-.2em;border-radius:999px;background:conic-gradient(from var(--tga,0deg),transparent 0 62%,rgba(39,72,201,.55) 78%,rgba(226,152,112,.75) 90%,transparent 100%);filter:blur(5px);animation:tgspin 5s linear infinite;opacity:.9}
+@property --tga{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes tgspin{to{--tga:360deg}}
+.tg-masc{position:absolute;right:4em;bottom:2.4em;width:4.75em;height:4.75em;animation:tgpeek 7s cubic-bezier(.2,.8,.2,1) infinite;transform-origin:50% 100%}
+@keyframes tgpeek{0%,12%{transform:translateY(4em)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-.25em) rotate(3deg)}82%,100%{transform:translateY(4em)}}
+.tg-line{position:relative;display:flex;align-items:center;gap:.6em;height:3.75em;padding:0 .4em;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 .14em var(--a-ink);color:var(--a-ink)}
+.tg-cam{flex:none;width:2.9em;height:2.9em;border-radius:50%;background:var(--a-soft);display:grid;place-items:center}
+.tg-cam svg,.tg-act svg{width:1.2em;height:1.2em}
+.tg-field{flex:1;min-width:0;display:flex;align-items:center;font-size:1.06em;white-space:nowrap;overflow:hidden}
+.tg-ph{color:var(--a-mute)}
+.tg-field.typing .tg-ph{display:none}
+.tg-caret{display:none;flex:none;width:2px;height:1.3em;margin-left:1px;background:var(--a-ink);animation:tgblink 1s steps(1) infinite}
+.tg-field.typing .tg-caret{display:block}
+@keyframes tgblink{50%{opacity:0}}
+.tg-act{flex:none;position:relative;height:2.9em;min-width:2.9em;padding:0;border-radius:999px;background:var(--a-ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1em;transition:padding .3s ease}
+.tg-act b{display:none;font-weight:700}
+.tg-act.save{padding:0 1.1em}
+.tg-act.save b{display:block}
+.tg-act.save svg{display:none}
+.tg-act.tap::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:tgtap .55s ease-out}
+@keyframes tgtap{from{box-shadow:0 0 0 0 rgba(39,72,201,.6)}to{box-shadow:0 0 0 .9em rgba(39,72,201,0)}}
+.tg-dim{position:absolute;inset:-.7em;z-index:2;border-radius:1.6em;background:rgba(20,20,22,.38);opacity:0;transition:opacity .35s ease;pointer-events:none}
+.tg-sheet{position:absolute;left:-.7em;right:-.7em;bottom:-.7em;z-index:3;background:#fff;color:var(--a-ink);border-radius:1.6em 1.6em 1.3em 1.3em;padding:.6em 1.2em 1em;box-shadow:0 -.5em 2em rgba(0,0,0,.22);opacity:0;transform:translateY(40%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;pointer-events:none}
+.tg.listen .tg-dim{opacity:1}
+.tg.listen .tg-sheet{opacity:1;transform:none}
+.tg-grab{display:block;width:2.6em;height:.28em;margin:0 auto .8em;border-radius:1em;background:#9a9a96}
+.tg-sheet b{display:block;font-size:1.05em;font-weight:600}
+.tg-bars{display:flex;align-items:center;gap:.34em;height:2.6em;margin:.5em 0 .6em}
+.tg-bars i{display:block;width:.32em;height:100%;border-radius:.2em;background:var(--a-ink);transform:scaleY(.35);animation:tgbar .8s ease-in-out infinite alternate}
+.tg-bars i:nth-child(2){animation-delay:-.2s}.tg-bars i:nth-child(3){animation-delay:-.5s}.tg-bars i:nth-child(4){animation-delay:-.1s}.tg-bars i:nth-child(5){animation-delay:-.65s}.tg-bars i:nth-child(6){animation-delay:-.35s}.tg-bars i:nth-child(7){animation-delay:-.55s}
+@keyframes tgbar{to{transform:scaleY(1)}}
+.tg-sheet p{margin:0 0 .6em;font-size:.95em}
+.tg-ai{display:flex;gap:.5em;margin-bottom:.7em;padding:.55em .8em;border-radius:.8em;background:var(--a-ai);font-size:.82em}
+.tg-x{display:block;padding:.55em;border-radius:999px;box-shadow:inset 0 0 0 .1em #5f5f5c;text-align:center;font-weight:600;font-size:.9em}
+@media (prefers-reduced-motion:reduce){.tg-ring,.tg-masc,.tg-caret,.tg-bars i{animation:none}.tg-card,.tg-sheet,.tg-dim{transition:none}}
+.plate .tg{font-size:16px}
+@media (max-width:520px){.plate .tg{font-size:13px}}
+</style>
+<style>
+/* contact button: always in the top right corner, opens my links */
+.hey{position:fixed;top:14px;right:16px;z-index:60;font:15px/1.35 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#f3ecdc;text-align:left}
+.hey-btn{display:flex;align-items:center;gap:8px;height:50px;padding:4px 14px 4px 4px;border:1px solid rgba(243,236,220,.18);border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:inherit;font:inherit;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:background-color .2s}
+.hey-btn:hover,.hey.open .hey-btn{background:#2e2f33}
+.hey-btn>svg{width:22px;height:22px}
+.hey-btn:focus-visible,.hey a:focus-visible{outline:3px solid #f3ecdc;outline-offset:3px}
+.hey-ava{flex:none;width:40px;height:40px;border-radius:50%;overflow:hidden;background:#f3ecdc;color:#18191b;display:grid;place-items:center;font-weight:700}
+.hey-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.hey-pop{position:absolute;right:0;top:calc(100% + 8px);width:300px;max-width:calc(100vw - 20px);padding:12px;border-radius:20px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:100% 0;transition:opacity .18s,transform .18s,visibility 0s .18s}
+.hey-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.hey.open .hey-pop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+.hey-me{display:flex;align-items:center;gap:12px;padding:4px 6px 12px;margin-bottom:4px;border-bottom:1px solid rgba(243,236,220,.12)}
+.hey-me .hey-ava{width:52px;height:52px}
+.hey-me b{display:block;font-size:18px;font-weight:500}
+.hey small{display:block;color:#b2b3b7;font-size:13px}
+.hey ul{list-style:none;margin:0;padding:0}
+.hey li a{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px;border-radius:12px;color:inherit;text-decoration:none}
+.hey li a:hover{background:rgba(243,236,220,.08)}
+.hey li svg{flex:none;width:20px;height:20px;color:#b2b3b7}
+@media (max-width:760px){.hey{top:10px;right:10px}}
+@media (prefers-reduced-motion:reduce){.hey-pop,.hey.open .hey-pop{transition:none}}
 </style>
 </head>
 <body>
+<div class="hey" id="hey">
+  <button class="hey-btn" type="button" aria-expanded="false" aria-controls="heyPop" aria-label="Contact julie s"><span class="hey-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5h16v10H9l-5 4z"/></svg></button>
+  <div class="hey-pop" id="heyPop" role="group" aria-label="Contacts">
+    <div class="hey-me"><span class="hey-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><span><b>julie s</b><small>product designer, tbilisi</small></span></div>
+    <ul><li><a href="mailto:yuliyasuxui@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email<small>yuliyasuxui@gmail.com</small></span></a></li><li><a href="#todo-telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram<small>add the username</small></span></a></li><li><a href="#todo-whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp<small>add the number</small></span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin<small>yuliya-s-uxui</small></span></a></li><li><a href="https://github.com/julie566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github<small>julie566</small></span></a></li><li><a href="../../resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>resume<small>PDF</small></span></a></li></ul>
+  </div>
+</div>
+<script>
+(function(){
+  var h=document.getElementById('hey');if(!h)return;var b=h.querySelector('.hey-btn'),pinned=false,t=0;
+  function set(o){h.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');if(!o)pinned=false;}
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    h.addEventListener('mouseenter',function(){clearTimeout(t);set(true);});
+    h.addEventListener('mouseleave',function(){if(!pinned)t=setTimeout(function(){set(false);},220);});
+  }
+  b.addEventListener('click',function(){if(pinned){set(false);}else{set(true);pinned=true;}});
+  document.addEventListener('click',function(e){if(!h.contains(e.target))set(false);});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&h.classList.contains('open')){set(false);b.focus();}});
+  h.addEventListener('focusout',function(e){if(!pinned&&!h.contains(e.relatedTarget))set(false);});
+})();
+</script>
 
 <div class="topbar">
   <div class="crumb"><a href="../../"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>work</a><svg class="chev" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.3 6.7 10.7 5.3 17.4 12l-6.7 6.7-1.4-1.4 5.3-5.3z"/></svg><b>tiho</b></div>
@@ -567,13 +636,15 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 <header class="wide">
   <figure>
     <div class="plate pad" data-media>
-      <div class="gen" id="gen" aria-hidden="true">
-        <div class="gen-card" id="genCard"><p class="gen-k" id="genK">saved</p><p class="gen-t" id="genT">numb fingers, strong</p><p class="gen-s" id="genS">today, after a hot shower</p></div>
-        <div class="gen-wrap">
-          <svg class="gen-masc" viewBox="0 0 120 120" width="76" height="76"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg>
-          <div class="gen-ring"></div>
-          <div class="gen-line"><span class="gen-cam"></span><span class="gen-txt" id="genTxt"></span><span class="gen-caret"></span><span class="gen-mic"></span></div>
+      <div class="tg" aria-hidden="true">
+        <div class="tg-card"><p class="tg-k">saved</p><p class="tg-t">numb fingers, strong</p><p class="tg-s">today, after a hot shower</p></div>
+        <div class="tg-wrap">
+          <svg class="tg-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg>
+          <div class="tg-ring"></div>
+          <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">anything else?</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b></span></div>
         </div>
+        <div class="tg-dim"></div>
+        <div class="tg-sheet"><span class="tg-grab"></span><b>listening</b><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><p>Say it as it is. I’ll put the text in the line, you check it and save</p><span class="tg-ai"><span>✦</span><span>AI turns speech into text. It can mishear, so check before saving</span></span><span class="tg-x">cancel</span></div>
       </div>
     </div>
     <figcaption class="stage-bar">
@@ -767,7 +838,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
   </div>
 
   <footer class="wrap next">
-    <span>Julie Semtsova, product designer</span>
+    <span>julie s, product designer</span>
     <nav aria-label="Footer">
       <a class="ulink" href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
       <a class="ulink" href="#h1">Back to top</a>
@@ -841,19 +912,35 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
     }
   }
   function $(id){return document.getElementById(id);}
+  // tiho hero: type or speak into the line, save, the card above changes
+  function tihoGen(el){
+    var q=function(s){return el.querySelector(s);},card=q('.tg-card'),K=q('.tg-k'),T=q('.tg-t'),S=q('.tg-s'),field=q('.tg-field'),txt=q('.tg-txt'),act=q('.tg-act');
+    var steps=[{say:'pasta and salad for lunch',k:'saved',t:'lunch: pasta, salad',s:'today, 1:40 PM'},
+      {voice:1,say:'fingers really numb after a shower',k:'saved',t:'numb fingers, strong',s:'today, after a hot shower'},
+      {say:'when were my fingers numb last?',k:'from your entries',t:'yesterday, 8:47 PM',s:'3 times in 30 days, each time after heat'},
+      {say:'ask the doctor about heat',k:'for the doctor',t:'question added',s:'“is the numbness related to heat?”'}];
+    var tok=0,n=0;
+    function wait(ms,t){return new Promise(function(ok,no){setTimeout(function(){t===tok?ok():no();},ms);});}
+    function tap(){act.classList.remove('tap');void act.offsetWidth;act.classList.add('tap');}
+    function clear(){txt.textContent='';field.classList.remove('typing');act.classList.remove('save','tap');el.classList.remove('listen');}
+    async function loop(t){
+      try{for(;;){var s=steps[n%steps.length];
+        await wait(900,t);
+        if(s.voice){tap();await wait(500,t);el.classList.add('listen');await wait(2600,t);el.classList.remove('listen');await wait(350,t);
+          field.classList.add('typing');txt.textContent=s.say;act.classList.add('save');await wait(1300,t);}
+        else{field.classList.add('typing');for(var c=1;c<=s.say.length;c++){txt.textContent=s.say.slice(0,c);if(c===1)act.classList.add('save');await wait(42,t);}await wait(700,t);}
+        tap();await wait(300,t);card.classList.add('out');await wait(360,t);
+        K.textContent=s.k;T.textContent=s.t;S.textContent=s.s;clear();card.classList.remove('out');n++;await wait(1700,t);}
+      }catch(e){}
+    }
+    return {play:function(){tok++;clear();loop(tok);},stop:function(){tok++;clear();}};
+  }
   (function(){
-    var card=$('genCard'),K=$('genK'),T=$('genT'),S=$('genS'),txt=$('genTxt'),tog=$('genToggle'),ico=$('genIcon');if(!card)return;
-    var steps=[['fingers really numb after a shower','saved','numb fingers, strong','today, after a hot shower'],
-      ['when were my fingers numb last?','from your entries','yesterday, 8:47 PM','3 times in 30 days, each time after heat'],
-      ['ask the doctor about heat','for the doctor','question added','“is the numbness related to heat?”'],
-      ['pasta and salad for lunch','saved','lunch: pasta, salad','today, 1:40 PM']];
-    var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,paused=reduce,n=0,timer=null;
-    function show(s){K.textContent=s[1];T.textContent=s[2];S.textContent=s[3];}
-    function run(){if(paused)return;var s=steps[n%steps.length],c=0;txt.textContent='';
-      (function type(){if(paused)return;txt.textContent=s[0].slice(0,++c);if(c<s[0].length){timer=setTimeout(type,38);}else{timer=setTimeout(function(){card.classList.add('out');timer=setTimeout(function(){show(s);txt.textContent='';card.classList.remove('out');n++;timer=setTimeout(run,2400);},360);},500);}})();}
+    var el=document.querySelector('.plate .tg'),tog=$('genToggle'),ico=$('genIcon');if(!el)return;
+    var g=tihoGen(el),paused=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function icon(){ico.setAttribute('d',paused?'M8 5v14l11-7z':'M6 19h4V5H6v14zm8-14v14h4V5h-4z');tog.setAttribute('aria-label',paused?'Play the animation':'Pause the animation');}
-    tog.addEventListener('click',function(){paused=!paused;clearTimeout(timer);icon();if(!paused)run();});
-    icon();if(reduce){txt.textContent=steps[0][0];}else run();
+    tog.addEventListener('click',function(){paused=!paused;icon();if(paused)g.stop();else g.play();});
+    icon();if(!paused)g.play();
   })();
   (function(){
     var box=$('threadBox'),fill=$('threadFill');if(!box)return;var knots=all('.knot',box);

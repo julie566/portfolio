@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#18191b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>About, Julie Semtsova</title>
+<style>
+:root{--tint:#eee8da;--paper:#f7f3ea;--ink:#0b1f4b;--muted:#4f5a78;--plate:#0b1f4b;--on-plate:#f7f3ea;--line:rgba(11,31,75,.14);--dot:#0b1f4b;--frame:#fffdf8;
+  --sans:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"]{--tint:#222326;--paper:#18191b;--ink:#f3ecdc;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:#222326;--paper:#18191b;--ink:#f3ecdc;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.page{max-width:1240px;margin:0 auto;padding:36px 28px 64px 220px;position:relative}
+
+/* header: name with capitals, what I do, the important links */
+.head{margin-left:-192px;display:grid;grid-template-columns:1fr auto;gap:0 24px;align-items:start}
+.id{display:flex;gap:16px;align-items:center}
+.ava{width:56px;height:56px;border-radius:50%;background:var(--plate);color:var(--on-plate);display:grid;place-items:center;font:700 19px var(--sans);overflow:hidden;flex:none}
+.ava img{width:100%;height:100%;object-fit:cover;display:block}
+.head h1{font:500 clamp(32px,4vw,44px)/1.05 var(--sans);letter-spacing:-.03em;margin:0}
+.head .what{grid-column:1/-1;margin:14px 0 0;max-width:40ch;font-size:19px;color:var(--muted)}
+.head .links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:4px 18px;margin:12px 0 0}
+.head .links a{text-underline-offset:4px;padding:6px 0;min-height:44px;display:inline-flex;align-items:center}
+.head .links a:hover{text-decoration-thickness:2px}
+.tabs{grid-column:1/-1;display:flex;gap:4px;margin:22px 0 0}
+.tabs a{text-decoration:none;padding:9px 16px;border-radius:999px;color:var(--muted)}
+.tabs a:hover{color:var(--ink);background:var(--line)}
+.tabs a[aria-current]{background:var(--tint);color:var(--ink);font-weight:700}
+
+/* section nav */
+.side{position:fixed;left:max(28px,calc(50% - 592px));top:38vh;display:flex;flex-direction:column;align-items:flex-start;z-index:4}
+.side a{color:var(--muted);text-decoration:none;padding:6px 0 6px 18px;position:relative}
+.side a:hover,.side a.on{color:var(--ink)}
+.side a.on::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
+
+section{padding-top:96px}
+h2{font:500 clamp(26px,3vw,34px)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 32px}
+
+/* photo placeholders: fixed ratio, nothing stretches */
+.ph{position:relative;display:block;width:100%;background:var(--tint);border-radius:6px;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .ghost{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--muted);font-size:14px;text-align:center;padding:12px}
+.ph .ghost svg{width:28px;height:28px;opacity:.7}
+.r45{aspect-ratio:4/5;--ar:.8}.r54{aspect-ratio:5/4;--ar:1.25}.r43{aspect-ratio:4/3;--ar:1.333}.r11{aspect-ratio:1;--ar:1}
+
+/* hi */
+.hi{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:56px;align-items:start}
+.portrait{margin:0}
+.portrait .frame{background:var(--frame);padding:10px;border-radius:10px;box-shadow:0 12px 34px rgba(11,31,75,.14);rotate:-2deg;transition:rotate .5s var(--ease)}
+.portrait:hover .frame{rotate:0deg}
+.portrait figcaption{font-size:14px;color:var(--muted);margin-top:14px;text-align:center}
+.hi h2{margin-top:6px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);margin:10px 0 22px;padding:0;list-style:none}
+.meta li{display:flex;gap:8px;align-items:center}
+.meta svg{width:18px;height:18px;flex:none}
+.hi p{max-width:60ch;margin:0 0 14px}
+
+/* work */
+.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.rows li{border-bottom:1px solid var(--line)}
+.row{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;padding:18px 0;text-decoration:none}
+.b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px var(--sans);color:#fff;transition:transform .35s var(--ease)}
+.b.y{color:#111}
+.row .t{font:500 19px/1.25 var(--sans)}
+.row .r{display:block;font-size:15px;color:var(--muted);margin-top:2px}
+.row .d{display:block;font-size:16px;margin-top:6px;max-width:58ch}
+.row .yr{color:var(--muted);font-size:15px;white-space:nowrap;align-self:start;padding-top:8px}
+a.row:hover .b{transform:scale(1.12) rotate(-8deg)}
+a.row:hover .t{text-decoration:underline;text-underline-offset:4px}
+.row .go{font-size:15px;color:var(--muted)}
+
+/* community */
+.club{display:grid;grid-template-columns:auto 1fr minmax(240px,380px);gap:16px 24px;align-items:center}
+.logo{width:64px;height:64px;border-radius:50%;background:var(--plate);color:var(--on-plate);display:grid;place-items:center;font:700 20px var(--sans);letter-spacing:-.02em}
+.club h3{font:500 24px/1.2 var(--sans);margin:0;display:flex;align-items:center;gap:6px}
+.club h3 a{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted)}
+.club h3 a:hover{background:var(--line);color:var(--ink)}
+.club h3 svg{width:20px;height:20px}
+.club .role{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:2px}
+.club p{margin:0;font-size:16px}
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:end;margin:34px 0 0}
+.shot{all:unset;display:block;cursor:pointer;border-radius:10px}
+.shot .frame{display:block;background:var(--frame);padding:8px;border-radius:8px;box-shadow:0 10px 26px rgba(11,31,75,.13);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
+.shot:hover .frame,.shot:focus-visible .frame{rotate:0deg;translate:0 -6px;box-shadow:0 18px 36px rgba(11,31,75,.2)}
+.shot .cap{display:block;font-size:14px;line-height:1.35;color:var(--muted);margin-top:12px}
+.nums{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 0;padding:22px 24px;background:var(--tint);border-radius:18px}
+.nums div{min-width:120px}
+.nums b{display:block;font:500 40px/1 var(--sans);letter-spacing:-.03em}
+.nums span{color:var(--muted);font-size:15px}
+.nums p{flex:1 1 280px;margin:0;align-self:center;font-size:16px}
+
+/* outside work */
+.odd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.odd figure{margin:0}
+.odd figcaption{margin-top:10px}
+.odd figcaption b{display:block;font-weight:500}
+.odd figcaption span{font-size:15px;color:var(--muted)}
+
+/* footer */
+footer{margin:120px 0 0 -192px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:24px}
+footer .nm{font:500 26px/1.1 var(--sans);letter-spacing:-.02em}
+footer .tm{color:var(--muted);font-size:15px;margin-top:6px}
+footer h4{font:400 15px var(--sans);color:var(--muted);margin:0 0 6px}
+footer ul{list-style:none;margin:0;padding:0}
+footer li a{display:inline-flex;min-height:36px;align-items:center;text-underline-offset:4px}
+
+/* photo viewer */
+dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:24px;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(6,12,32,.62);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .38s var(--ease)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
+.vz{padding:20px}
+.vz .ph{width:min(100%,calc(70vh * var(--ar,1)));margin:0 auto}
+.vbar{display:flex;align-items:center;gap:10px;margin-top:14px}
+.vbar p{margin:0;flex:1}
+.vbar small{color:var(--muted);display:block}
+.vb{width:48px;height:48px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
+.vb:hover{background:var(--tint)}
+
+/* cursor */
+.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--dot);pointer-events:none;z-index:99;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .2s}
+.cur.big{width:38px;height:38px;margin:-19px 0 0 -19px;opacity:.35!important}
+@media (hover:hover) and (pointer:fine){html.dot,html.dot *{cursor:none!important}}
+
+@media (max-width:1040px){
+  .page{padding-left:28px}.head,footer{margin-left:0}
+  .side{position:sticky;top:0;flex-direction:row;gap:4px;overflow-x:auto;background:var(--paper);margin:24px -28px 0;padding:6px 28px;border-bottom:1px solid var(--line)}
+  .side a{padding:10px 12px 10px 16px;white-space:nowrap}.side a.on::before{left:4px}
+  section{padding-top:72px}
+  .club{grid-template-columns:auto 1fr}.club p{grid-column:1/-1}
+  .strip,.odd{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+  .page{padding:24px 18px 48px}.side{margin:20px -18px 0;padding:6px 18px}
+  .hi{grid-template-columns:1fr;gap:28px}.portrait{max-width:280px}
+  .row{grid-template-columns:40px 1fr}.row .yr{grid-column:2;padding-top:0}
+  footer{grid-template-columns:1fr 1fr}footer>div:first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="head">
+    <div class="id">
+      <span class="ava"><img src="img/me.jpg" alt="" onerror="this.replaceWith('js')"></span>
+      <h1>Julie Semtsova</h1>
+    </div>
+    <p class="what">Product designer for heavy B2B tools in fintech and insurance. Lately health tech too.</p>
+    <nav class="links" aria-label="Contacts">
+      <a href="mailto:yuliyasuxui@gmail.com">email</a>
+      <a href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
+      <a href="https://github.com/julie566">GitHub</a>
+      <a href="https://www.instagram.com/pixelpanicdesign">Instagram</a>
+    </nav>
+    <nav class="tabs" aria-label="Main">
+      <a href="./">work</a>
+      <a href="about.html" aria-current="page">about</a>
+    </nav>
+  </header>
+
+  <nav class="side" aria-label="On this page">
+    <a href="#hi" class="on">hi</a>
+    <a href="#work">work</a>
+    <a href="#community">community</a>
+    <a href="#outside">outside work</a>
+  </nav>
+
+  <main>
+    <section id="hi" aria-labelledby="hih">
+      <div class="hi">
+        <figure class="portrait">
+          <div class="frame"><span class="ph r45"><span class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>photo of me</span></span></div>
+          <figcaption>a line about where this photo is from</figcaption>
+        </figure>
+        <div>
+          <h2 id="hih">Hi, I’m Julie.</h2>
+          <ul class="meta">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tbilisi</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>B.A. in teaching German and English</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>5 years in product design</li>
+          </ul>
+          <p>I design tools for people who work under pressure: insurance experts with money on the line, coordinators lost in spreadsheets, and people living with a chronic condition.</p>
+          <p>Most of my work is B2B. I own design from the first question to the shipped screen, and I check it with the people who use it.</p>
+          <p>Before design I trained as a teacher. I moved from the US to Tbilisi, where I co-founded a design community.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="wkh">
+      <h2 id="wkh">work</h2>
+      <p class="sub">Where I’ve been, newest first.</p>
+      <ul class="rows">
+        <li><a class="row" href="./#work"><span class="b" style="background:#0039a6">c</span><span><span class="t">B2B platform for car insurance claims</span><span class="r">product designer, under NDA</span><span class="d">350+ companies use it. I own design end to end, from calculations to the design system.</span></span><span class="yr">2024 to now</span></a></li>
+        <li><a class="row" href="cases/study-groups/"><span class="b" style="background:#b933ad">g</span><span><span class="t">Samantha Smith’s Group</span><span class="r">UX designer, NGO language programme</span><span class="d">Replaced one Excel file with a tool for coordinators. I designed it and built it in Tooljet.</span></span><span class="yr">2023 to 2024</span></a></li>
+        <li><div class="row"><span class="b" style="background:#6d6e71">f</span><span><span class="t">Freelance</span><span class="r">UX/UI designer</span><span class="d">Apps and sites in education, health and e‑commerce, with founders and small dev teams.</span></span><span class="yr">2021 to 2023</span></div></li>
+        <li><a class="row" href="cases/tiho/"><span class="b y" style="background:#fccc0a">t</span><span><span class="t">Tiho</span><span class="r">my own app</span><span class="d">A calm tracker for people with a chronic condition. In testing.</span></span><span class="yr">2026</span></a></li>
+      </ul>
+    </section>
+
+    <section id="community" aria-labelledby="cmh">
+      <h2 id="cmh">community</h2>
+      <p class="sub">The people who make it worth it.</p>
+      <div class="club">
+        <span class="logo" aria-hidden="true">pp</span>
+        <h3>Pixel Panic <a href="https://www.instagram.com/pixelpanicdesign" aria-label="Pixel Panic on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><span class="role">co-founder</span></h3>
+        <p>A community for designers in Tbilisi and Batumi. I’m one of three co-founders and run the brand, content and speakers.</p>
+      </div>
+      <div class="strip" data-group="Pixel Panic">
+        <button class="shot" type="button" style="--r:-2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">design systems meetup</span></button>
+        <button class="shot" type="button" style="--r:1.5deg"><span class="frame"><span class="ph r54"><span class="ghost">photo</span></span></span><span class="cap">AI tools talk and Q&amp;A</span></button>
+        <button class="shot" type="button" style="--r:-1deg"><span class="frame"><span class="ph r54"><span class="ghost">photo</span></span></span><span class="cap">IT venting night</span></button>
+        <button class="shot" type="button" style="--r:2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">sprint lectures</span></button>
+      </div>
+      <div class="nums">
+        <div><b>65</b><span>designers signed up</span></div>
+        <div><b>23</b><span>reached the final</span></div>
+        <div><b>5</b><span>mentors on every project</span></div>
+        <p>Our accessibility design sprint: two lectures, one week of work, and a real patient community to design for.</p>
+      </div>
+    </section>
+
+    <section id="outside" aria-labelledby="odh">
+      <h2 id="odh">outside work</h2>
+      <p class="sub">What I do when I’m not in Figma.</p>
+      <div class="odd">
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>street photography</b><span>a shot I like</span></figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>running</b><span>usually in the morning</span></figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>museums</b><span>the dustier the better</span></figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>languages</b><span>learning German and French</span></figcaption></figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><div class="nm">Julie Semtsova</div><div class="tm"><span id="clock">Tbilisi</span></div></div>
+    <div><h4>pages</h4><ul><li><a href="./">work</a></li><li><a href="about.html">about</a></li></ul></div>
+    <div><h4>let’s talk</h4><ul><li><a href="mailto:yuliyasuxui@gmail.com">yuliyasuxui@gmail.com</a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a></li><li><a href="https://github.com/julie566">GitHub</a></li></ul></div>
+  </footer>
+</div>
+
+<dialog id="viewer" aria-label="Photo">
+  <div class="vz">
+    <div id="vph"></div>
+    <div class="vbar">
+      <button class="vb" type="button" data-step="-1" aria-label="Previous photo">‹</button>
+      <p><span id="vcap"></span><small id="vcount"></small></p>
+      <button class="vb" type="button" data-step="1" aria-label="Next photo">›</button>
+      <button class="vb" type="button" data-close aria-label="Close">×</button>
+    </div>
+  </div>
+</dialog>
+
+<span class="cur" id="cur" aria-hidden="true"></span>
+<script>
+(function(){
+  var root=document.documentElement,cur=document.getElementById('cur');
+
+  // section nav follows the scroll
+  var links=[].slice.call(document.querySelectorAll('.side a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){var y=innerHeight*.35,on=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)on=i;});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)on=secs.length-1;
+    links.forEach(function(a,i){a.classList.toggle('on',i===on);if(i===on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  // photo viewer: arrows, Escape, focus back to the photo
+  var d=document.getElementById('viewer'),vph=document.getElementById('vph'),vcap=document.getElementById('vcap'),vcount=document.getElementById('vcount'),list=[],idx=0,from=null;
+  function show(){var s=list[idx];vph.innerHTML='';var ph=s.querySelector('.ph').cloneNode(true);vph.appendChild(ph);
+    vcap.textContent=s.querySelector('.cap').textContent;vcount.textContent=(idx+1)+' of '+list.length;}
+  document.querySelectorAll('.strip').forEach(function(g){var shots=[].slice.call(g.querySelectorAll('.shot'));
+    shots.forEach(function(s,i){s.setAttribute('aria-label','Open photo: '+s.querySelector('.cap').textContent);
+      s.addEventListener('click',function(){list=shots;idx=i;from=s;show();d.showModal();});});});
+  d.addEventListener('click',function(e){var b=e.target.closest('[data-step]');
+    if(b){idx=(idx+Number(b.dataset.step)+list.length)%list.length;show();return;}
+    if(e.target===d||e.target.closest('[data-close]'))d.close();});
+  d.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){idx=(idx+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;show();}});
+  d.addEventListener('close',function(){if(from)from.focus();});
+
+  // local time in Tbilisi
+  var clock=document.getElementById('clock');
+  function tick(){try{clock.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tbilisi'})+' in Tbilisi';}catch(e){}}
+  tick();setInterval(tick,30000);
+
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    root.classList.add('dot');
+    addEventListener('pointermove',function(e){cur.style.opacity=1;cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
+      cur.classList.toggle('big',!!e.target.closest('a,button'));
+      var host=d.open?d:document.body;if(cur.parentNode!==host)host.appendChild(cur);});
+    document.addEventListener('pointerleave',function(){cur.style.opacity=0;});
+  }
+})();
+</script>
+</body>
+</html>

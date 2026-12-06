@@ -357,7 +357,6 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
     .cap{grid-template-columns:44px 1fr 44px;gap:10px;min-height:0}
   .nb{width:44px;height:44px}
   .foot{grid-template-columns:1fr auto;margin-top:18px}.foot .n{grid-column:2}
-  .foot .t{display:none}
   .sp.wide{flex-direction:column;align-items:flex-start}
   .spg,.spg:has(.yt:not([hidden])){grid-template-columns:1fr}
 }
@@ -418,7 +417,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   </main>
 
   <footer class="foot">
-    <span class="t" id="clock">Tbilisi</span>
+    <span class="t">made with eternal love for nyc</span>
     <nav class="dock" aria-label="Main"><a class="on" href="./" aria-current="page">work</a><a href="about.html">about</a></nav>
     <span class="n" id="count" aria-hidden="true"></span>
   </footer>
@@ -648,10 +647,6 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 
   layout();goTo(0);
 
-  // local time
-  var clock=document.getElementById('clock');
-  function tick(){try{clock.textContent='tbilisi, '+new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tbilisi'});}catch(e){}}
-  tick();setInterval(tick,30000);
 
   document.querySelectorAll('[data-sq]').forEach(function(b){b.addEventListener('click',function(){d.showModal();});});
   function shut(){if(!d.open||d.classList.contains('out'))return;if(reduce){d.close();return;}d.classList.add('out');setTimeout(function(){d.classList.remove('out');d.close();},200);}

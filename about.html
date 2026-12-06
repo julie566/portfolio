@@ -25,70 +25,41 @@ a{color:inherit}
 .side a:hover,.side a.on{color:var(--ink)}
 .side a.on::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
 
-section{padding-top:96px}
-h2{font:500 clamp(26px,3vw,34px)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 6px}
-.sub{color:var(--muted);margin:0 0 32px}
+section{padding-top:88px}
+/* section names are quiet labels; the text carries the page */
+h2{font:400 15px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:0 0 18px}
+/* prose with numbered lists inside the sentence */
+.prose{max-width:620px}
+.prose p{font-size:20px;line-height:1.55;margin:0 0 20px;text-wrap:pretty}
+.prose a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(243,236,220,.45);transition:text-decoration-color .2s}
+.prose a:hover{text-decoration-color:currentColor}
+.n{color:var(--muted);font-variant-numeric:tabular-nums}
+.yr{color:var(--muted);font-size:15px;white-space:nowrap;margin-left:4px}
 
 /* photo placeholders: fixed ratio, nothing stretches */
 .ph{position:relative;display:block;width:100%;background:var(--tint);border-radius:6px;overflow:hidden}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph .ghost{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--muted);font-size:14px;text-align:center;padding:12px}
-.ph .ghost svg{width:28px;height:28px;opacity:.7}
 .r45{aspect-ratio:4/5;--ar:.8}.r54{aspect-ratio:5/4;--ar:1.25}.r43{aspect-ratio:4/3;--ar:1.333}.r11{aspect-ratio:1;--ar:1}
 
 /* hi */
-.hi{display:grid;grid-template-columns:minmax(220px,300px) 1fr;gap:56px;align-items:start}
-.portrait{margin:0}
-.portrait .frame{background:var(--frame);padding:10px;border-radius:10px;box-shadow:0 12px 34px rgba(11,31,75,.14);rotate:-2deg;transition:rotate .5s var(--ease)}
+#hi{padding-top:56px}
+.hi{display:grid;grid-template-columns:minmax(0,620px) minmax(180px,250px);justify-content:space-between;gap:48px;align-items:start}
+.hi h1{font:500 clamp(30px,3.4vw,40px)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 22px}
+.portrait{margin:8px 0 0}
+.portrait .frame{background:var(--frame);padding:10px;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.3);rotate:3deg;transition:rotate .5s var(--ease)}
 .portrait:hover .frame{rotate:0deg}
-.portrait figcaption{font-size:14px;color:var(--muted);margin-top:14px;text-align:center}
-.hi h1{font:500 clamp(30px,3.4vw,40px)/1.1 var(--sans);letter-spacing:-.02em;margin:6px 0 6px}
-#hi{padding-top:40px}
-.meta{display:flex;flex-wrap:wrap;gap:6px 22px;color:var(--muted);margin:10px 0 22px;padding:0;list-style:none}
-.meta li{display:flex;gap:8px;align-items:center}
-.meta svg{width:18px;height:18px;flex:none}
-.hi p{max-width:60ch;margin:0 0 14px}
 
-/* work */
-.rows{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.rows li{border-bottom:1px solid var(--line)}
-.row{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:center;padding:18px 0;text-decoration:none}
-.b{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:700 20px var(--sans);color:#fff;transition:transform .35s var(--ease)}
-.b.y{color:#111}
-.row .t{font:500 19px/1.25 var(--sans)}
-.row .r{display:block;font-size:15px;color:var(--muted);margin-top:2px}
-.row .d{display:block;font-size:16px;margin-top:6px;max-width:58ch}
-.row .yr{color:var(--muted);font-size:15px;white-space:nowrap;align-self:start;padding-top:8px}
-a.row:hover .b{transform:scale(1.12) rotate(-8deg)}
-a.row:hover .t{text-decoration:underline;text-underline-offset:4px}
-.row .go{font-size:15px;color:var(--muted)}
-
-/* community */
-.club{display:grid;grid-template-columns:auto 1fr minmax(240px,380px);gap:16px 24px;align-items:center}
-.logo{width:64px;height:64px;border-radius:50%;background:var(--plate);color:var(--on-plate);display:grid;place-items:center;font:700 20px var(--sans);letter-spacing:-.02em}
-.club h3{font:500 24px/1.2 var(--sans);margin:0;display:flex;align-items:center;gap:6px}
-.club h3 a{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;color:var(--muted)}
-.club h3 a:hover{background:var(--line);color:var(--ink)}
-.club h3 svg{width:20px;height:20px}
-.club .role{display:block;font:400 15px var(--sans);color:var(--muted);margin-top:2px}
-.club p{margin:0;font-size:16px}
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:end;margin:34px 0 0}
+/* photos */
+.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:end;margin:30px 0 40px}
+.strip.fan{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
 .shot{all:unset;display:block;cursor:pointer;border-radius:10px}
-.shot .frame{display:block;background:var(--frame);padding:8px;border-radius:8px;box-shadow:0 10px 26px rgba(11,31,75,.13);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
-.shot:hover .frame,.shot:focus-visible .frame{rotate:0deg;translate:0 -6px;box-shadow:0 18px 36px rgba(11,31,75,.2)}
+.shot .frame{display:block;background:var(--frame);padding:8px;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.28);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
+.shot:hover .frame,.shot:focus-visible .frame{rotate:0deg;translate:0 -6px;box-shadow:0 18px 36px rgba(0,0,0,.4)}
 .shot .cap{display:block;font-size:14px;line-height:1.35;color:var(--muted);margin-top:12px}
-.nums{display:flex;flex-wrap:wrap;gap:12px 40px;margin:40px 0 0;padding:22px 24px;background:var(--tint);border-radius:18px}
-.nums div{min-width:120px}
-.nums b{display:block;font:500 40px/1 var(--sans);letter-spacing:-.03em}
-.nums span{color:var(--muted);font-size:15px}
-.nums p{flex:1 1 280px;margin:0;align-self:center;font-size:16px}
-
-/* outside work */
-.odd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.odd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
 .odd figure{margin:0}
-.odd figcaption{margin-top:10px}
-.odd figcaption b{display:block;font-weight:500}
-.odd figcaption span{font-size:15px;color:var(--muted)}
+.odd figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 
 /* footer */
 footer{margin:120px 0 0;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
@@ -124,13 +95,14 @@ dialog[open]{animation:pop .38s var(--ease)}
   .side{position:sticky;top:0;flex-direction:row;gap:4px;overflow-x:auto;background:var(--paper);margin:0 -28px;padding:6px 110px 6px 28px;border-bottom:1px solid var(--line)}
   .side a{padding:10px 12px 10px 16px;white-space:nowrap}.side a.on::before{left:4px}
   section{padding-top:72px}
-  .club{grid-template-columns:auto 1fr}.club p{grid-column:1/-1}
   .strip,.odd{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .strip.fan{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:640px){
   .page{padding:12px 18px 48px}.side{margin:0 -18px;padding:6px 100px 6px 18px}
-  .hi{grid-template-columns:1fr;gap:28px}.portrait{max-width:280px}
-  .row{grid-template-columns:40px 1fr}.row .yr{grid-column:2;padding-top:0}
+  .hi{grid-template-columns:1fr;gap:28px}.portrait{max-width:220px;order:-1}
+  .prose p{font-size:18px}
+  .strip.fan{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer{grid-template-columns:1fr}footer ul{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
@@ -204,42 +176,32 @@ body{padding-bottom:88px}
   <main>
     <section id="hi" aria-labelledby="hih">
       <div class="hi">
-        <figure class="portrait">
-          <div class="frame"><span class="ph r45"><span class="ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-8 8"/></svg>photo of me</span></span></div>
-          <figcaption>a line about where this photo is from</figcaption>
-        </figure>
-        <div>
+        <div class="prose">
           <h1 id="hih">Hi, I’m Julie.</h1>
-          <ul class="meta">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Tbilisi</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg>B.A. in teaching German and English</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg>5 years in product design</li>
-          </ul>
-          <p>I’m an AI-native product designer. I design tools for people who work under pressure: experts with money on the line, coordinators lost in spreadsheets, and people living with a chronic condition.</p>
-          <p>Most of my work is B2B. I own design from the first question to the shipped screen, and I check it with the people who use it.</p>
-          <p>Before design I trained as a teacher. I moved from the US to Tbilisi, where I co-founded a design community.</p>
+          <p>I’m an AI-native product designer in Tbilisi. I design tools for people who work under pressure: <span class="n">(1)</span> experts with money on the line, <span class="n">(2)</span> coordinators lost in spreadsheets, and <span class="n">(3)</span> people living with a chronic condition.</p>
+          <p>I’ve been in product design for 5 years. Before that, I got a B.A. in teaching German and English, and moved from the US to Tbilisi.</p>
+          <p>How I work: <span class="n">(1)</span> I own design from the first question to the shipped screen, <span class="n">(2)</span> I check it with the people who use it, <span class="n">(3)</span> I prototype in code, and <span class="n">(4)</span> I care about accessibility.</p>
         </div>
+        <figure class="portrait">
+          <div class="frame"><span class="ph r11"><img src="img/me.jpg" width="320" height="320" alt="Julie s"></span></div>
+        </figure>
       </div>
     </section>
 
     <section id="work" aria-labelledby="wkh">
       <h2 id="wkh">work</h2>
-      <p class="sub">Where I’ve been, newest first.</p>
-      <ul class="rows">
-        <li><a class="row" href="./#work"><span class="b" style="background:#0039a6">c</span><span><span class="t">B2B SaaS platform</span><span class="r">product designer</span><span class="d">350+ companies use it. I own design end to end, from calculations to the design system.</span></span><span class="yr">2024 to now</span></a></li>
-        <li><a class="row" href="cases/tiho/"><span class="b y" style="background:#fccc0a">t</span><span><span class="t">Tiho</span><span class="r">web prototype</span><span class="d">A calm tracker for people with a chronic condition. In testing.</span></span><span class="yr">2026</span></a></li>
-        <li><a class="row" href="cases/study-groups/"><span class="b" style="background:#b933ad">g</span><span><span class="t">Samantha Smith’s Group</span><span class="r">UX designer, edtech platform</span><span class="d">A dashboard for coordinators that replaced one Excel file. I designed it and built it in Tooljet, a no-code tool.</span></span><span class="yr">2023 to 2024</span></a></li>
-        <li><div class="row"><span class="b" style="background:#6d6e71">f</span><span><span class="t">Freelance</span><span class="r">UX/UI designer</span><span class="d">Apps and sites in education, health and e‑commerce, with founders and small dev teams.</span></span><span class="yr">2021 to 2023</span></div></li>
-      </ul>
+      <div class="prose">
+        <p>Now I design a B2B SaaS platform that 350+ companies use. I own its design end to end, from <a href="cases/calculation-results/">calculation results</a> to the <a href="cases/design-system/">design system</a>. <span class="yr">2024 to now</span></p>
+        <p>On the side, I build <a href="cases/tiho/">tiho</a>, a web prototype of a calm tracker for people with a chronic condition. It is in testing. <span class="yr">2026</span></p>
+        <p>Before that, I <span class="n">(1)</span> designed a dashboard for coordinators at <a href="cases/study-groups/">Samantha Smith’s Group</a>, an edtech platform, and built it in Tooljet, a no-code tool <span class="yr">2023 to 2024</span>, and <span class="n">(2)</span> worked freelance on apps and sites in education, health and e‑commerce, with founders and small dev teams <span class="yr">2021 to 2023</span>.</p>
+      </div>
     </section>
 
     <section id="community" aria-labelledby="cmh">
       <h2 id="cmh">community</h2>
-      <p class="sub">The people who make it worth it.</p>
-      <div class="club">
-        <span class="logo" aria-hidden="true">pp</span>
-        <h3>Pixel Panic <a href="https://www.instagram.com/pixelpanicdesign" aria-label="Pixel Panic on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a><span class="role">co-founder</span></h3>
-        <p>A community for designers in Tbilisi and Batumi. I’m one of three co-founders and run the brand, content and speakers.</p>
+      <div class="prose">
+        <p>I co-founded <a href="https://www.instagram.com/pixelpanicdesign">Pixel Panic</a>, a community for designers in Tbilisi and Batumi. As one of three co-founders, I <span class="n">(1)</span> run the brand, <span class="n">(2)</span> make the content, and <span class="n">(3)</span> find the speakers.</p>
+        <p>So far we have had <span class="n">(1)</span> a design systems meetup, <span class="n">(2)</span> an AI tools talk with Q&amp;A, <span class="n">(3)</span> IT venting nights, and <span class="n">(4)</span> an accessibility design sprint.</p>
       </div>
       <div class="strip" data-group="Pixel Panic">
         <button class="shot" type="button" style="--r:-2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">design systems meetup</span></button>
@@ -247,22 +209,28 @@ body{padding-bottom:88px}
         <button class="shot" type="button" style="--r:-1deg"><span class="frame"><span class="ph r54"><span class="ghost">photo</span></span></span><span class="cap">IT venting night</span></button>
         <button class="shot" type="button" style="--r:2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">sprint lectures</span></button>
       </div>
-      <div class="nums">
-        <div><b>65</b><span>designers signed up</span></div>
-        <div><b>23</b><span>reached the final</span></div>
-        <div><b>5</b><span>mentors on every project</span></div>
-        <p>Our accessibility design sprint: two lectures, one week of work, and a real patient community to design for.</p>
+      <div class="prose">
+        <p>The sprint had <span class="n">(1)</span> two lectures, <span class="n">(2)</span> one week of work, and <span class="n">(3)</span> a real patient community to design for. 65 designers signed up, 23 reached the final, and every project had 5 mentors.</p>
+      </div>
+      <div class="strip fan" data-group="The accessibility sprint">
+        <button class="shot" type="button" style="--r:-3deg"><span class="frame"><span class="ph r45"><img src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">six ideas about inclusion, from a lecture</span></button>
+        <button class="shot" type="button" style="--r:2deg"><span class="frame"><span class="ph r45"><img src="img/sp_lec2.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">WCAG in practice, from a lecture</span></button>
+        <button class="shot" type="button" style="--r:-1.5deg"><span class="frame"><span class="ph r45"><img src="img/sp_check.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">what mentors told the teams at the checkpoint</span></button>
+        <button class="shot" type="button" style="--r:2.5deg"><span class="frame"><span class="ph r45"><img src="img/sp_choice.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">a finisher’s card with the mentors’ choice mark</span></button>
+        <button class="shot" type="button" style="--r:-2deg"><span class="frame"><span class="ph r45"><img src="img/sp_done.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">sprint done</span></button>
       </div>
     </section>
 
     <section id="outside" aria-labelledby="odh">
       <h2 id="odh">outside work</h2>
-      <p class="sub">What I do when I’m not in Figma.</p>
+      <div class="prose">
+        <p>When I’m not in Figma, I <span class="n">(1)</span> take street photos, <span class="n">(2)</span> run, usually in the morning, <span class="n">(3)</span> go to museums, the dustier the better, and <span class="n">(4)</span> learn German and French.</p>
+      </div>
       <div class="odd">
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>street photography</b><span>a shot I like</span></figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>running</b><span>usually in the morning</span></figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>museums</b><span>the dustier the better</span></figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption><b>languages</b><span>learning German and French</span></figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>street photography</figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>running</figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>museums</figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>languages</figcaption></figure>
       </div>
     </section>
   </main>

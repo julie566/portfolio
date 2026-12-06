@@ -1,0 +1,56 @@
+/* shared by the case pages and about */
+
+/* the browser's own sideways back gesture is replaced by ours (side.js) */
+html{overscroll-behavior-x:none}
+
+/* contacts: always on the right, a mirror of the section list on the left.
+   Portrait and name on top, then only icons; a link's name slides out to the left on hover, focus or tap */
+.reach{position:fixed;top:0;right:max(16px,calc((100vw - min(1040px,100vw - 440px)) / 2 - 196px));padding:calc(min(200px,24vh) - 10px) 0 24px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;font:15px/1 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#96938c}
+.reach-me{display:flex;align-items:center;gap:10px;margin:0 2px 12px 0;color:#f1ede4}
+.reach-me b{font-weight:500;white-space:nowrap}
+.reach-ava{flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#f3ecdc;color:#18191b;display:grid;place-items:center;font-weight:700;font-size:12px;box-shadow:0 0 0 1px rgba(243,236,220,.18)}
+.reach-ava img{width:100%;height:100%;object-fit:cover;display:block}
+.reach ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.reach li{position:relative}
+.reach li>a{position:relative;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:inherit;text-decoration:none;transition:color .2s ease,background-color .2s ease,scale .12s ease-out}
+.reach li>a:hover,.reach li>a:focus-visible,.reach li.menu>a{color:#9db7ff;background:rgba(243,236,220,.07)}
+.reach li>a:active{scale:.9}
+.reach li>a:focus-visible{outline:2px solid #9db7ff;outline-offset:2px}
+.reach svg{flex:none;width:18px;height:18px}
+/* the name: a small pill that slides out to the left of the icon */
+.reach li>a span{position:absolute;right:calc(100% + 8px);top:50%;padding:7px 11px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 20px rgba(0,0,0,.3);color:#f3ecdc;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(8px,-50%);transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
+.reach li>a:hover span,.reach li>a:focus-visible span,.reach li>a:active span,.reach li>a.say span{opacity:1;transform:translate(0,-50%)}
+.reach li.menu>a span{opacity:0}
+/* the email menu (mail.css) opens to the left of the icon here */
+.reach .mailpick{left:auto;right:calc(100% + 8px);top:50%;transform:translate(8px,-50%) scale(.97);transform-origin:100% 50%}
+.reach .menu .mailpick{transform:translate(0,-50%)}
+
+/* narrower screens: no margin to sit in, so the icons ride in a slim pill on the right edge */
+@media (max-width:1199px){
+  .reach{top:50%;right:10px;padding:5px;transform:translateY(-50%);border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#b2b3b7}
+  .reach ul{gap:2px}
+  .reach-me{display:block;margin:0 0 4px}
+  .reach-me b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .reach-ava{width:36px;height:36px}
+  .reach li>a span,.reach .mailpick{right:calc(100% + 12px)}
+}
+/* phones: only a small tab with the portrait sticks out of the right edge; a tap unfolds the icons */
+@media (max-width:760px){
+  .reach{right:0;padding:4px 6px 4px 4px;border-right:0;border-radius:999px 0 0 999px;transition:border-radius .25s ease,box-shadow .3s ease}
+  .reach.open{border-radius:22px 0 0 22px;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 22px rgba(61,99,255,.32)}
+  .reach-me{display:block;margin:0;cursor:pointer;border-radius:50%;-webkit-tap-highlight-color:transparent}
+  .reach-me:focus-visible{outline:2px solid #9db7ff;outline-offset:2px}
+  .reach-ava,.reach li>a{width:32px;height:32px}
+  .reach svg{width:16px;height:16px}
+  .reach ul{max-height:0;margin:0;opacity:0;visibility:hidden;overflow:hidden;transition:max-height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s .3s}
+  .reach.open ul{max-height:240px;margin-top:4px;opacity:1;visibility:visible;transition:max-height .3s cubic-bezier(.2,.8,.2,1),margin .3s cubic-bezier(.2,.8,.2,1),opacity .2s ease .05s;animation:unclip .3s step-end forwards}
+}
+/* the icons stay clipped while the tab unfolds, then the names and the mail menu may stick out */
+@keyframes unclip{from{overflow:hidden}to{overflow:visible}}
+
+/* swipe hint: an arrow peeks in from the edge you are swiping towards */
+.swipe-hint{--p:0;position:fixed;top:50%;left:12px;z-index:70;display:flex;align-items:center;gap:8px;padding:10px 16px 10px 12px;border-radius:999px;background:rgba(34,35,38,.92);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 calc(var(--p) * 26px) rgba(61,99,255,.38);color:#f3ecdc;font:700 15px/1 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;opacity:0;pointer-events:none;transform:translate(calc(-40px + var(--p) * 40px),-50%);transition:opacity .15s}
+.swipe-hint svg{width:18px;height:18px;transform:scaleX(-1)}
+.swipe-hint.r{left:auto;right:12px;flex-direction:row-reverse;padding:10px 12px 10px 16px;transform:translate(calc(40px - var(--p) * 40px),-50%)}
+.swipe-hint.r svg{transform:none}
+@media (prefers-reduced-motion:reduce){.reach,.reach ul,.reach.open ul,.reach li>a,.reach li>a span{transition:none}.swipe-hint{transform:translateY(-50%)}.swipe-hint.r{transform:translateY(-50%)}}

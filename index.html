@@ -40,13 +40,16 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 @keyframes uwipe{0%{background-size:100% 1px;background-position:100% var(--uy)}45%{background-size:0 1px;background-position:100% var(--uy)}46%{background-size:0 1px;background-position:0 var(--uy)}100%{background-size:100% 2px;background-position:0 var(--uy)}}
 @media (prefers-reduced-motion:reduce){.links a{animation:none!important;transition:none}}
 .tools{display:flex;align-items:center;gap:10px}
-.sq{position:relative;isolation:isolate;border:0;cursor:pointer;font:600 18px var(--sans);letter-spacing:-.01em;padding:1.5px;border-radius:999px;rotate:-3deg;
-  background:linear-gradient(110deg,#0b1a5e,#2f5bea,#a9c2ff,#4d7cff,#1f3fbf,#0b1a5e) 0 0/300% 100%;animation:flow 6s linear infinite;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:rotate .3s var(--ease),scale .15s ease-out}
-.sq::after{content:"";position:absolute;inset:6px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(14px);opacity:.55;transition:opacity .3s}
-.sq:hover::after{opacity:.8}
-.sq span{display:block;background:var(--paper);color:var(--ink);padding:13px 26px;border-radius:999px}
-.sq:hover{animation-duration:1.6s;rotate:-1deg}
-.sq:active{scale:.94}
+/* sidequests and the button in its popup: the same pill as work/about at the bottom */
+.sq,.go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:4px;border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);font:16px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#f3ecdc;cursor:pointer;text-decoration:none;transition:scale .15s ease-out,box-shadow .35s ease}
+.sq span,.go span{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#18191b;font-weight:700}
+.sq::before,.go::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#0b1a5e,#1f3fbf,#4d7cff,#a9c2ff,#2f5bea,#0b1a5e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.sq:hover::before,.sq:focus-visible::before,.go:hover::before,.go:focus-visible::before{opacity:.9;animation-play-state:running}
+.sq:active::before,.go:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
+.sq:hover,.sq:focus-visible,.go:hover,.go:focus-visible{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(61,99,255,.38)}
+.sq:active,.go:active{scale:.97}
+.sq:focus-visible,.go:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
+.go svg{width:18px;height:18px;transition:translate .25s var(--ease)}.go:hover svg{translate:3px 0}
 @keyframes flow{to{background-position:300% 0}}
 
 /* the rail: wheel moves it sideways (thano), the ends curve away (maria vareva) */
@@ -344,18 +347,8 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 .spoil{padding:0 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:5px;color:transparent;text-shadow:0 0 7px var(--ink);background:radial-gradient(circle at 20% 30%,rgba(243,236,220,.28) 1px,transparent 1.5px) 0 0/7px 7px,var(--line);animation:fizz 1.2s steps(4) infinite;transition:color .3s,text-shadow .3s,background-color .3s}
 @keyframes fizz{to{background-position:7px 7px,0 0}}
 .sp:hover .spoil,.sp:focus-visible .spoil,.spoil.open{color:var(--ink);text-shadow:none;background:transparent;animation:none}
-/* the button in the popup looks like the sidequests button: dark, a thin ring flowing in deep blues, a soft blue glow */
-.go{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;border:1.5px solid transparent;
-  background:linear-gradient(var(--paper),var(--paper)) padding-box,linear-gradient(110deg,#0b1a5e,#2f5bea,#a9c2ff,#4d7cff,#1f3fbf,#0b1a5e) 0 0/300% 100% border-box;
-  animation:flow 6s linear infinite;color:var(--ink);text-decoration:none;font:600 18px var(--sans);letter-spacing:-.01em;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:scale .15s ease-out}
-.go::after{content:"";position:absolute;inset:6px;z-index:-1;border-radius:inherit;background:linear-gradient(110deg,#1f3fbf,#4d7cff,#a9c2ff);filter:blur(14px);opacity:.45;transition:opacity .3s}
-.go:hover{animation-duration:1.6s}.go:hover::after{opacity:.8}.go:active{scale:.96}
-.go svg{width:20px;height:20px;transition:translate .25s var(--ease)}.go:hover svg{translate:3px 0}
 
-/* cursor */
-.cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--dot);pointer-events:none;z-index:99;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .2s}
-.cur.big{width:38px;height:38px;margin:-19px 0 0 -19px;opacity:.35!important}
-@media (hover:hover) and (pointer:fine){html.dot,html.dot *{cursor:none!important}}
+
 
 /* desktop: the current project starts at the header's left edge, the next ones wait on the right */
 @media (min-width:761px){
@@ -375,8 +368,9 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   .sp.wide{flex-direction:column;align-items:flex-start}
   .spg,.spg:has(.yt:not([hidden])){grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq::after,.go::after{transition:none}.go,.sq,dialog[open],dialog.out,dialog.out::backdrop{animation:none}.x{transition:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
+@media (prefers-reduced-motion:reduce){.sq::before,.go::before{animation:none}.sq:active,.go:active{scale:none}.nb svg{transition:none}dialog[open],dialog.out,dialog.out::backdrop{animation:none}.x{transition:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
 </style>
+<link rel="stylesheet" href="mail.css">
 </head>
 <body>
 <div class="shell">
@@ -386,7 +380,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
       <p class="what">AI-native product designer for heavy B2B tools</p>
       <p class="aside">kinda healthtech, a11y fan</p>
       <nav class="links" aria-label="Contacts">
-        <a href="mailto:yuliyasuxui@gmail.com">email</a>
+        <span class="mailwrap"><a href="mailto:yuliyasuxui@gmail.com" data-mail>email</a></span>
         <a href="https://t.me/deinade">telegram</a>
         <a href="https://wa.me/995599002336">whatsapp</a>
         <a href="https://www.linkedin.com/in/yuliya-s-uxui">linkedin</a>
@@ -461,27 +455,26 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
         <span class="sp-t"><b>outside work</b><span>Museums, <span class="spoil">the dustier the better</span></span></span>
       </a>
     </div>
-    <a class="go" href="about.html">read the rest on about <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></a>
+    <a class="go" href="about.html"><span>read the rest on about <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></span></a>
   </div>
 </dialog>
 
-<span class="cur" id="cur" aria-hidden="true"></span>
 <script>
 (function(){
-  var root=document.documentElement,d=document.getElementById('sq'),cur=document.getElementById('cur');
+  var root=document.documentElement,d=document.getElementById('sq');
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   // design system hero: the components fall, pile up and can be thrown; then the dark theme switches on
   function dsDrop(h,o){
     o=o||{};var st=h.querySelector('.stage'),els=[].slice.call(st.querySelectorAll('.pc')),th=st.querySelector('.th');
     var G=2600,DT=1/120,IT=10,MU=.55,BIAS=.2,SLOP=1;
-    var B=[],walls=[],arbs={},q=[],k=1,W=0,H=0,raf=0,last=null,acc=0,t=0,calm=0,drag=null,inView=true,on=false,dark=false,settled=false,auto=0,touched=false;
+    var B=[],walls=[],arbs={},q=[],k=1,W=0,H=0,raf=0,last=null,acc=0,t=0,calm=0,drag=null,inView=true,on=false,dark=false,settled=false,auto=0,touched=false,fall=0,dropping=false;
     function mk(w,hh,x,y,stat){var m=w*hh*.001;return {hw:w/2,hh:hh/2,x:x,y:y,a:0,c:1,s:0,vx:0,vy:0,av:0,im:stat?0:1/m,iI:stat?0:12/(m*(w*w+hh*hh)),r:Math.sqrt(w*w+hh*hh)/2,id:0};}
     function size(){var cw=h.clientWidth,ch=h.clientHeight;if(!cw||!ch)return false;
       k=Math.min(.82,Math.max(.55,Math.min(ch/560,cw/600)));W=cw/k;H=ch/k;
       st.style.width=W+'px';st.style.height=H+'px';st.style.transform='scale('+k+')';
       walls=[mk(W*3,200,W/2,H+100,1),mk(200,H*6,-100,0,1),mk(200,H*6,W+100,0,1)];
-      walls.forEach(function(w,i){w.id=1000+i;});
-      B.forEach(function(b){b.x=Math.max(b.hw,Math.min(W-b.hw,b.x));if(b.y>H-b.hh)b.y=H-b.hh;});return true;}
+      walls.forEach(function(w,i){w.id=1000+i;});if(dropping)walls=[];
+      B.forEach(function(b){b.x=Math.max(b.hw,Math.min(W-b.hw,b.x));if(!dropping&&b.y>H-b.hh)b.y=H-b.hh;});return true;}
     // box against box, after Box2D-lite: up to two contact points, normal from a to b
     function clip(v,nx,ny,off){var d0=nx*v[0]+ny*v[1]-off,d1=nx*v[2]+ny*v[3]-off,o=[];
       if(d0<=0)o.push(v[0],v[1]);if(d1<=0)o.push(v[2],v[3]);
@@ -546,11 +539,17 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
     function draw(){B.forEach(function(b){b.el.style.transform='translate('+(b.x-b.hw).toFixed(2)+'px,'+(b.y-b.hh).toFixed(2)+'px) rotate('+b.a.toFixed(4)+'rad)';});}
     function frame(ts){raf=0;if(last!==null)acc+=Math.min(.05,(ts-last)/1000);last=ts;
       while(acc>=DT){step();acc-=DT;}draw();
-      if(calm>90){if(!settled){settled=true;if(o.autoTheme&&!touched)auto=setTimeout(function(){if(!touched)theme(true);},1200);}return;}
+      // the pile has fallen out of sight: start over from the top, in the light theme
+      if(dropping&&B.every(function(b){return b.y-b.r>H+40;})){dropping=false;play(false);return;}
+      if(calm>90){if(!settled){settled=true;if(o.autoTheme&&!touched)auto=setTimeout(function(){if(!touched)theme(true);},1200);
+        clearTimeout(fall);fall=setTimeout(drop,touched?6000:2700);}return;}
       if(inView)raf=requestAnimationFrame(frame);}
+    // a while after it settles, the floor and the sides give way and the whole pile drops through
+    function drop(){if(!on||drag||!B.length)return;dropping=true;settled=false;walls=[];
+      B.forEach(function(b){b.av+=(Math.random()-.5)*1.6;b.vx+=(Math.random()-.5)*60;});wake();}
     function wake(){calm=0;if(!raf&&on&&inView){last=null;raf=requestAnimationFrame(frame);}}
     function theme(d){dark=d;h.setAttribute('data-ds',d?'dark':'light');if(th)th.firstChild.classList.toggle('on',d);if(o.onTheme)o.onTheme(d);}
-    function reset(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);B=[];arbs={};q=[];t=0;acc=0;calm=0;drag=null;settled=false;touched=false;
+    function reset(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);clearTimeout(fall);dropping=false;B=[];arbs={};q=[];t=0;acc=0;calm=0;drag=null;settled=false;touched=false;
       els.forEach(function(e){e.classList.remove('on');e.style.transform='';});theme(false);}
     function play(still){reset();if(!size())return;on=true;var area=0,lim=W*H*.5,at=.15,id=0;
       els.forEach(function(e){var w=e.offsetWidth,hh=e.offsetHeight;if(area+w*hh>lim)return;area+=w*hh;
@@ -563,7 +562,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
       var pt=function(e){var r=h.getBoundingClientRect();return {x:(e.clientX-r.left)/k,y:(e.clientY-r.top)/k};},z=1;
       st.addEventListener('pointerdown',function(e){if(e.button>0||!on)return;var p=pt(e),hit=null;
         for(var i=B.length-1;i>=0;i--){var b=B[i],dx=p.x-b.x,dy=p.y-b.y,lx=b.c*dx+b.s*dy,ly=-b.s*dx+b.c*dy;if(Math.abs(lx)<=b.hw&&Math.abs(ly)<=b.hh){hit={b:b,lx:lx,ly:ly};break;}}
-        if(!hit)return;e.preventDefault();touched=true;clearTimeout(auto);st.setPointerCapture(e.pointerId);
+        if(!hit)return;e.preventDefault();touched=true;clearTimeout(auto);clearTimeout(fall);st.setPointerCapture(e.pointerId);
         drag={b:hit.b,lx:hit.lx,ly:hit.ly,tx:p.x,ty:p.y,x0:e.clientX,y0:e.clientY,t0:e.timeStamp,id:e.pointerId};
         hit.b.el.style.zIndex=++z;h.classList.add('grabbing');wake();});
       st.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var p=pt(e);drag.tx=p.x;drag.ty=p.y;wake();});
@@ -572,7 +571,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
       st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
     }
     return {play:function(){play(false);},still:function(){play(true);},stop:stop,
-      pause:function(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);},
+      pause:function(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);clearTimeout(fall);},
       view:function(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}},
       theme:function(){touched=true;clearTimeout(auto);theme(!dark);}};
   }
@@ -660,10 +659,9 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   prev.addEventListener('click',function(){step(-1);});
   next.addEventListener('click',function(){step(1);});
 
-  // a project on the side gets centred first, the centred one opens
+  // any project opens on the first click; tabbing to one on the side brings it into place
   items.forEach(function(it,i){
-    it.addEventListener('click',function(e){if(i!==active){e.preventDefault();goTo(i);}});
-    it.addEventListener('focus',function(){if(i!==active)goTo(i);});});
+    it.addEventListener('focus',function(){if(i!==active&&it.matches(':focus-visible'))goTo(i);});});
 
   // the wheel and the arrow keys step one project at a time (desktop)
   var acc=0,lock=false;
@@ -684,14 +682,8 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   d.addEventListener('click',function(e){var sp=e.target.closest('.spoil');if(sp&&!sp.classList.contains('open')){e.preventDefault();sp.classList.add('open');}});
   d.addEventListener('close',function(){d.querySelectorAll('.spoil.open').forEach(function(x){x.classList.remove('open');});});
 
-  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-    root.classList.add('dot');
-    addEventListener('pointermove',function(e){cur.style.opacity=1;cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
-      cur.classList.toggle('big',!!e.target.closest('a,button'));
-      var host=d.open?d:document.body;if(cur.parentNode!==host)host.appendChild(cur);});
-    document.addEventListener('pointerleave',function(){cur.style.opacity=0;});
-  }
 })();
 </script>
+<script src="mail.js"></script>
 </body>
 </html>

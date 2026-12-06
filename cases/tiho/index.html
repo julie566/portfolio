@@ -571,24 +571,30 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .tg-act{flex:none;position:relative;height:2.9em;min-width:2.9em;padding:0;border-radius:999px;background:var(--a-ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1em;transition:padding .3s ease}
 .tg-act b{display:none;font-weight:700}
 .tg-act.save{padding:0 1.1em}
-.tg-act.save b{display:block}
+.tg-act.save b:not(.st){display:block}
 .tg-act.save svg{display:none}
 .tg-act.tap::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:tgtap .55s ease-out}
 @keyframes tgtap{from{box-shadow:0 0 0 0 rgba(39,72,201,.6)}to{box-shadow:0 0 0 .9em rgba(39,72,201,0)}}
-.tg-dim{position:absolute;inset:-.7em;z-index:2;border-radius:1.6em;background:rgba(20,20,22,.38);opacity:0;transition:opacity .35s ease;pointer-events:none}
-.tg-sheet{position:absolute;left:-.7em;right:-.7em;bottom:-.7em;z-index:3;background:#fff;color:var(--a-ink);border-radius:1.6em 1.6em 1.3em 1.3em;padding:.6em 1.2em 1em;box-shadow:0 -.5em 2em rgba(0,0,0,.22);opacity:0;transform:translateY(40%);transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s ease;pointer-events:none}
-.tg.listen .tg-dim{opacity:1}
-.tg.listen .tg-sheet{opacity:1;transform:none}
-.tg-grab{display:block;width:2.6em;height:.28em;margin:0 auto .8em;border-radius:1em;background:#9a9a96}
-.tg-sheet b{display:block;font-size:1.05em;font-weight:600}
-.tg-bars{display:flex;align-items:center;gap:.34em;height:2.6em;margin:.5em 0 .6em}
-.tg-bars i{display:block;width:.32em;height:100%;border-radius:.2em;background:var(--a-ink);transform:scaleY(.35);animation:tgbar .8s ease-in-out infinite alternate}
-.tg-bars i:nth-child(2){animation-delay:-.2s}.tg-bars i:nth-child(3){animation-delay:-.5s}.tg-bars i:nth-child(4){animation-delay:-.1s}.tg-bars i:nth-child(5){animation-delay:-.65s}.tg-bars i:nth-child(6){animation-delay:-.35s}.tg-bars i:nth-child(7){animation-delay:-.55s}
+/* voice: the line stays on screen, the mic turns into stop, the voice fills everything above the line */
+.tg-voice{position:absolute;left:-.7em;right:-.7em;top:-.7em;bottom:4.65em;z-index:3;display:flex;flex-direction:column;background:#fff;color:var(--a-ink);border-radius:1.6em;padding:.9em 1.1em 1em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);opacity:0;transform:scale(.97);transform-origin:50% 100%;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tg.listen .tg-voice{opacity:1;transform:none}
+.tg-masc{transition:opacity .3s ease}.tg.listen .tg-masc{opacity:0}
+.tg-vh{display:flex;align-items:center;gap:.6em}
+.tg-vh b{font-size:1.1em;font-weight:600}
+.tg-time{display:flex;align-items:center;gap:.35em;font-size:.82em;color:var(--a-mute);font-variant-numeric:tabular-nums}
+.tg-time::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#d9a68c;animation:tgblink 1s steps(1) infinite}
+.tg-x{margin-left:auto;padding:.4em .95em;border-radius:999px;box-shadow:inset 0 0 0 .1em #5f5f5c;font-weight:600;font-size:.82em}
+.tg-bars{display:flex;align-items:center;justify-content:center;gap:.42em;height:3.6em;margin:auto 0}
+.tg-bars i{display:block;width:.38em;height:100%;border-radius:.2em;background:var(--a-ink);transform:scaleY(.3);animation:tgbar .8s ease-in-out infinite alternate}
+.tg-bars i:nth-child(2){animation-delay:-.2s}.tg-bars i:nth-child(3){animation-delay:-.5s}.tg-bars i:nth-child(4){animation-delay:-.1s}.tg-bars i:nth-child(5){animation-delay:-.65s}.tg-bars i:nth-child(6){animation-delay:-.35s}.tg-bars i:nth-child(7){animation-delay:-.55s}.tg-bars i:nth-child(8){animation-delay:-.25s}.tg-bars i:nth-child(9){animation-delay:-.7s}.tg-bars i:nth-child(10){animation-delay:-.05s}.tg-bars i:nth-child(11){animation-delay:-.45s}
 @keyframes tgbar{to{transform:scaleY(1)}}
-.tg-sheet p{margin:0 0 .6em;font-size:.95em}
-.tg-ai{display:flex;gap:.5em;margin-bottom:.7em;padding:.55em .8em;border-radius:.8em;background:var(--a-ai);font-size:.82em}
-.tg-x{display:block;padding:.55em;border-radius:999px;box-shadow:inset 0 0 0 .1em #5f5f5c;text-align:center;font-weight:600;font-size:.9em}
-@media (prefers-reduced-motion:reduce){.tg-ring,.tg-masc,.tg-caret,.tg-bars i{animation:none}.tg-card,.tg-sheet,.tg-dim{transition:none}}
+.tg-ai{display:flex;gap:.5em;padding:.5em .8em;border-radius:.8em;background:var(--a-ai);font-size:.8em}
+.tg-rec{display:none;color:var(--a-mute)}
+.tg.listen .tg-ph{display:none}.tg.listen .tg-rec{display:inline}
+.tg-act .st{display:none;align-items:center;gap:.45em;font-weight:700}
+.tg-act .st::before{content:"";width:.7em;height:.7em;border-radius:.15em;background:currentColor}
+.tg-act.stop{padding:0 1.1em}.tg-act.stop .st{display:flex}.tg-act.stop svg{display:none}
+@media (prefers-reduced-motion:reduce){.tg-ring,.tg-masc,.tg-caret,.tg-bars i,.tg-time::before{animation:none}.tg-card,.tg-voice{transition:none}}
 .plate .tg{font-size:16px}
 @media (max-width:520px){.plate .tg{font-size:13px}}
 </style>
@@ -704,10 +710,9 @@ body{padding-bottom:88px}
         <div class="tg-wrap">
           <svg class="tg-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg>
           <div class="tg-ring"></div>
-          <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">anything else?</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b></span></div>
+          <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">anything else?</span><span class="tg-rec">recording</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b><b class="st">stop</b></span></div>
         </div>
-        <div class="tg-dim"></div>
-        <div class="tg-sheet"><span class="tg-grab"></span><b>listening</b><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-x">cancel</span></div>
+        <div class="tg-voice"><span class="tg-vh"><b>listening</b><span class="tg-time">0:00</span><span class="tg-x">cancel</span></span><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-ai">✦ AI turns speech into text. It can mishear, so check before saving</span></div>
       </div>
     </div>
     <figcaption class="stage-bar">
@@ -977,7 +982,7 @@ body{padding-bottom:88px}
   function $(id){return document.getElementById(id);}
   // tiho hero: type or speak into the line, save, the card above changes
   function tihoGen(el){
-    var q=function(s){return el.querySelector(s);},card=q('.tg-card'),K=q('.tg-k'),T=q('.tg-t'),S=q('.tg-s'),field=q('.tg-field'),txt=q('.tg-txt'),act=q('.tg-act');
+    var q=function(s){return el.querySelector(s);},card=q('.tg-card'),K=q('.tg-k'),T=q('.tg-t'),S=q('.tg-s'),field=q('.tg-field'),txt=q('.tg-txt'),act=q('.tg-act'),tm=q('.tg-time');
     var steps=[{say:'pasta and salad for lunch',k:'saved',t:'lunch: pasta, salad',s:'today, 1:40 PM'},
       {voice:1,say:'fingers really numb after a shower',k:'saved',t:'numb fingers, strong',s:'today, after a hot shower'},
       {say:'when were my fingers numb last?',k:'from your entries',t:'yesterday, 8:47 PM',s:'3 times in 30 days, each time after heat'},
@@ -985,11 +990,13 @@ body{padding-bottom:88px}
     var tok=0,n=0;
     function wait(ms,t){return new Promise(function(ok,no){setTimeout(function(){t===tok?ok():no();},ms);});}
     function tap(){act.classList.remove('tap');void act.offsetWidth;act.classList.add('tap');}
-    function clear(){txt.textContent='';field.classList.remove('typing');act.classList.remove('save','tap');el.classList.remove('listen');}
+    function clear(){txt.textContent='';field.classList.remove('typing');act.classList.remove('save','tap','stop');el.classList.remove('listen');tm.textContent='0:00';}
     async function loop(t){
       try{for(;;){var s=steps[n%steps.length];
         await wait(900,t);
-        if(s.voice){tap();await wait(500,t);el.classList.add('listen');await wait(2600,t);el.classList.remove('listen');await wait(350,t);
+        if(s.voice){tap();await wait(450,t);el.classList.add('listen');act.classList.add('stop');
+          for(var sec=1;sec<=3;sec++){await wait(1000,t);tm.textContent='0:0'+sec;}await wait(300,t);
+          tap();await wait(280,t);el.classList.remove('listen');act.classList.remove('stop');await wait(350,t);
           field.classList.add('typing');txt.textContent=s.say;act.classList.add('save');await wait(1300,t);}
         else{field.classList.add('typing');for(var c=1;c<=s.say.length;c++){txt.textContent=s.say.slice(0,c);if(c===1)act.classList.add('save');await wait(42,t);}await wait(700,t);}
         tap();await wait(300,t);card.classList.add('out');await wait(360,t);

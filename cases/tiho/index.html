@@ -315,6 +315,14 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .related a:hover{transform:translateY(-3px)}
 .related b{font-family:var(--font-display);font-size:clamp(20px,2.6vw,26px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
 .related span{font-size:15px;color:var(--muted)}
+/* other cases: a faint light sweeps across the card on hover, a press dims it for a moment */
+.related a{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),background-color .3s var(--ease),scale .12s ease-out}
+.related a::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(169,194,255,.06) 44%,rgba(169,194,255,.11) 50%,rgba(169,194,255,.06) 56%,transparent 70%) 100% 0/250% 100% no-repeat}
+.related a:hover::after,.related a:focus-visible::after{animation:sheen 1.2s cubic-bezier(.3,.7,.3,1) both}
+.related a:active{scale:.99}
+.related a:active::after{background-color:rgba(169,194,255,.04)}
+@keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.related a::after{animation:none!important}.related a:active{scale:none}}
 @media (max-width:759px){.before-pair{grid-template-columns:1fr}}
 
 /* "before" rebuilt in English as live HTML: old look, same steps */

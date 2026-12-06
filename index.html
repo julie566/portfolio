@@ -290,7 +290,15 @@ dialog[open]{animation:pop .42s var(--ease)}
 .dz{padding:26px 28px 28px;position:relative}
 .dz h2{font:500 clamp(30px,5vw,44px)/1.05 var(--sans);letter-spacing:-.03em;margin:0 44px 10px 0}
 .dz p{margin:0 0 10px;max-width:52ch}
-.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:24px;cursor:pointer}
+.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:24px;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,rotate .35s var(--ease),scale .15s ease-out}
+.x svg{width:20px;height:20px}
+.x:hover{background:rgba(243,236,220,.24);rotate:90deg}
+.x:active{scale:.84}
+/* the popup leaves the same way it came */
+dialog.out{animation:popout .2s ease-in forwards}
+dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
+@keyframes popout{to{opacity:0;transform:translateY(16px) scale(.96) rotate(1deg)}}
+@keyframes fadeout{to{opacity:0}}
 .kick{color:var(--muted);font-size:15px}
 .lead{color:var(--muted)}
 /* spoiler cards: each one leads to its part of the about page */
@@ -334,7 +342,7 @@ dialog[open]{animation:pop .42s var(--ease)}
   .sp.wide{flex-direction:column;align-items:flex-start}
   .spg,.spg:has(.yt:not([hidden])){grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq,dialog[open]{animation:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
+@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq,dialog[open],dialog.out,dialog.out::backdrop{animation:none}.x{transition:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
 </style>
 </head>
 <body>
@@ -399,7 +407,7 @@ dialog[open]{animation:pop .42s var(--ease)}
 
 <dialog id="sq" aria-labelledby="sqh">
   <div class="dz">
-    <button class="x" type="button" aria-label="Close" data-close>×</button>
+    <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     <p class="kick">sidequests</p>
     <h2 id="sqh">a few spoilers about me</h2>
     <div class="spg">
@@ -622,7 +630,9 @@ dialog[open]{animation:pop .42s var(--ease)}
   tick();setInterval(tick,30000);
 
   document.querySelectorAll('[data-sq]').forEach(function(b){b.addEventListener('click',function(){d.showModal();});});
-  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close();});
+  function shut(){if(!d.open||d.classList.contains('out'))return;if(reduce){d.close();return;}d.classList.add('out');setTimeout(function(){d.classList.remove('out');d.close();},200);}
+  d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))shut();});
+  d.addEventListener('cancel',function(e){e.preventDefault();shut();});
   // a tap on a blurred bit opens it first; the next tap follows the link
   d.addEventListener('click',function(e){var sp=e.target.closest('.spoil');if(sp&&!sp.classList.contains('open')){e.preventDefault();sp.classList.add('open');}});
   d.addEventListener('close',function(){d.querySelectorAll('.spoil.open').forEach(function(x){x.classList.remove('open');});});

@@ -284,7 +284,7 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 
 /* sidequests popup */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:28px;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(6,12,32,.6);backdrop-filter:blur(3px)}
+dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
 dialog[open]{animation:pop .42s var(--ease)}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.94) rotate(-2deg)}}
 .dz{padding:26px 28px 28px;position:relative}
@@ -302,9 +302,9 @@ dialog[open]{animation:pop .42s var(--ease)}
 .sp.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px}
 .sp-t b{display:block;font:500 19px/1.2 var(--sans);margin-bottom:6px}
 .sp-t>span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
-.art{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.art{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
 .art svg{width:24px;height:24px}
-.art.pp{background:var(--plate);color:var(--on-plate);font:700 18px var(--sans);letter-spacing:-.02em}
+.art.pp{background:#7f50f5;border-radius:14px;overflow:hidden}.art.pp img{width:100%;height:100%;display:block}
 .art.play{background:#ff3b30;color:#fff}
 .art.mu{background:var(--line);color:var(--ink)}
 .mini{flex:none;display:flex;width:170px;height:120px;padding-left:34px}
@@ -315,7 +315,7 @@ dialog[open]{animation:pop .42s var(--ease)}
 @keyframes fizz{to{background-position:7px 7px,0 0}}
 .sp:hover .spoil,.sp:focus-visible .spoil,.spoil.open{color:var(--ink);text-shadow:none;background:transparent;animation:none}
 .go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--plate);color:var(--on-plate);text-decoration:none;font-weight:700}
-.go span{transition:translate .25s var(--ease)}.go:hover span{translate:4px 0}
+.go svg{width:20px;height:20px;transition:translate .25s var(--ease)}.go:hover svg{translate:3px 0}
 
 /* cursor */
 .cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--dot);pointer-events:none;z-index:99;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .2s}
@@ -402,26 +402,25 @@ dialog[open]{animation:pop .42s var(--ease)}
     <button class="x" type="button" aria-label="Close" data-close>×</button>
     <p class="kick">sidequests</p>
     <h2 id="sqh">a few spoilers about me</h2>
-    <p class="lead">Hover or tap the blurred bits. The whole story is on the about page.</p>
     <div class="spg">
       <a class="sp wide" href="about.html#community">
         <span class="mini" aria-hidden="true"><img style="--r:-8deg" src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"><img style="--r:1deg" src="img/sp_done.jpg" width="640" height="800" alt="" loading="lazy"><img style="--r:9deg" src="img/sp_lec2.jpg" width="640" height="800" alt="" loading="lazy"></span>
-        <span class="sp-t"><b>I ran an accessibility design sprint</b><span><span class="spoil">65</span> designers signed up, <span class="spoil">23</span> made it to the final. The whole thing was mine, from the brief on.</span></span>
+        <span class="sp-t"><b>I ran an accessibility design sprint</b><span><span class="spoil">65</span> designers signed up, <span class="spoil">23</span> made it to the final</span></span>
       </a>
       <a class="sp" href="about.html#community">
-        <span class="art pp" aria-hidden="true">pp</span>
-        <span class="sp-t"><b>I co-founded a design community</b><span>Pixel Panic, for designers in <span class="spoil">Georgia</span>.</span></span>
+        <span class="art pp" aria-hidden="true"><img src="img/pp.jpg" width="240" height="240" alt=""></span>
+        <span class="sp-t"><b>I co-founded a design community</b><span>Pixel Panic, for designers in <span class="spoil">Georgia</span>. I design the posters for our events in Tbilisi and online</span></span>
       </a>
-      <a class="sp yt" href="#todo-youtube" hidden>
+      <a class="sp yt" href="https://www.youtube.com/@PixelPanic_ge">
         <span class="art play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="sp-t"><b>We are on YouTube now</b><span>The sprint and <span class="spoil">more</span>.</span></span>
+        <span class="sp-t"><b>We are on YouTube now</b><span>Videos from the sprint and <span class="spoil">more</span></span></span>
       </a>
       <a class="sp" href="about.html#outside">
         <span class="art mu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3.5 20.5h17"/></svg></span>
-        <span class="sp-t"><b>Outside work</b><span>Museums, <span class="spoil">the dustier the better</span>.</span></span>
+        <span class="sp-t"><b>Outside work</b><span>Museums, <span class="spoil">the dustier the better</span></span></span>
       </a>
     </div>
-    <a class="go" href="about.html">read the rest on about <span aria-hidden="true">→</span></a>
+    <a class="go" href="about.html">read the rest on about <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></a>
   </div>
 </dialog>
 

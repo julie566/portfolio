@@ -91,6 +91,7 @@ p{margin:0;text-wrap:pretty}
 .ulink::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 .ulink:hover{color:var(--ink)}
 .ulink:hover::after{transform:scaleX(1)}
+button.ulink{appearance:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 
 
 /* ---------- figures ---------- */
@@ -255,6 +256,17 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 /* phones */
 .phones-head{display:flex;justify-content:space-between;align-items:end;gap:16px}
 .phones-nav{display:flex;gap:8px}
+.arw{border:0;background:none;border-radius:8px;width:44px;height:44px}
+.arw:hover{background:none}
+.arw:active{transform:none}
+.arw svg{width:30px;height:30px;transition:translate .25s var(--ease),scale .12s ease}
+.arw:hover svg{translate:3px 0}
+.arw.l svg{transform:scaleX(-1)}
+.arw.l:hover svg{translate:-3px 0}
+.arw:active svg{scale:.86}
+.arw:disabled{opacity:.22;cursor:default}.arw:disabled svg{translate:none;scale:none}
+@media (prefers-reduced-motion:reduce){.arw svg{transition:none}}
+
 .phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:thin}
 .phone{flex:0 0 auto;width:clamp(210px,58vw,250px);min-width:0;scroll-snap-align:start;display:grid;gap:12px;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
 .js .phone.pending{opacity:0;transform:translateY(28px)}
@@ -364,7 +376,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 }
 
 @media (max-width:1199px){.side .rail{padding-right:96px}}
-@media (min-width:760px){.content .wrap,.content .wide{margin-inline:auto}}
+@media (min-width:760px){.content .wrap,.content .wide{margin-inline:auto}.content .wrap,.content .wide{width:100%}}
 @media (min-width:1200px){.content{padding-top:76px}}
 .dock a.on{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* work and about, always at the bottom */
@@ -373,6 +385,15 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .dock a:hover{color:#f3ecdc}
 .dock a.on{background:#18191b;color:#f3ecdc;font-weight:700}
 .dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
+/* a thin ring in the subway colours runs round the pill and the contact button on hover and press */
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dock::before,.hey-btn::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock:hover::before,.dock:focus-within::before,.hey-btn:hover::before,.hey-btn:focus-visible::before,.hey.open .hey-btn::before{opacity:.9;animation-play-state:running}
+.dock:active::before,.hey-btn:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 4px rgba(255,99,25,.5))}
+.dock{transition:scale .15s ease-out}.dock:active{scale:.97}
+.hey-btn{position:relative;transition:background-color .2s,scale .15s ease-out}.hey-btn:active{scale:.95}
+@keyframes ring{to{--ra:360deg}}
+@media (prefers-reduced-motion:reduce){.dock::before,.hey-btn::before{animation:none}.dock:active,.hey-btn:active{scale:none}}
 body{padding-bottom:88px}
 </style>
 <style>
@@ -681,8 +702,8 @@ body{padding-bottom:88px}
       <div class="phones-head">
         <h2 data-reveal>next to the car, one hand is free</h2>
         <div class="phones-nav">
-          <button class="icon-btn" type="button" id="phPrev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z"/></svg></button>
-          <button class="icon-btn" type="button" id="phNext" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6 8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/></svg></button>
+          <button class="icon-btn arw l" type="button" id="phPrev" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></button>
+          <button class="icon-btn arw" type="button" id="phNext" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></button>
         </div>
       </div>
       <p data-reveal>Experts already fill in the inspection report on a phone. Results were the one step that sent them back to a desk.</p>
@@ -724,7 +745,7 @@ body{padding-bottom:88px}
     <span>julie s, AI-native product designer</span>
     <nav aria-label="Footer">
       <a class="ulink" href="../../">All work</a>
-      <a class="ulink" href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
+      <button class="ulink" type="button" data-copy="yuliyasuxui@gmail.com" aria-live="polite">Copy email</button>
       <a class="ulink" href="#h1">Back to top</a>
     </nav>
   </footer>
@@ -891,5 +912,11 @@ body{padding-bottom:88px}
 })();
 </script>
 <nav class="dock" aria-label="Main"><a href="../../">work</a><a class="on" href="#" aria-current="page" title="Back to the top">calculation results</a><a href="../../about.html">about</a></nav>
+<script>
+// footer: copy the email, say so for a moment
+document.querySelectorAll('[data-copy]').forEach(function(b){var t=b.textContent,m='mailto:'+b.dataset.copy;
+  b.addEventListener('click',function(){if(!navigator.clipboard){location.href=m;return;}
+    navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=t;},1600);},function(){location.href=m;});});});
+</script>
 </body>
 </html>

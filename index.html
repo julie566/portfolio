@@ -35,10 +35,12 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .links a{min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
 .links a:hover{text-decoration-thickness:2px}
 .tools{display:flex;align-items:center;gap:10px}
-.sq{border:0;cursor:pointer;font:700 16px var(--sans);padding:3px;border-radius:999px;rotate:-3deg;
-  background:linear-gradient(110deg,#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a) 0 0/300% 100%;animation:flow 6s linear infinite;box-shadow:0 8px 20px rgba(0,0,0,.18)}
-.sq span{display:block;background:var(--paper);color:var(--ink);padding:9px 18px;border-radius:999px}
-.sq:hover{animation-duration:1.4s;rotate:2deg}
+.sq{position:relative;isolation:isolate;border:0;cursor:pointer;font:600 18px var(--sans);letter-spacing:-.01em;padding:1.5px;border-radius:999px;rotate:-3deg;
+  background:linear-gradient(110deg,#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a) 0 0/300% 100%;animation:flow 6s linear infinite;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:rotate .3s var(--ease),scale .15s ease-out}
+.sq::after{content:"";position:absolute;inset:6px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(14px);opacity:.4;transition:opacity .3s}
+.sq:hover::after{opacity:.8}
+.sq span{display:block;background:var(--paper);color:var(--ink);padding:13px 26px;border-radius:999px}
+.sq:hover{animation-duration:1.6s;rotate:-1deg}
 .sq:active{scale:.94}
 @keyframes flow{to{background-position:300% 0}}
 
@@ -276,11 +278,20 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 
 /* footer: time on the left (maria), pill tabs in the middle (thano) */
 .foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin-top:12px;font-size:15px;color:var(--muted)}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:999px;background:var(--tint)}
-.tabs a{text-decoration:none;color:var(--muted);padding:9px 18px;border-radius:999px;font-size:16px}
-.tabs a:hover{color:var(--ink)}
-.tabs a[aria-current]{background:var(--paper);color:var(--ink);font-weight:700;box-shadow:0 1px 4px rgba(0,0,0,.08)}
-.foot .n{text-align:right}
+.foot .n{text-align:right;grid-column:3}
+.dock{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);font:16px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif}
+.dock a{display:block;padding:10px 18px;border-radius:999px;color:#b2b3b7;text-decoration:none}
+.dock a:hover{color:#f3ecdc}
+.dock a.on{background:#18191b;color:#f3ecdc;font-weight:700}
+.dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
+/* a thin ring in the subway colours runs round the pill on hover and press */
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock:hover::before,.dock:focus-within::before{opacity:.9;animation-play-state:running}
+.dock:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 4px rgba(255,99,25,.5))}
+.dock{transition:scale .15s ease-out}.dock:active{scale:.97}
+@keyframes ring{to{--ra:360deg}}
+@media (prefers-reduced-motion:reduce){.dock::before{animation:none}.dock:active{scale:none}}
 
 /* sidequests popup */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:28px;width:min(680px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.4)}
@@ -330,6 +341,13 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 .cur.big{width:38px;height:38px;margin:-19px 0 0 -19px;opacity:.35!important}
 @media (hover:hover) and (pointer:fine){html.dot,html.dot *{cursor:none!important}}
 
+/* desktop: the current project starts at the header's left edge, the next ones wait on the right */
+@media (min-width:761px){
+  .rail{padding-left:40px;scroll-padding-inline:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 88%,transparent)}
+  .item{scroll-snap-align:start}
+  .tile{transform-origin:0 50%}
+  .cap{justify-content:start}
+}
 @media (max-height:720px) and (min-width:761px){.shell{padding-top:22px}.what{margin-top:6px}.rail{--th:clamp(200px,40vh,420px)}}
 @media (max-width:760px){
   .shell{min-height:0;padding:16px 18px 96px;display:block}
@@ -337,12 +355,12 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   .rail{--th:min(50vw,300px);margin:0 -18px;padding:28px 50vw;gap:14px;height:auto}
     .cap{grid-template-columns:44px 1fr 44px;gap:10px;min-height:0}
   .nb{width:44px;height:44px}
-  .foot{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);grid-template-columns:1fr auto;z-index:5}
-  .foot .t{display:none}.tabs{justify-self:start}
+  .foot{grid-template-columns:1fr auto;margin-top:18px}.foot .n{grid-column:2}
+  .foot .t{display:none}
   .sp.wide{flex-direction:column;align-items:flex-start}
   .spg,.spg:has(.yt:not([hidden])){grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq,dialog[open],dialog.out,dialog.out::backdrop{animation:none}.x{transition:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
+@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq::after{transition:none}.sq,dialog[open],dialog.out,dialog.out::backdrop{animation:none}.x{transition:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
 </style>
 </head>
 <body>
@@ -400,7 +418,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 
   <footer class="foot">
     <span class="t" id="clock">Tbilisi</span>
-    <nav class="tabs" aria-label="Main"><a href="./" aria-current="page">work</a><a href="about.html">about</a></nav>
+    <nav class="dock" aria-label="Main"><a class="on" href="./" aria-current="page">work</a><a href="about.html">about</a></nav>
     <span class="n" id="count" aria-hidden="true"></span>
   </footer>
 </div>
@@ -594,18 +612,22 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 
   // size, tilt and fade from the distance to the centre
   var raf=0;
-  function layout(){raf=0;var r=rail.getBoundingClientRect(),c=r.left+r.width/2,half=r.width/2,best=0,bd=1e9;
-    items.forEach(function(it,i){var b=it.getBoundingClientRect(),dist=(b.left+b.width/2-c)/half,a=Math.min(Math.abs(dist),1.3),tile=it.firstElementChild;
+  var wide=matchMedia('(min-width:761px)');
+  function anchor(r){return wide.matches?r.left+40:r.left+r.width/2;}
+  function pos(b){return wide.matches?b.left:b.left+b.width/2;}
+  function fit(){rail.style.paddingRight=wide.matches?Math.max(40,rail.clientWidth-40-items[items.length-1].offsetWidth)+'px':'';}
+  function layout(){raf=0;var r=rail.getBoundingClientRect(),c=anchor(r),half=r.width/2,best=0,bd=1e9;
+    items.forEach(function(it,i){var b=it.getBoundingClientRect(),dist=(pos(b)-c)/half,a=Math.min(Math.abs(dist),1.3),tile=it.firstElementChild;
       tile.style.setProperty('--s',(1-a*.24).toFixed(3));
       tile.style.setProperty('--o',(1-Math.min(a,1)*.2).toFixed(3));
       tile.style.setProperty('--ry',reduce?'0deg':(Math.max(-1,Math.min(1,dist))*-24).toFixed(2)+'deg');
       if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i;}});
     setActive(best);}
   function req(){if(!raf)raf=requestAnimationFrame(layout);}
-  rail.addEventListener('scroll',req,{passive:true});addEventListener('resize',req);
+  rail.addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){fit();req();});fit();
 
   function goTo(i){i=Math.max(0,Math.min(items.length-1,i));var it=items[i];
-    rail.scrollTo({left:rail.scrollLeft+(it.getBoundingClientRect().left+it.offsetWidth/2)-(rail.getBoundingClientRect().left+rail.clientWidth/2),behavior:reduce?'auto':'smooth'});}
+    rail.scrollTo({left:rail.scrollLeft+pos(it.getBoundingClientRect())-anchor(rail.getBoundingClientRect()),behavior:reduce?'auto':'smooth'});}
   prev.addEventListener('click',function(){goTo(active-1);});
   next.addEventListener('click',function(){goTo(active+1);});
 

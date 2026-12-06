@@ -91,6 +91,7 @@ p{margin:0;text-wrap:pretty}
 .ulink::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
 .ulink:hover{color:var(--ink)}
 .ulink:hover::after{transform:scaleX(1)}
+button.ulink{appearance:none;background:none;border:0;padding:0;font:inherit;cursor:pointer}
 
 
 /* ---------- figures ---------- */
@@ -452,7 +453,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 }
 
 @media (max-width:1199px){.side .rail{padding-right:96px}}
-@media (min-width:760px){.content .wrap,.content .wide{margin-inline:auto}}
+@media (min-width:760px){.content .wrap,.content .wide{margin-inline:auto}.content .wrap,.content .wide{width:100%}}
 @media (min-width:1200px){.content{padding-top:76px}}
 .dock a.on{max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* work and about, always at the bottom */
@@ -461,6 +462,15 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .dock a:hover{color:#f3ecdc}
 .dock a.on{background:#18191b;color:#f3ecdc;font-weight:700}
 .dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
+/* a thin ring in the subway colours runs round the pill and the contact button on hover and press */
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dock::before,.hey-btn::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock:hover::before,.dock:focus-within::before,.hey-btn:hover::before,.hey-btn:focus-visible::before,.hey.open .hey-btn::before{opacity:.9;animation-play-state:running}
+.dock:active::before,.hey-btn:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 4px rgba(255,99,25,.5))}
+.dock{transition:scale .15s ease-out}.dock:active{scale:.97}
+.hey-btn{position:relative;transition:background-color .2s,scale .15s ease-out}.hey-btn:active{scale:.95}
+@keyframes ring{to{--ra:360deg}}
+@media (prefers-reduced-motion:reduce){.dock::before,.hey-btn::before{animation:none}.dock:active,.hey-btn:active{scale:none}}
 body{padding-bottom:88px}
 </style>
 <style>
@@ -722,7 +732,7 @@ body{padding-bottom:88px}
   <footer class="wrap next">
     <span>julie s, AI-native product designer</span>
     <nav aria-label="Footer">
-      <a class="ulink" href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
+      <button class="ulink" type="button" data-copy="yuliyasuxui@gmail.com" aria-live="polite">Copy email</button>
       <a class="ulink" href="#h1">Back to top</a>
     </nav>
   </footer>
@@ -834,5 +844,11 @@ body{padding-bottom:88px}
 })();
 </script>
 <nav class="dock" aria-label="Main"><a href="../../">work</a><a class="on" href="#" aria-current="page" title="Back to the top">study groups</a><a href="../../about.html">about</a></nav>
+<script>
+// footer: copy the email, say so for a moment
+document.querySelectorAll('[data-copy]').forEach(function(b){var t=b.textContent,m='mailto:'+b.dataset.copy;
+  b.addEventListener('click',function(){if(!navigator.clipboard){location.href=m;return;}
+    navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=t;},1600);},function(){location.href=m;});});});
+</script>
 </body>
 </html>

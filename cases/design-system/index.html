@@ -673,6 +673,11 @@ body{padding-bottom:88px}
 .hey-pop{position:absolute;right:0;top:calc(100% + 8px);width:300px;max-width:calc(100vw - 20px);padding:12px;border-radius:20px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:100% 0;transition:opacity .18s,transform .18s,visibility 0s .18s}
 .hey-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .hey.open .hey-pop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+/* the contact popup: a faint light sweeps across once each time it opens */
+.hey-pop::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(169,194,255,.05) 44%,rgba(169,194,255,.10) 50%,rgba(169,194,255,.05) 56%,transparent 70%) 100% 0/250% 100% no-repeat}
+.hey.open .hey-pop::after{animation:popsheen 1.3s cubic-bezier(.3,.7,.3,1) .05s both}
+@keyframes popsheen{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.hey.open .hey-pop::after{animation:none}}
 .hey-me{display:flex;align-items:center;gap:12px;padding:4px 6px 8px}
 .hey-me .hey-ava{width:52px;height:52px}
 .hey-me b{display:block;font-size:18px;font-weight:500}

@@ -525,11 +525,19 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .try h3{margin:0 0 6px}
 .try p{margin:0;font-size:16px}
 .try-src{margin-top:10px!important;font-size:15px!important}
-.try-qr{width:132px;height:132px;border-radius:14px;background:#fff;padding:6px}
+.try-qr{display:block;width:132px;height:132px;border-radius:14px;background:#fff;padding:6px}
+/* the try plate: the same faint light as the other-case cards on hover; the code itself glints now and then */
+.try{position:relative;overflow:hidden;isolation:isolate}
+.try::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(169,194,255,.06) 44%,rgba(169,194,255,.11) 50%,rgba(169,194,255,.06) 56%,transparent 70%) 100% 0/250% 100% no-repeat}
+.try:hover::after{animation:sheen 1.2s cubic-bezier(.3,.7,.3,1) both}
+.try-qrw{position:relative;display:block;border-radius:14px;overflow:hidden}
+.try-qrw::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 35%,rgba(77,124,255,.10) 47%,rgba(77,124,255,.16) 50%,rgba(77,124,255,.10) 53%,transparent 65%) 100% 0/250% 100% no-repeat;animation:glint 6s ease-in-out infinite 1.5s}
+.try:hover .try-qrw::after{animation-duration:3s}
+@keyframes glint{0%{background-position:100% 0}22%,100%{background-position:0 0}}
 .try-b{transform-origin:60px 104px;animation:bob 3.4s ease-in-out infinite}
 @keyframes bob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-5px) rotate(3deg)}}
-@media (max-width:620px){.try{grid-template-columns:auto 1fr}.try-qr{grid-column:1/-1;justify-self:center}}
-@media (prefers-reduced-motion:reduce){.zph,.zph img,.ztap,.zhap{transition:none}.zph.buzz,.try-b,.ztap.hit::after{animation:none}}
+@media (max-width:620px){.try{grid-template-columns:auto 1fr}.try-qrw{grid-column:1/-1;justify-self:center}}
+@media (prefers-reduced-motion:reduce){.zph,.zph img,.ztap,.zhap{transition:none}.zph.buzz,.try-b,.ztap.hit::after,.try::after,.try-qrw::after{animation:none}}
 
 .ph.live{position:relative}
 .ph.live img+img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s var(--ease)}
@@ -634,6 +642,11 @@ body{padding-bottom:88px}
 .hey-pop{position:absolute;right:0;top:calc(100% + 8px);width:300px;max-width:calc(100vw - 20px);padding:12px;border-radius:20px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 24px 60px rgba(0,0,0,.5);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:100% 0;transition:opacity .18s,transform .18s,visibility 0s .18s}
 .hey-pop::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
 .hey.open .hey-pop{opacity:1;visibility:visible;transform:none;transition:opacity .18s,transform .18s}
+/* the contact popup: a faint light sweeps across once each time it opens */
+.hey-pop::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(169,194,255,.05) 44%,rgba(169,194,255,.10) 50%,rgba(169,194,255,.05) 56%,transparent 70%) 100% 0/250% 100% no-repeat}
+.hey.open .hey-pop::after{animation:popsheen 1.3s cubic-bezier(.3,.7,.3,1) .05s both}
+@keyframes popsheen{from{background-position:100% 0}to{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.hey.open .hey-pop::after{animation:none}}
 .hey-me{display:flex;align-items:center;gap:12px;padding:4px 6px 8px}
 .hey-me .hey-ava{width:52px;height:52px}
 .hey-me b{display:block;font-size:18px;font-weight:500}
@@ -875,7 +888,7 @@ body{padding-bottom:88px}
         <p>Point your phone camera at the code, or <a class="ulink" href="https://tihoapp.github.io/tiho/">open the web version</a>. It has sample data, so you can look around without logging anything.</p>
         <p class="try-src"><a class="ulink" href="https://github.com/tihoapp/tiho">source on GitHub</a></p>
       </div>
-      <img class="try-qr" src="img/qr.png" width="480" height="480" alt="QR code that opens the Tiho web version: tihoapp.github.io/tiho" loading="lazy">
+      <span class="try-qrw"><img class="try-qr" src="img/qr.png" width="480" height="480" alt="QR code that opens the Tiho web version: tihoapp.github.io/tiho" loading="lazy"></span>
     </div>
   </section>
 

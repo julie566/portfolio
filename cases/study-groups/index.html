@@ -565,7 +565,7 @@ body{padding-bottom:88px}
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap" id="stageCap"><b>The tool.</b> A study group is created in four steps.</span>
+      <span class="stage-cap" id="stageCap"><b>The tool.</b> A study group is created in four steps</span>
       <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -610,7 +610,7 @@ body{padding-bottom:88px}
     </div>
     <figure class="wide fig">
       <div class="plate pad" data-media><img loading="lazy" src="img/excel.jpg" width="1440" height="512" alt="The old Excel file with a row for each group: name, language, level, student numbers, teacher, status, schedule and notes. Some cells say “see tab 2”, “not assigned yet”, “Tbd” and “overloaded?”. Two notes point out that teacher load is not visible and that groups stay in draft."></div>
-      <figcaption><b>Before.</b> My reconstruction of the working file, with the three problems marked.</figcaption>
+      <figcaption><b>Before.</b> My reconstruction of the working file, with the three problems marked</figcaption>
     </figure>
     <div class="wrap sec">
       <ol class="steps" style="margin-top:8px">
@@ -638,7 +638,7 @@ body{padding-bottom:88px}
         </div>
       </div>
       <figcaption class="stage-bar">
-        <span class="stage-cap" id="capV"><b>Version 1.</b> One form. Watch where it goes wrong.</span>
+        <span class="stage-cap" id="capV"><b>Version 1.</b> One form. Watch where it goes wrong</span>
         <button class="icon-btn" id="togV" type="button" aria-label="Pause the walkthrough" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icoV" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
       </figcaption>
     </figure>
@@ -660,7 +660,7 @@ body{padding-bottom:88px}
         </div>
       </div>
       <figcaption class="stage-bar">
-        <span class="stage-cap" id="capB"><b>Step 2: teacher.</b> Each teacher is a card with languages, levels and current load.</span>
+        <span class="stage-cap" id="capB"><b>Step 2: teacher.</b> Each teacher is a card with languages, levels and current load</span>
         <button class="icon-btn" id="togB" type="button" aria-label="Pause the walkthrough" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icoB" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
       </figcaption>
     </figure>
@@ -676,7 +676,7 @@ body{padding-bottom:88px}
         </div>
       </div>
       <figcaption class="stage-bar">
-        <span class="stage-cap" id="capC"><b>Step 3: students.</b> The list is already filtered by the group’s language and level.</span>
+        <span class="stage-cap" id="capC"><b>Step 3: students.</b> The list is already filtered by the group’s language and level</span>
         <button class="icon-btn" id="togC" type="button" aria-label="Pause the walkthrough" hidden><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="icoC" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg></button>
       </figcaption>
     </figure>
@@ -694,7 +694,7 @@ body{padding-bottom:88px}
     </div>
     <figure class="wide fig">
       <div class="plate pad" data-media><img loading="lazy" src="img/ab.jpg" width="1440" height="520" alt="The two tested versions side by side. On the left, version A: a confirmation message and the email sent to the teacher. On the right, version B, marked as chosen: a review page with the button Activate group."></div>
-      <figcaption><b>Two endings.</b> A on the left, B on the right.</figcaption>
+      <figcaption><b>Two endings.</b> A on the left, B on the right</figcaption>
     </figure>
     <div class="wrap sec">
       <p data-reveal>B won. Groups stuck in draft went from 4 to 0, and the time until a teacher confirmed a group went from 48 hours to 2. With A, coordinators could not check the group before it was sent, some emails went to spam, and unfinished groups were still saved by accident. With B, coordinators caught mistakes in 3 of 9 cases, and teachers knew about their groups from day one.</p>
@@ -718,7 +718,7 @@ body{padding-bottom:88px}
     </div>
     <figure class="wide fig">
       <div class="plate pad" data-media><img loading="lazy" src="img/teachers.jpg" width="1440" height="800" alt="The teachers page: four summary numbers on top, then a card for each teacher with languages, a load bar and their groups. Teachers near capacity are amber; a teacher at maximum is greyed out."></div>
-      <figcaption><b>Version 2.</b> All teachers and their load on one page.</figcaption>
+      <figcaption><b>Version 2.</b> All teachers and their load on one page</figcaption>
     </figure>
     <div class="wrap sec">
       <ul>
@@ -825,27 +825,27 @@ body{padding-bottom:88px}
   player({stage:stage,cursor:$('cursor'),cap:$('stageCap'),toggle:$('stageToggle'),icon:$('stageIcon'),
     set:function(k){all('img',stage).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});},
     steps:[
-      {x:35.7,y:84.3,to:'b',hold:3000,cap:'<b>Step 2: teacher.</b> Every card shows how many groups the teacher already has.'},
-      {x:45.9,y:69.9,to:'c',hold:3000,cap:'<b>Step 3: students.</b> Filtered by language and level. Students without a group come first.'},
-      {x:87.7,y:92.1,to:'d',hold:3200,cap:'<b>Step 4: confirm.</b> One page to check. “Activate” tells the teacher.'},
-      {x:6,y:3,to:'a',quiet:true,hold:2600,cap:'<b>Step 1: the group.</b> Language, level, days and time.'}]});
+      {x:35.7,y:84.3,to:'b',hold:3000,cap:'<b>Step 2: teacher.</b> Every card shows how many groups the teacher already has'},
+      {x:45.9,y:69.9,to:'c',hold:3000,cap:'<b>Step 3: students.</b> Filtered by language and level. Students without a group come first'},
+      {x:87.7,y:92.1,to:'d',hold:3200,cap:'<b>Step 4: confirm.</b> One page to check. “Activate” tells the teacher'},
+      {x:6,y:3,to:'a',quiet:true,hold:2600,cap:'<b>Step 1: the group.</b> Language, level, days and time'}]});
 
   function mk(k,steps){var st=$('st'+k);if(!st)return;player({stage:st,cursor:$('cur'+k),cap:$('cap'+k),toggle:$('tog'+k),icon:$('ico'+k),
     set:function(s){all('img',st).forEach(function(i){i.classList.toggle('on',i.dataset.state===s);});},steps:steps});}
   mk('V',[
-    {x:33,y:63,to:'b',quiet:true,hold:3200,cap:'<b>Teacher.</b> A list of names. Nothing says who already has too many groups.'},
-    {x:45.3,y:92.8,to:'c',hold:3400,cap:'<b>Save.</b> The group goes to draft. The teacher is not told.'},
-    {x:16,y:3,to:'a',quiet:true,hold:2200,cap:'<b>Version 1.</b> One form. Watch where it goes wrong.'}]);
+    {x:33,y:63,to:'b',quiet:true,hold:3200,cap:'<b>Teacher.</b> A list of names. Nothing says who already has too many groups'},
+    {x:45.3,y:92.8,to:'c',hold:3400,cap:'<b>Save.</b> The group goes to draft. The teacher is not told'},
+    {x:16,y:3,to:'a',quiet:true,hold:2200,cap:'<b>Version 1.</b> One form. Watch where it goes wrong'}]);
   mk('B',[
-    {x:15,y:54.9,to:'a',quiet:true,hold:2800,cap:'<b>Carlos: 5 of 6.</b> The card warns before the choice, not after.'},
-    {x:15,y:37,to:'b',hold:3000,cap:'<b>Maria: 2 of 6.</b> Free enough. Picked.'},
-    {x:6,y:3,to:'a',quiet:true,hold:2000,cap:'<b>Step 2: teacher.</b> Each teacher is a card with languages, levels and current load.'}]);
+    {x:15,y:54.9,to:'a',quiet:true,hold:2800,cap:'<b>Carlos: 5 of 6.</b> The card warns before the choice, not after'},
+    {x:15,y:37,to:'b',hold:3000,cap:'<b>Maria: 2 of 6.</b> Free enough. Picked'},
+    {x:6,y:3,to:'a',quiet:true,hold:2000,cap:'<b>Step 2: teacher.</b> Each teacher is a card with languages, levels and current load'}]);
   mk('C',[
-    {x:2.7,y:36.4,to:'b',hold:900,cap:'<b>Pick people, not numbers.</b> Students without a group come first.'},
-    {x:2.7,y:43.3,to:'c',hold:900,cap:'<b>Pick people, not numbers.</b> Students without a group come first.'},
-    {x:2.7,y:50.1,to:'d',hold:900,cap:'<b>The counter grows.</b> 3 of 12.'},
-    {x:2.7,y:57,to:'e',hold:2600,cap:'<b>4 of 12.</b> Students in another group are greyed out and cannot be picked.'},
-    {x:30,y:3,to:'a',quiet:true,hold:2000,cap:'<b>Step 3: students.</b> The list is already filtered by the group’s language and level.'}]);
+    {x:2.7,y:36.4,to:'b',hold:900,cap:'<b>Pick people, not numbers.</b> Students without a group come first'},
+    {x:2.7,y:43.3,to:'c',hold:900,cap:'<b>Pick people, not numbers.</b> Students without a group come first'},
+    {x:2.7,y:50.1,to:'d',hold:900,cap:'<b>The counter grows.</b> 3 of 12'},
+    {x:2.7,y:57,to:'e',hold:2600,cap:'<b>4 of 12.</b> Students in another group are greyed out and cannot be picked'},
+    {x:30,y:3,to:'a',quiet:true,hold:2000,cap:'<b>Step 3: students.</b> The list is already filtered by the group’s language and level'}]);
 
   var rail=document.getElementById('rail'),links=all('a',rail),map={};
   links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});

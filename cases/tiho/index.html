@@ -494,8 +494,8 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 @media (max-width:760px){.vers{gap:8px}.pile .card.wide-card{width:180px}.said blockquote:nth-child(even){margin-left:14px}}
 @media (prefers-reduced-motion:reduce){.ver{transition:none}}
 
-.zoom{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(11,31,75,0);transition:background .35s var(--ease);padding:24px}
-.zoom.in{background:rgba(8,16,40,.94)}
+.zoom{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;background:rgba(12,12,13,0);transition:background .35s var(--ease);padding:24px}
+.zoom.in{background:rgba(12,12,13,.94)}
 .zoom figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
 
 .zoom figcaption{color:#fff;font-size:16px;max-width:44ch;text-align:center;opacity:0;transition:opacity .3s .15s}
@@ -546,7 +546,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .ph.live.buzz{animation:buzz .28s linear}
 @media (max-width:760px){.phones-row.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pile .card{width:150px}.thread{padding-left:28px}.knot::before{left:-28px}}
 @media (prefers-reduced-motion:reduce){.pile .card{transition:none}}
-/* tiho hero: the input line as in the app, and the voice sheet */
+/* tiho hero: the input line as in the app, and the voice screen above it */
 .tg{--a-ink:#1f2023;--a-mute:#74746f;--a-soft:#f1f0ec;--a-ai:#e9e7fb;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:.9em;width:26em;max-width:100%;margin:0 auto;padding:1.6em 0 .4em;min-height:15em;font-family:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;line-height:1.35;text-align:left}
 .tg-card{position:relative;z-index:1;background:#fff;color:var(--a-ink);border-radius:1.4em;padding:1.1em 1.25em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);transition:opacity .35s ease,transform .35s ease}
 .tg-card.out{opacity:0;transform:translateY(.6em) scale(.98)}
@@ -715,7 +715,7 @@ body{padding-bottom:88px}
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap"><b>The idea in one picture.</b> You say it in your own words. The screen builds the answer. The little one is the app’s mascot.</span>
+      <span class="stage-cap"><b>The idea in one picture.</b> You say it in your own words. The screen builds the answer. The little one is the app’s mascot</span>
       <button class="icon-btn" id="genToggle" type="button" aria-label="Pause the animation">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="genIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -759,8 +759,8 @@ body{padding-bottom:88px}
         <p>You say or type how you feel, the way you would text a friend. The app sorts it out: a symptom, a meal, a question for the doctor. Then the screen rebuilds itself around what you need right now. This is what people call generative UI.</p>
         <p>My theory was simple. A tired head cannot scan a screen and choose. So the lightest interface is almost no interface: nothing to read, nothing to pick, just say it.</p>
         <div class="phones-row">
-          <figure><div class="ph"><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3 of the app. One input line at the bottom. A message above it says: saved, numb fingers, strong, today after a hot shower, with edit and undo buttons."></div><figcaption>One sentence in. The app saves a symptom, its strength and the context.</figcaption></figure>
-          <figure><div class="ph"><img loading="lazy" src="img/v5_answer.jpg" width="600" height="1301" alt="The same screen after the question: when were my fingers numb last? The app shows a small card with the count for 30 days, a strip of days and the last time."></div><figcaption>A question in. The app builds an answer from your own entries.</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v5_log.jpg", null], ["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", null]]'><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3 of the app. One input line at the bottom. A message above it says: saved, numb fingers, strong, today after a hot shower, with edit and undo buttons."></div><figcaption>One sentence in. The app saves a symptom, its strength and the context</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v5_answer.jpg", null], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]'><img loading="lazy" src="img/v5_answer.jpg" width="600" height="1301" alt="The same screen after the question: when were my fingers numb last? The app shows a small card with the count for 30 days, a strip of days and the last time."></div><figcaption>A question in. The app builds an answer from your own entries</figcaption></figure>
         </div>
       </article>
 
@@ -793,30 +793,30 @@ body{padding-bottom:88px}
         <h2>taps first. the line stays, as a second way in.</h2>
         <p>Version 5 opens with a short daily check-in. You choose up to five symptoms that are yours, once. Each day you answer with one tap per symptom. The line is still there for everything that does not fit a button.</p>
         <div class="phones-row">
-          <figure><div class="ph live" data-frames='[["img/v7_checkin.jpg", [50, 55.9]], ["img/v7_q2.jpg", [50, 45]], ["img/v7_checkin.jpg", null]]'><img loading="lazy" src="img/v7_checkin.jpg" width="600" height="1301" alt="Version 5, daily check-in. The question: how are you today? Five large answers from very hard to good, one selected. Below, the input line says: or say it in your own words."></div><figcaption>One question at a time, large answers. Or say it your way.</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [78.4, 21.6]], ["img/v7_checkin.jpg", [50, 95.5]], ["img/v7_home.jpg", null]]'><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Version 5, the day screen titled with the weekday and date. A card with today’s check-in in one sentence, two medications marked as taken, and the entries of the day below."></div><figcaption>What I logged today is always on screen, pills included.</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_coin.jpg", [83, 95.5]], ["img/v7_doctor.jpg", [50, 95.5]], ["img/v7_coin.jpg", null]]'><img loading="lazy" src="img/v7_coin.jpg" width="600" height="1301" alt="The patterns screen. Heat and numbness: on hot days 5 of 5, on other days 0 of 7. A note says there are few days so far and this may be chance."></div><figcaption>What happens together, never why. When there are few days, the app says so.</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_doctor.jpg", [50, 95.5]], ["img/v7_coin.jpg", [83, 95.5]], ["img/v7_doctor.jpg", null]]'><img loading="lazy" src="img/v7_doctor.jpg" width="600" height="1301" alt="The screen for the doctor. A large number: 12 of 14 days with a check-in. Below, bars for feeling by days and a highlighted worse-than-usual period."></div><figcaption>A period, not a moment. This is what the doctor never sees.</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v7_checkin.jpg", [50, 55.9]], ["img/v7_q2.jpg", [50, 45]], ["img/v7_checkin.jpg", null]]'><img loading="lazy" src="img/v7_checkin.jpg" width="600" height="1301" alt="Version 5, daily check-in. The question: how are you today? Five large answers from very hard to good, one selected. Below, the input line says: or say it in your own words."></div><figcaption>One question at a time, large answers. Or say it your way</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [78.4, 17.3]], ["img/v7_checkin.jpg", [50, 95.5]], ["img/v7_home.jpg", null]]'><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Version 5, the day screen titled with the weekday and date. A card with today’s check-in in one sentence, two medications marked as taken, and the entries of the day below."></div><figcaption>What I logged today is always on screen, pills included</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v7_coin.jpg", [83, 95.5]], ["img/v7_doctor.jpg", [50, 95.5]], ["img/v7_coin.jpg", null]]'><img loading="lazy" src="img/v7_coin.jpg" width="600" height="1301" alt="The patterns screen. Heat and numbness: on hot days 5 of 5, on other days 0 of 7. A note says there are few days so far and this may be chance."></div><figcaption>What happens together, never why. When there are few days, the app says so</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v7_doctor.jpg", [50, 95.5]], ["img/v7_coin.jpg", [83, 95.5]], ["img/v7_doctor.jpg", null]]'><img loading="lazy" src="img/v7_doctor.jpg" width="600" height="1301" alt="The screen for the doctor. A large number: 12 of 14 days with a check-in. Below, bars for feeling by days and a highlighted worse-than-usual period."></div><figcaption>A period, not a moment. This is what the doctor never sees</figcaption></figure>
         </div>
         <p>The line keeps its two other ways in: voice and a photo of your plate. This is where AI works, so this is where the app says so. Every place where AI reads something carries the same note: it can be wrong, check it.</p>
         <div class="phones-row">
-          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [87.8, 85.3]], ["img/h_voice0.jpg", null], ["img/h_voice1.jpg", [84.2, 85.3]], ["img/h_voice2.jpg", null]]'><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Voice input. A sheet opens over the screen and says listening, with a note that AI turns speech into text and can mishear. The sentence appears in the line, and after save the app shows what it understood, marked as read by AI."></div><figcaption>Voice. A sheet opens over the screen. The sentence lands in the line first, so you check it before it is saved.</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [12.2, 85.3]], ["img/h_photo0.jpg", [18.5, 34.5]], ["img/h_photo1a.jpg", [43.1, 34.5]], ["img/h_photo1.jpg", [50, 87.5]], ["img/h_photo2.jpg", null]]'><img loading="lazy" src="img/h_photo0.jpg" width="600" height="1301" alt="Food photo. A sheet shows the photo and three guesses: soup, bread, pasta, with a note that this is an AI guess and can be wrong. Two wrong guesses are removed with a tap each, then the entry is saved as pasta, dinner."></div><figcaption>A photo of food. AI guesses the dish and gets part of it wrong. One tap removes each wrong guess.</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [87.8, 85.3]], ["img/h_voice0.jpg", [81.6, 85.3]], ["img/h_voice1.jpg", [84.2, 85.3]], ["img/h_voice2.jpg", null]]'><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Voice input. The screen above the line says listening, with a timer and a note that AI turns speech into text and can mishear. The line stays, its mic button turns into stop. After stop the sentence appears in the line, and after save the app shows what it understood, marked as read by AI."></div><figcaption>Voice. The line stays where it is and the mic turns into stop. The sentence lands in the line first, so you check it before it is saved</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [12.2, 85.3]], ["img/h_photo0.jpg", [18.5, 34.5]], ["img/h_photo1a.jpg", [43.1, 34.5]], ["img/h_photo1.jpg", [50, 87.5]], ["img/h_photo2.jpg", null]]'><img loading="lazy" src="img/h_photo0.jpg" width="600" height="1301" alt="Food photo. A sheet shows the photo and three guesses: soup, bread, rice, with a note that this is an AI guess and can be wrong. Two wrong guesses are removed with a tap each, then the entry is saved as rice, lunch."></div><figcaption>A photo of food. AI guesses the dish and gets part of it wrong. One tap removes each wrong guess</figcaption></figure>
         </div>
       </article>
 
       <article class="knot" data-reveal>
         <p class="kn">the whole road</p>
         <h2>five versions in ten weeks</h2>
-        <p class="hint">Tap a screen to see it large and watch it being used.</p>
+        <p class="hint">Tap a screen to see it large and watch it being used</p>
         <div class="vers" id="vers">
-          <button type="button" class="ver on" data-frames='[["img/v1.jpg", [50, 85]], ["img/v1_1.jpg", [27, 59]], ["img/v1_2.jpg", null]]' data-cap="<b>Version 1.</b> Late September. Wireframes: a big “Log” button and tiles to tap."><img src="img/v1.jpg" width="393" height="852" alt="Version 1: a grey wireframe with a large Log button."><span>1</span></button>
-          <button type="button" class="ver" data-frames='[["img/v4.jpg", [22.5, 35.7]], ["img/v4_1.jpg", null]]' data-cap="<b>Version 2.</b> One card a day. The input line appears, next to tabs and cards."><img loading="lazy" src="img/v4.jpg" width="390" height="844" alt="Version 2: a question card, a list of entries and an input line above three tabs."><span>2</span></button>
-          <button type="button" class="ver" data-frames='[["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]' data-cap="<b>Version 3.</b> Early November. One screen, no tabs. The line does everything."><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3: one screen with one input line."><span>3</span></button>
-          <button type="button" class="ver" data-frames='[["img/v6_0.jpg", [49.5, 94.4]], ["img/v6.jpg", null]]' data-cap="<b>Version 4.</b> After the first tester: today’s entries stay on screen."><img loading="lazy" src="img/v6.jpg" width="600" height="1301" alt="Version 2: the entries of the day are listed inside the day card."><span>4</span></button>
-          <button type="button" class="ver" data-frames='[["img/v7_home.jpg", [78.4, 21.6]], ["img/v7_checkin.jpg", [50, 55.9]], ["img/v7_q2.jpg", [50, 95.5]], ["img/v7_coin.jpg", null]]' data-cap="<b>Version 5.</b> After the second: a daily check-in by taps, and everything is larger."><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Version 5: today’s check-in, medications and three labelled tabs."><span>5</span></button>
+          <button type="button" class="ver on" data-frames='[["img/v1.jpg", [50, 85]], ["img/v1_1.jpg", [27, 59]], ["img/v1_2.jpg", null]]' data-cap="<b>Version 1.</b> Late September. Wireframes: a big “Log” button and tiles to tap"><img src="img/v1.jpg" width="393" height="852" alt="Version 1: a grey wireframe with a large Log button."><span>1</span></button>
+          <button type="button" class="ver" data-frames='[["img/v4.jpg", [22.5, 35.7]], ["img/v4_1.jpg", null]]' data-cap="<b>Version 2.</b> One card a day. The input line appears, next to tabs and cards"><img loading="lazy" src="img/v4.jpg" width="390" height="844" alt="Version 2: a question card, a list of entries and an input line above three tabs."><span>2</span></button>
+          <button type="button" class="ver" data-frames='[["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]' data-cap="<b>Version 3.</b> Early November. One screen, no tabs. The line does everything"><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3: one screen with one input line."><span>3</span></button>
+          <button type="button" class="ver" data-frames='[["img/v6_0.jpg", [49.5, 94.4]], ["img/v6.jpg", null]]' data-cap="<b>Version 4.</b> After the first tester: today’s entries stay on screen"><img loading="lazy" src="img/v6.jpg" width="600" height="1301" alt="Version 2: the entries of the day are listed inside the day card."><span>4</span></button>
+          <button type="button" class="ver" data-frames='[["img/v7_home.jpg", [78.4, 17.3]], ["img/v7_checkin.jpg", [50, 55.9]], ["img/v7_q2.jpg", [50, 95.5]], ["img/v7_coin.jpg", null]]' data-cap="<b>Version 5.</b> After the second: a daily check-in by taps, and everything is larger"><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Version 5: today’s check-in, medications and three labelled tabs."><span>5</span></button>
         </div>
-        <p class="ver-cap" id="verCap" aria-live="off"><b>Version 1.</b> Late September. Wireframes: a big “Log” button and tiles to tap.</p>
+        <p class="ver-cap" id="verCap" aria-live="off"><b>Version 1.</b> Late September. Wireframes: a big “Log” button and tiles to tap</p>
       </article>
 
       <article class="knot last" data-reveal>
@@ -842,7 +842,7 @@ body{padding-bottom:88px}
       <div data-reveal><h3>no pressure</h3><p>No streaks: a streak punishes the sick day. A bad day is saved like any other. You can skip any question.</p></div>
       <div data-reveal><h3>more than one way</h3><p>Speech can be hard with MS. So voice is never the only way in. Everything works by tap, by text and by voice.</p></div>
     </div>
-    <p class="hint" data-reveal>Checked, not assumed: an automatic WCAG 2.2 AA check on 50 states of version 5 finds no violations.</p>
+    <p class="hint" data-reveal>Checked, not assumed: an automatic WCAG 2.2 AA check on 50 states of version 5 finds no violations</p>
   </section>
 
   <section id="freedom" class="wrap sec">
@@ -857,7 +857,7 @@ body{padding-bottom:88px}
       <p class="label">fun fact</p>
       <h2 data-reveal>the sprint this app grew out of was mine too</h2>
       <p data-reveal>I organised it for Pixel Panic, a design community I co-founded. Two weeks, online, free. 65 designers signed up, 23 made it to the final, five mentors reviewed every project. No places and no prizes: every finisher got a card with a mentor’s comment, and four teams got a “mentors’ choice” mark.</p>
-      <p class="hint" data-reveal>Photos from the final call and the cards we made. Drag them around, tap one to bring it to the top.</p>
+      <p class="hint" data-reveal>Photos from the final call and the cards we made. Drag them around, tap one to bring it to the top</p>
     </div>
     <div class="wide">
       <div class="plate pile" id="pile" data-media>

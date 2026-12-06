@@ -36,8 +36,8 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .links a:hover{text-decoration-thickness:2px}
 .tools{display:flex;align-items:center;gap:10px}
 .sq{position:relative;isolation:isolate;border:0;cursor:pointer;font:600 18px var(--sans);letter-spacing:-.01em;padding:1.5px;border-radius:999px;rotate:-3deg;
-  background:linear-gradient(110deg,#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a) 0 0/300% 100%;animation:flow 6s linear infinite;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:rotate .3s var(--ease),scale .15s ease-out}
-.sq::after{content:"";position:absolute;inset:6px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(14px);opacity:.4;transition:opacity .3s}
+  background:linear-gradient(110deg,#0b1a5e,#2f5bea,#a9c2ff,#4d7cff,#1f3fbf,#0b1a5e) 0 0/300% 100%;animation:flow 6s linear infinite;box-shadow:0 10px 28px rgba(0,0,0,.25);transition:rotate .3s var(--ease),scale .15s ease-out}
+.sq::after{content:"";position:absolute;inset:6px;z-index:-1;border-radius:inherit;background:inherit;filter:blur(14px);opacity:.55;transition:opacity .3s}
 .sq:hover::after{opacity:.8}
 .sq span{display:block;background:var(--paper);color:var(--ink);padding:13px 26px;border-radius:999px}
 .sq:hover{animation-duration:1.6s;rotate:-1deg}
@@ -284,12 +284,13 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .dock a:hover{color:#f3ecdc}
 .dock a.on{background:#18191b;color:#f3ecdc;font-weight:700}
 .dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
-/* a thin ring in the subway colours runs round the pill on hover and press */
+/* a thin ring in deep blues runs round the pill on hover and press */
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
-.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#0b1a5e,#1f3fbf,#4d7cff,#a9c2ff,#2f5bea,#0b1a5e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
 .dock:hover::before,.dock:focus-within::before{opacity:.9;animation-play-state:running}
-.dock:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 4px rgba(255,99,25,.5))}
-.dock{transition:scale .15s ease-out}.dock:active{scale:.97}
+.dock:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
+.dock{transition:scale .15s ease-out,box-shadow .35s ease}.dock:active{scale:.97}
+.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(61,99,255,.38)}
 @keyframes ring{to{--ra:360deg}}
 @media (prefers-reduced-motion:reduce){.dock::before{animation:none}.dock:active{scale:none}}
 
@@ -608,7 +609,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
     if(active>-1){items[active].classList.remove('on');items[active]._stop();}
     active=i;var it=items[i];it.classList.add('on');it._play();
     ct.textContent=it.dataset.title;cd.textContent=it.dataset.desc;cm.textContent=it.dataset.meta;
-    cnt.textContent=(i+1)+' of '+items.length;prev.disabled=i===0;next.disabled=i===items.length-1;}
+    cnt.textContent=(i+1)+' of '+items.length;}
 
   // size, tilt and fade from the distance to the centre
   var raf=0;
@@ -626,7 +627,8 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   function req(){if(!raf)raf=requestAnimationFrame(layout);}
   rail.addEventListener('scroll',req,{passive:true});addEventListener('resize',function(){fit();req();});fit();
 
-  function goTo(i){i=Math.max(0,Math.min(items.length-1,i));var it=items[i];
+  // the rail loops: past the last project comes the first again
+  function goTo(i){var n=items.length;i=((i%n)+n)%n;var it=items[i];
     rail.scrollTo({left:rail.scrollLeft+pos(it.getBoundingClientRect())-anchor(rail.getBoundingClientRect()),behavior:reduce?'auto':'smooth'});}
   prev.addEventListener('click',function(){goTo(active-1);});
   next.addEventListener('click',function(){goTo(active+1);});

@@ -638,13 +638,15 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .dock a:hover{color:#f3ecdc}
 .dock a.on{background:#18191b;color:#f3ecdc;font-weight:700}
 .dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
-/* a thin ring in the subway colours runs round the pill and the contact button on hover and press */
+/* a thin ring in deep blues runs round the pill and the contact button on hover and press */
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
-.dock::before,.hey-btn::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#fccc0a,#ff6319,#b933ad,#0039a6,#00933c,#fccc0a);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock::before,.hey-btn::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#0b1a5e,#1f3fbf,#4d7cff,#a9c2ff,#2f5bea,#0b1a5e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
 .dock:hover::before,.dock:focus-within::before,.hey-btn:hover::before,.hey-btn:focus-visible::before,.hey.open .hey-btn::before{opacity:.9;animation-play-state:running}
-.dock:active::before,.hey-btn:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 4px rgba(255,99,25,.5))}
-.dock{transition:scale .15s ease-out}.dock:active{scale:.97}
-.hey-btn{position:relative;transition:background-color .2s,scale .15s ease-out}.hey-btn:active{scale:.95}
+.dock:active::before,.hey-btn:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
+.dock{transition:scale .15s ease-out,box-shadow .35s ease}.dock:active{scale:.97}
+.hey-btn{position:relative;transition:background-color .2s,scale .15s ease-out,box-shadow .35s ease}.hey-btn:active{scale:.95}
+.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(61,99,255,.38)}
+.hey-btn:hover,.hey.open .hey-btn{box-shadow:0 6px 20px rgba(0,0,0,.35),0 0 24px rgba(61,99,255,.38)}
 @keyframes ring{to{--ra:360deg}}
 @media (prefers-reduced-motion:reduce){.dock::before,.hey-btn::before{animation:none}.dock:active,.hey-btn:active{scale:none}}
 body{padding-bottom:88px}

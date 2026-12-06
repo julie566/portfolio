@@ -9,7 +9,7 @@
 <style>
 :root{--tint:#eee8da;--paper:#f7f3ea;--ink:#0b1f4b;--muted:#4f5a78;--plate:#0b1f4b;--on-plate:#f7f3ea;--line:rgba(11,31,75,.14);--dot:#0b1f4b;--frame:#fffdf8;
   --sans:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
-:root[data-theme="dark"]{--tint:#222326;--paper:#18191b;--ink:#f3ecdc;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}
+:root[data-theme="dark"]{--text:#d3cfc6;--faint:#96938c;--signal:#9db7ff;--tint:#222326;--paper:#18191b;--ink:#f1ede4;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:#222326;--paper:#18191b;--ink:#f3ecdc;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}}
 *{box-sizing:border-box}
 html{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:24px}
@@ -20,18 +20,18 @@ a{color:inherit}
 
 
 /* section nav */
-.side{position:fixed;left:max(28px,calc(50% - 592px));top:38vh;display:flex;flex-direction:column;align-items:flex-start;z-index:4}
-.side a{color:var(--muted);text-decoration:none;padding:6px 0 6px 18px;position:relative}
-.side a:hover,.side a.on{color:var(--ink)}
-.side a.on::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--ink)}
+.side{position:fixed;top:0;left:max(16px,calc((100vw - min(1040px,100vw - 440px)) / 2 - 196px));width:176px;padding:min(200px,24vh) 0 24px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;z-index:4}
+.side a{font-size:15px;line-height:1;color:var(--faint);text-decoration:none;transition:color .2s var(--ease)}
+.side a:hover,.side a.on{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal)}
 
 section{padding-top:88px}
 /* section names are quiet labels; the text carries the page */
 h2{font:400 15px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:0 0 18px}
 /* prose with numbered lists inside the sentence */
 .prose{max-width:620px}
-.prose p{font-size:20px;line-height:1.55;margin:0 0 20px;text-wrap:pretty}
-.prose a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(243,236,220,.45);transition:text-decoration-color .2s}
+.prose p{font-size:18px;line-height:1.55;color:var(--text);margin:0 0 20px;text-wrap:pretty}
+.prose a{color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:rgba(243,236,220,.45);transition:text-decoration-color .2s}
 .prose a:hover{text-decoration-color:currentColor}
 .n{color:var(--muted);font-variant-numeric:tabular-nums}
 .yr{color:var(--muted);font-size:15px;white-space:nowrap;margin-left:4px}
@@ -43,9 +43,9 @@ h2{font:400 15px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:0 0 
 .r45{aspect-ratio:4/5;--ar:.8}.r54{aspect-ratio:5/4;--ar:1.25}.r43{aspect-ratio:4/3;--ar:1.333}.r11{aspect-ratio:1;--ar:1}
 
 /* hi */
-#hi{padding-top:56px}
+#hi{padding-top:0}
 .hi{display:grid;grid-template-columns:minmax(0,620px) minmax(180px,250px);justify-content:space-between;gap:48px;align-items:start}
-.hi h1{font:500 clamp(30px,3.4vw,40px)/1.1 var(--sans);letter-spacing:-.02em;margin:0 0 22px}
+.hi h1{font:700 clamp(30px,4.6vw,52px)/1.05 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:0 0 28px}
 .portrait{margin:8px 0 0}
 .portrait .frame{background:var(--frame);padding:10px;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.3);rotate:3deg;transition:rotate .5s var(--ease)}
 .portrait:hover .frame{rotate:0deg}
@@ -61,16 +61,13 @@ h2{font:400 15px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:0 0 
 .odd figure{margin:0}
 .odd figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 
-/* footer */
-footer{margin:120px 0 0;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:start}
-footer .nm{font:500 26px/1.1 var(--sans);letter-spacing:-.02em}
-footer .tm{color:var(--muted);font-size:15px;margin-top:6px}
-footer h4{font:400 15px var(--sans);color:var(--muted);margin:0 0 6px}
-footer ul{list-style:none;margin:0;padding:0}
-footer ul{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;max-width:560px}
-footer li a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 12px;border-radius:999px;background:var(--tint);text-decoration:none;transition:background-color .2s}
-footer li a:hover{background:var(--line)}
-footer li svg{width:18px;height:18px;color:var(--muted)}
+/* footer, the same as on the case pages */
+footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding:26px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+.ulink{text-decoration:none;position:relative;color:var(--muted);transition:color .15s ease-out}
+.ulink::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease)}
+.ulink:hover{color:var(--ink)}
+.ulink:hover::after{transform:scaleX(1)}
 
 /* photo viewer */
 dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:24px;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.4)}
@@ -91,23 +88,23 @@ dialog[open]{animation:pop .38s var(--ease)}
 @media (hover:hover) and (pointer:fine){html.dot,html.dot *{cursor:none!important}}
 
 @media (max-width:1199px){
-  .page{padding-left:28px}footer{margin-left:0}
-  .side{position:sticky;top:0;flex-direction:row;gap:4px;overflow-x:auto;background:var(--paper);margin:0 -28px;padding:6px 110px 6px 28px;border-bottom:1px solid var(--line)}
-  .side a{padding:10px 12px 10px 16px;white-space:nowrap}.side a.on::before{left:4px}
+  .page{padding:0 28px 64px}
+  .side{position:sticky;top:0;left:auto;width:auto;z-index:5;flex-direction:row;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--paper);margin:0 -28px;padding:12px 96px 12px 28px;border-bottom:1px solid var(--line)}
+  .side::-webkit-scrollbar{display:none}
+  #hi{padding-top:40px}
   section{padding-top:72px}
   .strip,.odd{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip.fan{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .page{padding:12px 18px 48px}.side{margin:0 -18px;padding:6px 100px 6px 18px}
+  .page{padding:0 20px 48px}.side{margin:0 -20px;padding:12px 96px 12px 20px}
   .hi{grid-template-columns:1fr;gap:28px}.portrait{max-width:220px;order:-1}
-  .prose p{font-size:18px}
+  .prose p{font-size:17px}
   .strip.fan{grid-template-columns:repeat(2,minmax(0,1fr))}
-  footer{grid-template-columns:1fr}footer ul{justify-content:flex-start}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* centred page, section list in the left margin */
-@media (min-width:1200px){.page{max-width:none;width:min(1000px,calc(100vw - 440px));padding:36px 0 64px}.side{left:max(16px,calc((100vw - min(1000px,100vw - 440px)) / 2 - 196px))}}
+@media (min-width:1200px){.page{max-width:none;width:min(1040px,calc(100vw - 440px));padding:76px 0 64px}}
 </style>
 <style>
 /* work and about, always at the bottom */
@@ -179,7 +176,7 @@ body{padding-bottom:88px}
         <div class="prose">
           <h1 id="hih">Hi, I’m Julie.</h1>
           <p>I’m an AI-native product designer in Tbilisi. I design tools for people who work under pressure: <span class="n">(1)</span> experts with money on the line, <span class="n">(2)</span> coordinators lost in spreadsheets, and <span class="n">(3)</span> people living with a chronic condition.</p>
-          <p>I’ve been in product design for 5 years. Before that, I got a B.A. in teaching German and English, and moved from the US to Tbilisi.</p>
+          <p>I’ve been in product design for 5 years. I moved to Tbilisi from the US.</p>
           <p>How I work: <span class="n">(1)</span> I own design from the first question to the shipped screen, <span class="n">(2)</span> I check it with the people who use it, <span class="n">(3)</span> I prototype in code, and <span class="n">(4)</span> I care about accessibility.</p>
         </div>
         <figure class="portrait">
@@ -200,7 +197,7 @@ body{padding-bottom:88px}
     <section id="community" aria-labelledby="cmh">
       <h2 id="cmh">community</h2>
       <div class="prose">
-        <p>I co-founded <a href="https://www.instagram.com/pixelpanicdesign">Pixel Panic</a>, a community for designers in Tbilisi and Batumi. As one of three co-founders, I <span class="n">(1)</span> run the brand, <span class="n">(2)</span> make the content, and <span class="n">(3)</span> find the speakers.</p>
+        <p>I co-founded <a href="https://www.instagram.com/pixelpanicdesign">Pixel Panic</a>, a community for designers in Georgia. As one of three co-founders, I <span class="n">(1)</span> run the brand, <span class="n">(2)</span> make the content, and <span class="n">(3)</span> find the speakers.</p>
         <p>So far we have had <span class="n">(1)</span> a design systems meetup, <span class="n">(2)</span> an AI tools talk with Q&amp;A, <span class="n">(3)</span> IT venting nights, and <span class="n">(4)</span> an accessibility design sprint.</p>
       </div>
       <div class="strip" data-group="Pixel Panic">
@@ -210,7 +207,8 @@ body{padding-bottom:88px}
         <button class="shot" type="button" style="--r:2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">sprint lectures</span></button>
       </div>
       <div class="prose">
-        <p>The sprint had <span class="n">(1)</span> two lectures, <span class="n">(2)</span> one week of work, and <span class="n">(3)</span> a real patient community to design for. 65 designers signed up, 23 reached the final, and every project had 5 mentors.</p>
+        <p>I co-organised the accessibility sprint. In tech, accessibility usually comes up as a checklist at the very end. I wanted it to be the starting point, so I <span class="n">(1)</span> chose the brief: the core flow of a symptom-tracking app for people with multiple sclerosis, small enough to go deep in two weeks, and <span class="n">(2)</span> decided on no rankings, so people felt safe trying accessibility for the first time.</p>
+        <p>65 designers signed up and 23 reached the final. Five mentors and speakers looked at every project. <a href="https://www.linkedin.com/posts/yuliya-s-uxui_accessibility-a11y-productdesign-activity-7528513039302782977-SnV9/">I wrote about it on LinkedIn</a>.</p>
       </div>
       <div class="strip fan" data-group="The accessibility sprint">
         <button class="shot" type="button" style="--r:-3deg"><span class="frame"><span class="ph r45"><img src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">six ideas about inclusion, from a lecture</span></button>
@@ -224,11 +222,11 @@ body{padding-bottom:88px}
     <section id="outside" aria-labelledby="odh">
       <h2 id="odh">outside work</h2>
       <div class="prose">
-        <p>When I’m not in Figma, I <span class="n">(1)</span> take street photos, <span class="n">(2)</span> run, usually in the morning, <span class="n">(3)</span> go to museums, the dustier the better, and <span class="n">(4)</span> learn German and French.</p>
+        <p>When I’m not in Figma, I <span class="n">(1)</span> take street photos, <span class="n">(2)</span> look for the sport that suits me best, <span class="n">(3)</span> go to museums, the dustier the better, and <span class="n">(4)</span> learn French and a little Italian, and get my German back.</p>
       </div>
       <div class="odd">
         <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>street photography</figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>running</figcaption></figure>
+        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>sport</figcaption></figure>
         <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>museums</figcaption></figure>
         <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>languages</figcaption></figure>
       </div>
@@ -236,8 +234,11 @@ body{padding-bottom:88px}
   </main>
 
   <footer>
-    <div><div class="nm">julie s</div><div class="tm"><span id="clock">Tbilisi</span></div></div>
-    <nav aria-label="Contacts"><ul><li><a href="mailto:yuliyasuxui@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg>email</a></li><li><a href="https://t.me/deinade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg>telegram</a></li><li><a href="https://wa.me/995599002336"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg>whatsapp</a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg>linkedin</a></li><li><a href="https://github.com/julie566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg>github</a></li><li><a href="resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg>resume</a></li></ul></nav>
+    <span>julie s, AI-native product designer</span>
+    <nav aria-label="Footer">
+      <a class="ulink" href="https://www.linkedin.com/in/yuliya-s-uxui">LinkedIn</a>
+      <a class="ulink" href="#hih">Back to top</a>
+    </nav>
   </footer>
 </div>
 
@@ -278,11 +279,6 @@ body{padding-bottom:88px}
     if(e.target===d||e.target.closest('[data-close]'))d.close();});
   d.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){idx=(idx+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;show();}});
   d.addEventListener('close',function(){if(from)from.focus();});
-
-  // local time in Tbilisi
-  var clock=document.getElementById('clock');
-  function tick(){try{clock.textContent=new Date().toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Asia/Tbilisi'})+' in Tbilisi';}catch(e){}}
-  tick();setInterval(tick,30000);
 
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     root.classList.add('dot');

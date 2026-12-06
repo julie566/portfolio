@@ -47,25 +47,40 @@ h2{font:400 15px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:0 0 
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .ph .ghost{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--muted);font-size:14px;text-align:center;padding:12px}
 .r45{aspect-ratio:4/5;--ar:.8}.r54{aspect-ratio:5/4;--ar:1.25}.r43{aspect-ratio:4/3;--ar:1.333}.r11{aspect-ratio:1;--ar:1}
+.r34{aspect-ratio:3/4;--ar:.75}.r23{aspect-ratio:2/3;--ar:.667}.r916{aspect-ratio:9/16;--ar:.5625}.r169{aspect-ratio:16/9;--ar:1.778}
 
 /* hi */
 #hi{padding-top:0}
-.hi{display:grid;grid-template-columns:minmax(0,620px) minmax(180px,250px);justify-content:space-between;gap:48px;align-items:start}
-.hi h1{font:700 clamp(30px,4.6vw,52px)/1.05 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:0 0 28px}
-.portrait{margin:8px 0 0}
-.portrait .frame{background:var(--frame);padding:10px;border-radius:10px;box-shadow:0 12px 34px rgba(0,0,0,.3);rotate:3deg;transition:rotate .5s var(--ease)}
-.portrait:hover .frame{rotate:0deg}
+#hi h1{font:700 clamp(30px,4.6vw,52px)/1.05 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:0 0 28px}
 
-/* photos */
-.strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;align-items:end;margin:30px 0 40px}
-.strip.fan{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px}
-.shot{all:unset;display:block;cursor:pointer;border-radius:10px}
-.shot .frame{display:block;background:var(--frame);padding:8px;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.28);rotate:var(--r,0deg);transition:rotate .4s var(--ease),translate .4s var(--ease),box-shadow .4s}
-.shot:hover .frame,.shot:focus-visible .frame{rotate:0deg;translate:0 -6px;box-shadow:0 18px 36px rgba(0,0,0,.4)}
-.shot .cap{display:block;font-size:14px;line-height:1.35;color:var(--muted);margin-top:12px}
-.odd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;margin-top:30px}
-.odd figure{margin:0}
-.odd figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
+/* text beside a pile of photos; in outside work the pile sits on the left */
+.duo{display:grid;grid-template-columns:minmax(0,620px) minmax(240px,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.duo.flip{grid-template-columns:minmax(240px,1fr) minmax(0,620px)}
+.duo.flip .pile{order:-1}
+.duo+.duo{margin-top:48px}
+
+/* a pile of photos: they spread out when you reach them, a tap does a little trick, a drag moves one anywhere, a flick throws it */
+.pile{position:relative;height:var(--ph,420px);z-index:1}
+/* a named pile: the name sits level with the section name beside it */
+.pile[data-name]{margin-top:38px}
+.pile[data-name]::before{content:attr(data-name);position:absolute;left:0;top:-38px;font-size:15px;line-height:1.3;color:var(--muted)}
+.pcard{all:unset;position:absolute;left:0;top:0;width:var(--cwd,160px);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.pcard.free{transition:transform .55s var(--ease),opacity .3s ease}
+.pcard.lift{cursor:grabbing}
+.pc-in{display:block;background:var(--frame);padding:8px 8px 0;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:scale .2s var(--ease),box-shadow .25s ease}
+.pcard:hover .pc-in{scale:1.03}
+.pcard.lift .pc-in{scale:1.07;box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.pcard:focus-visible{outline:0}
+.pcard:focus-visible .pc-in{outline:2px solid var(--signal);outline-offset:3px}
+.pc-in .ph{border-radius:4px}
+.pc-in img{pointer-events:none;-webkit-user-drag:none}
+.pc-in .cap{display:block;min-height:30px;padding:7px 2px 9px;font-size:13px;line-height:1.3;color:var(--muted)}
+/* a photo that is already a polaroid goes in without a second frame */
+.pcard.bare .pc-in{padding:0;background:none;border-radius:3px}
+.pcard.bare .ph{border-radius:3px}
+/* a landscape photo gets a wider card, so it is not tiny next to the tall ones */
+.pcard.wide{width:calc(var(--cwd,160px) * 1.5)}
+
 
 /* footer, the same as on the case pages */
 footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding:26px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
@@ -77,23 +92,6 @@ footer nav{display:flex;gap:20px;flex-wrap:wrap}
 @media (prefers-reduced-motion:reduce){.ulink{animation:none!important;transition:none}}
 button.ulink{appearance:none;border:0;padding:0;font:inherit;cursor:pointer}
 
-/* photo viewer */
-dialog{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:24px;width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;box-shadow:0 30px 90px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
-dialog[open]{animation:pop .38s var(--ease)}
-@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}}
-.vz{padding:20px}
-.vz .ph{width:min(100%,calc(70vh * var(--ar,1)));margin:0 auto}
-.vbar{display:flex;align-items:center;gap:10px;margin-top:14px}
-.vbar p{margin:0;flex:1}
-.vbar small{color:var(--muted);display:block}
-.vb{width:48px;height:48px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:22px;cursor:pointer;flex:none}
-.vb:hover{background:var(--tint)}
-.vb{display:grid;place-items:center;padding:0}
-.vx{transition:background-color .2s,rotate .35s var(--ease),scale .15s ease-out}.vx svg{width:20px;height:20px}.vx:hover{background:rgba(243,236,220,.24);rotate:90deg}.vx:active{scale:.84}
-.arw{background:none;border-radius:8px}.arw:hover{background:none}
-.arw svg{width:30px;height:30px;transition:translate .25s var(--ease),scale .12s ease}.arw:hover svg{translate:3px 0}.arw.l svg{transform:scaleX(-1)}.arw.l:hover svg{translate:-3px 0}.arw:active svg{scale:.86}
-@media (prefers-reduced-motion:reduce){.arw svg,.vx{transition:none}}
 
 
 @media (max-width:1199px){
@@ -102,14 +100,18 @@ dialog[open]{animation:pop .38s var(--ease)}
   .side::-webkit-scrollbar{display:none}
   #hi{padding-top:40px}
   section{padding-top:72px}
-  .strip,.odd{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .strip.fan{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+/* not enough room side by side: the text first, the pile under it */
+@media (max-width:860px){
+  .duo,.duo.flip{grid-template-columns:minmax(0,1fr);gap:20px}
+  .duo.flip .pile{order:0}
+  .pile{height:var(--phm,360px)}
+  .pcard{width:136px}
+  .pcard.wide{width:200px}
 }
 @media (max-width:640px){
   .page{padding:0 20px 48px}.side{margin:0 -20px;padding:12px 20px}
-  .hi{grid-template-columns:1fr;gap:28px}.portrait{max-width:220px;order:-1}
   .prose p{font-size:17px}
-  .strip.fan{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 /* centred page, section list in the left margin */
@@ -152,16 +154,24 @@ body{padding-bottom:88px}
 
   <main>
     <section id="hi" aria-labelledby="hih">
-      <div class="hi">
+      <div class="duo">
         <div class="prose">
           <h1 id="hih">hi, I’m Julie</h1>
           <p>I’m an AI-native product designer in Tbilisi. I design tools for people who work under pressure: <span class="n">(1)</span> experts who work with money, <span class="n">(2)</span> coordinators lost in spreadsheets, and <span class="n">(3)</span> people living with a chronic condition.</p>
           <p>I’ve been in product design for 5 years. I moved to Tbilisi from the US.</p>
           <p>How I work: <span class="n">(1)</span> I own design from the first question to the shipped screen, <span class="n">(2)</span> I check it with the people who use it, <span class="n">(3)</span> I prototype in code, and <span class="n">(4)</span> I care about accessibility.</p>
         </div>
-        <figure class="portrait">
-          <div class="frame"><span class="ph r11"><img src="img/me.jpg" width="320" height="320" alt="Julie s"></span></div>
-        </figure>
+        <div class="pile" role="group" aria-label="Photos of me" style="--ph:520px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/me_bridge_winter.jpg" alt="Julie in headphones on the Brooklyn Bridge in winter" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/me_garden.jpg" alt="Julie in a white jumpsuit next to a grass bison" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/me_subway.jpg" alt="Julie on a subway platform" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/me_mirror.jpg" alt="Julie in a round mirror that says everything will be taken away" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r45"><img src="img/me_polaroid.jpg" alt="A polaroid of Julie: moments to remember" loading="lazy"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/me_gate.jpg" alt="Julie in a mirror at an airport gate" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/me_bridge_summer.jpg" alt="Julie in sunglasses on the Brooklyn Bridge in summer" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r916"><img src="img/me_haircut.jpg" alt="Julie with a new haircut, by Kira" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r23"><img src="img/me_event.jpg" alt="Julie listening at an event" loading="lazy"></span><span class="cap"></span></span></button>
+        </div>
       </div>
     </section>
 
@@ -176,41 +186,67 @@ body{padding-bottom:88px}
 
     <section id="community" aria-labelledby="cmh">
       <h2 id="cmh">community</h2>
-      <div class="prose">
-        <img class="pp" src="img/pp.jpg" width="240" height="240" alt="Pixel Panic logo">
-        <p>I co-founded <a href="https://www.instagram.com/pixelpanic.ge/">Pixel Panic</a>, a community for designers in Georgia. As one of three co-founders, I <span class="n">(1)</span> run the brand and design the posters for our events in Tbilisi and online, <span class="n">(2)</span> make the content, and <span class="n">(3)</span> find the speakers.</p>
-        <p>So far we have had <span class="n">(1)</span> a design systems meetup, <span class="n">(2)</span> an AI tools talk with Q&amp;A, <span class="n">(3)</span> IT venting nights, and <span class="n">(4)</span> an accessibility design sprint. There are videos from the sprint and more on our <a href="https://www.youtube.com/@PixelPanic_ge">YouTube channel</a>.</p>
-        <p class="follow">Pixel Panic on <a href="https://t.me/pixelpanicdesign">Telegram</a>, <a href="https://www.instagram.com/pixelpanic.ge/">Instagram</a>, <a href="https://www.threads.com/@pixelpanic.ge">Threads</a>, <a href="https://www.linkedin.com/company/pixel-panic/">LinkedIn</a> and <a href="https://www.youtube.com/@PixelPanic_ge">YouTube</a></p>
+      <div class="duo">
+        <div class="prose">
+          <img class="pp" src="img/pp.jpg" width="240" height="240" alt="Pixel Panic logo">
+          <p>I co-founded <a href="https://www.instagram.com/pixelpanic.ge/">Pixel Panic</a>, a community for designers in Georgia. As one of three co-founders, I <span class="n">(1)</span> run the brand and design the posters for our events in Tbilisi and online, <span class="n">(2)</span> make the content, and <span class="n">(3)</span> find the speakers.</p>
+          <p>So far we have had <span class="n">(1)</span> a design systems meetup, <span class="n">(2)</span> an AI tools talk with Q&amp;A, <span class="n">(3)</span> IT venting nights, and <span class="n">(4)</span> an accessibility design sprint. There are videos from the sprint and more on our <a href="https://www.youtube.com/@PixelPanic_ge">YouTube channel</a>.</p>
+          <p class="follow">Pixel Panic on <a href="https://t.me/pixelpanicdesign">Telegram</a>, <a href="https://www.instagram.com/pixelpanic.ge/">Instagram</a>, <a href="https://www.threads.com/@pixelpanic.ge">Threads</a>, <a href="https://www.linkedin.com/company/pixel-panic/">LinkedIn</a> and <a href="https://www.youtube.com/@PixelPanic_ge">YouTube</a></p>
+        </div>
+        <div class="pile" role="group" aria-label="Pixel Panic events" style="--ph:520px;--phm:420px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_product.jpg" alt="Meetup poster: product without design, 22.11, Tbilisi" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_career.jpg" alt="Speaker card: Elena Tregubova, career consultant" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_whiteboard.jpg" alt="Poster: how to pass a whiteboard interview and defend your solution, online" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/pp_halloween_recap.jpg" alt="Halloween movie night recap" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_recap_2510.jpg" alt="Meetup recap, 25/10: people at a long table watching a talk" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_stickers.jpg" alt="Poster: Halloween sticker design night, 18.10, UHAB" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_cinema_wine.jpg" alt="Cinema and wine night recap: a group selfie under pink light" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_sleepy_hollow.jpg" alt="Poster: Halloween movie night, Sleepy Hollow, 30.10" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_oxman.jpg" alt="Poster: nature as material, a film night about Neri Oxman, 15.11" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_wtf.jpg" alt="Poster: WTF is design? An online talk, 27.11" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_helvetica.jpg" alt="Poster: Helvetica, wine and board games, 6.12" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_brief.jpg" alt="Poster: a workshop with marketer Yulia Afonina, 6 December" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_film_night.jpg" alt="Film night at UHAB, 10/10/26" loading="lazy"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r45"><img src="img/pp_fireworks.jpg" alt="After a meetup: a group selfie and fireworks" loading="lazy"></span></span></button>
+          <button class="pcard wide" type="button"><span class="pc-in"><span class="ph r169"><img src="img/pp_dinner.jpg" alt="Pixel Panic dinner at a long table" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/pp_circle.jpg" alt="Group selfie from above" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard wide" type="button"><span class="pc-in"><span class="ph r43"><img src="img/pp_street.jpg" alt="Group selfie on the street after a meetup" loading="lazy"></span><span class="cap"></span></span></button>
+        </div>
       </div>
-      <div class="strip" data-group="Pixel Panic">
-        <button class="shot" type="button" style="--r:-2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">design systems meetup</span></button>
-        <button class="shot" type="button" style="--r:1.5deg"><span class="frame"><span class="ph r54"><span class="ghost">photo</span></span></span><span class="cap">AI tools talk and Q&amp;A</span></button>
-        <button class="shot" type="button" style="--r:-1deg"><span class="frame"><span class="ph r54"><span class="ghost">photo</span></span></span><span class="cap">IT venting night</span></button>
-        <button class="shot" type="button" style="--r:2deg"><span class="frame"><span class="ph r45"><span class="ghost">photo</span></span></span><span class="cap">sprint lectures</span></button>
-      </div>
-      <div class="prose">
-        <p>The accessibility sprint was all mine, from the brief to the final review. In tech, accessibility usually comes up as a checklist at the very end. I wanted it to be the starting point, so I <span class="n">(1)</span> chose the brief: the core flow of a symptom-tracking app for people with multiple sclerosis, small enough to go deep in two weeks, and <span class="n">(2)</span> decided on no rankings, so people felt safe trying accessibility for the first time.</p>
-        <p>65 designers signed up and 23 reached the final. Five mentors and speakers looked at every project. <a href="https://www.linkedin.com/posts/yuliya-s-uxui_accessibility-a11y-productdesign-activity-7528513039302782977-SnV9/">I wrote about it on LinkedIn</a>.</p>
-      </div>
-      <div class="strip fan" data-group="The accessibility sprint">
-        <button class="shot" type="button" style="--r:-3deg"><span class="frame"><span class="ph r45"><img src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">six ideas about inclusion, from a lecture</span></button>
-        <button class="shot" type="button" style="--r:2deg"><span class="frame"><span class="ph r45"><img src="img/sp_lec2.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">WCAG in practice, from a lecture</span></button>
-        <button class="shot" type="button" style="--r:-1.5deg"><span class="frame"><span class="ph r45"><img src="img/sp_check.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">what mentors told the teams at the checkpoint</span></button>
-        <button class="shot" type="button" style="--r:2.5deg"><span class="frame"><span class="ph r45"><img src="img/sp_choice.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">a finisher’s card with the mentors’ choice mark</span></button>
-        <button class="shot" type="button" style="--r:-2deg"><span class="frame"><span class="ph r45"><img src="img/sp_done.jpg" width="640" height="800" alt="" loading="lazy"></span></span><span class="cap">sprint done</span></button>
+      <div class="duo">
+        <div class="prose">
+          <p>The accessibility sprint was all mine, from the brief to the final review. In tech, accessibility usually comes up as a checklist at the very end. I wanted it to be the starting point, so I <span class="n">(1)</span> chose the brief: the core flow of a symptom-tracking app for people with multiple sclerosis, small enough to go deep in two weeks, and <span class="n">(2)</span> decided on no rankings, so people felt safe trying accessibility for the first time.</p>
+          <p>65 designers signed up and 23 reached the final. Five mentors and speakers looked at every project. <a href="https://www.linkedin.com/posts/yuliya-s-uxui_accessibility-a11y-productdesign-activity-7528513039302782977-SnV9/">I wrote about it on LinkedIn</a>.</p>
+        </div>
+        <div class="pile" role="group" aria-label="The accessibility sprint" style="--ph:440px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/sp_lec1.jpg" alt="" loading="lazy"></span><span class="cap">six ideas about inclusion, from a lecture</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/sp_lec2.jpg" alt="" loading="lazy"></span><span class="cap">WCAG in practice, from a lecture</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/sp_check.jpg" alt="" loading="lazy"></span><span class="cap">what mentors told the teams at the checkpoint</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/sp_choice.jpg" alt="" loading="lazy"></span><span class="cap">a finisher’s card with the mentors’ choice mark</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="img/sp_done.jpg" alt="" loading="lazy"></span><span class="cap">sprint done</span></span></button>
+        </div>
       </div>
     </section>
 
     <section id="outside" aria-labelledby="odh">
-      <h2 id="odh">outside work</h2>
-      <div class="prose">
-        <p>When I’m not in Figma, I <span class="n">(1)</span> take street photos, <span class="n">(2)</span> look for the sport that suits me best, <span class="n">(3)</span> go to museums, the dustier the better, <span class="n">(4)</span> learn French and a little Italian, and get my German back, and <span class="n">(5)</span> listen to classic rock. Spotify says I have the music taste of a grandpa. Rock forever.</p>
-      </div>
-      <div class="odd">
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>street photography</figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>sport</figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>museums</figcaption></figure>
-        <figure><span class="ph r43"><span class="ghost">photo</span></span><figcaption>languages</figcaption></figure>
+      <div class="duo flip">
+        <div class="prose">
+          <h2 id="odh">outside work</h2>
+          <p>When I’m not in Figma, I <span class="n">(1)</span> take street photos, <span class="n">(2)</span> look for the sport that suits me best, <span class="n">(3)</span> go to museums, the dustier the better, <span class="n">(4)</span> learn French and a little Italian, and get my German back, and <span class="n">(5)</span> listen to classic rock. Spotify says I have the music taste of a grandpa. Rock forever.</p>
+        </div>
+        <div class="pile" role="group" aria-label="What I see" data-name="what i see" style="--ph:520px;--phm:420px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_towers_snow.jpg" alt="Snowy trees under the tall towers by Central Park" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_snowman.jpg" alt="A tiny snowman on a park bench" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_mansion_snow.jpg" alt="A stone mansion behind snowy branches" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_flowers.jpg" alt="Flowers behind a shop window at night" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_gelato.jpg" alt="A gelato shop window with hanging cones" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_times_square.jpg" alt="Times Square at night" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_bridge_cables.jpg" alt="Brooklyn Bridge cables against a blue sky" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_flag_tree.jpg" alt="Looking up at a flag and a pine tree between towers" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_ferry.jpg" alt="On the orange deck of the Staten Island Ferry" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="img/wis_empire.jpg" alt="The Empire State Building above an old brick tower" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r23"><img src="img/wis_storm_house.jpg" alt="Lightning over a house with a shadow in the window" loading="lazy"></span><span class="cap"></span></span></button>
+        </div>
       </div>
     </section>
   </main>
@@ -224,17 +260,6 @@ body{padding-bottom:88px}
   </footer>
 </div>
 
-<dialog id="viewer" aria-label="Photo">
-  <div class="vz">
-    <div id="vph"></div>
-    <div class="vbar">
-      <button class="vb arw l" type="button" data-step="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></button>
-      <p><span id="vcap"></span><small id="vcount"></small></p>
-      <button class="vb arw" type="button" data-step="1" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></button>
-      <button class="vb vx" type="button" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
-    </div>
-  </div>
-</dialog>
 
 <script>
 (function(){
@@ -248,18 +273,77 @@ body{padding-bottom:88px}
     links.forEach(function(a,i){a.classList.toggle('on',i===on);if(i===on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
   addEventListener('scroll',spy,{passive:true});spy();
 
-  // photo viewer: arrows, Escape, focus back to the photo
-  var d=document.getElementById('viewer'),vph=document.getElementById('vph'),vcap=document.getElementById('vcap'),vcount=document.getElementById('vcount'),list=[],idx=0,from=null;
-  function show(){var s=list[idx];vph.innerHTML='';var ph=s.querySelector('.ph').cloneNode(true);vph.appendChild(ph);
-    vcap.textContent=s.querySelector('.cap').textContent;vcount.textContent=(idx+1)+' of '+list.length;}
-  document.querySelectorAll('.strip').forEach(function(g){var shots=[].slice.call(g.querySelectorAll('.shot'));
-    shots.forEach(function(s,i){s.setAttribute('aria-label','Open photo: '+s.querySelector('.cap').textContent);
-      s.addEventListener('click',function(){list=shots;idx=i;from=s;show();d.showModal();});});});
-  d.addEventListener('click',function(e){var b=e.target.closest('[data-step]');
-    if(b){idx=(idx+Number(b.dataset.step)+list.length)%list.length;show();return;}
-    if(e.target===d||e.target.closest('[data-close]'))d.close();});
-  d.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowLeft'){idx=(idx+(e.key==='ArrowRight'?1:-1)+list.length)%list.length;show();}});
-  d.addEventListener('close',function(){if(from)from.focus();});
+  // photo piles: the photos spread out when you reach them; a tap does a little trick,
+  // a drag moves one anywhere on the page, a flick throws it
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,Z=10,PZ=2;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  var TRICKS=[
+    {k:[{transform:'translateY(0) rotate(0)'},{transform:'translateY(-26px) rotate(-4deg)',offset:.35},{transform:'translateY(0) rotate(0)',offset:.68},{transform:'translateY(-7px)',offset:.84},{transform:'translateY(0)'}],o:{duration:620,easing:'ease-out'}},
+    {k:[{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(7deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],o:{duration:540,easing:'ease-in-out'}},
+    {k:[{transform:'rotate(0) scale(1)'},{transform:'rotate(180deg) scale(.86)'},{transform:'rotate(360deg) scale(1)'}],o:{duration:720,easing:'cubic-bezier(.4,0,.2,1)'}}];
+  document.querySelectorAll('.pile').forEach(function(pile){
+    var S=[].slice.call(pile.querySelectorAll('.pcard')).map(function(el){
+      var cap=el.querySelector('.cap'),img=el.querySelector('img');
+      el.setAttribute('aria-label',(cap&&cap.textContent)||(img&&img.alt)||'photo');
+      return {el:el,inn:el.querySelector('.pc-in'),x:0,y:0,r:0,tilt:0,vx:0,vy:0,fx:.5,fy:.5,moved:false,trick:Math.floor(Math.random()*3),raf:0,d:null,skip:false};});
+    // a random order on top of each other
+    S.slice().sort(function(){return Math.random()-.5;}).forEach(function(s){s.el.style.zIndex=++Z;});
+    function put(s){s.el.style.transform='translate('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px) rotate('+(s.r+s.tilt).toFixed(2)+'deg)';}
+    function spot(s){var W=pile.clientWidth,H=pile.clientHeight,w=s.el.offsetWidth,h=s.el.offsetHeight;
+      s.x=Math.max(0,W-w)*s.fx;s.y=Math.max(0,H-h)*s.fy;}
+    // a loose heap around the middle
+    S.forEach(function(s){s.fx=rnd(.04,.96);s.fy=rnd(.08,.92);s.r=rnd(-14,14);});
+    // keep a card on the page: inside the window sideways, between the top and the bottom of the page
+    function clamp(s,docH){var pr=pile.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=s.el.offsetWidth,h=s.el.offsetHeight,top=pr.top+scrollY,hit=0;
+      var x0=-pr.left+6,x1=vw-pr.left-w-6,y0=-top+6,y1=(docH||document.documentElement.scrollHeight)-top-h-6;
+      if(s.x<x0){s.x=x0;hit|=1;}else if(s.x>x1){s.x=x1;hit|=1;}
+      if(s.y<y0){s.y=y0;hit|=2;}else if(s.y>y1){s.y=y1;hit|=2;}
+      return hit;}
+    // a thrown card slides on and slows down, and bounces softly off the edges
+    function glide(s){var last=null;cancelAnimationFrame(s.raf);
+      (function f(t){if(last===null){last=t;s.raf=requestAnimationFrame(f);return;}
+        var dt=Math.min(.05,(t-last)/1000);last=t;
+        s.x+=s.vx*dt;s.y+=s.vy*dt;var k=Math.pow(.04,dt);s.vx*=k;s.vy*=k;s.tilt*=Math.pow(.02,dt);
+        var hit=clamp(s,s.docH);if(hit&1)s.vx*=-.45;if(hit&2)s.vy*=-.45;put(s);
+        if(Math.hypot(s.vx,s.vy)>14||Math.abs(s.tilt)>.3)s.raf=requestAnimationFrame(f);
+        else{s.tilt=0;s.el.classList.add('free');put(s);}})(performance.now());}
+    function trick(s){s.el.style.zIndex=++Z;pile.style.zIndex=++PZ;
+      if(still)return;
+      var tr=TRICKS[s.trick++%TRICKS.length];if(s.inn.animate)s.inn.animate(tr.k,tr.o);
+      s.el.classList.add('free');s.r=rnd(-13,13);put(s);}
+    S.forEach(function(s){var el=s.el;
+      el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();
+        cancelAnimationFrame(s.raf);try{el.setPointerCapture(e.pointerId);}catch(x){}
+        el.classList.remove('free');el.classList.add('lift');el.style.zIndex=++Z;pile.style.zIndex=++PZ;
+        var pr=pile.getBoundingClientRect();s.vx=s.vy=0;s.docH=document.documentElement.scrollHeight;
+        s.d={id:e.pointerId,ox:e.clientX-pr.left-s.x,oy:e.clientY-pr.top-s.y,sx:e.clientX,sy:e.clientY,t0:e.timeStamp,lt:e.timeStamp,lx:e.clientX,ly:e.clientY,far:false};});
+      el.addEventListener('pointermove',function(e){var d=s.d;if(!d||e.pointerId!==d.id)return;
+        var pr=pile.getBoundingClientRect(),dt=Math.max(8,e.timeStamp-d.lt)/1000;
+        s.vx=.6*s.vx+.4*(e.clientX-d.lx)/dt;s.vy=.6*s.vy+.4*(e.clientY-d.ly)/dt;d.lt=e.timeStamp;d.lx=e.clientX;d.ly=e.clientY;
+        if(!d.far&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6)d.far=true;
+        if(!d.far)return;s.moved=true;
+        s.x=e.clientX-pr.left-d.ox;s.y=e.clientY-pr.top-d.oy;clamp(s,s.docH);
+        s.tilt=Math.max(-14,Math.min(14,s.vx*.012));put(s);});
+      function up(e){var d=s.d;if(!d||e.pointerId!==d.id)return;s.d=null;el.classList.remove('lift');
+        s.skip=d.far;
+        if(!d.far){el.classList.add('free');return;}
+        if(e.timeStamp-d.lt>90||still){s.vx=s.vy=0;}
+        var sp=Math.hypot(s.vx,s.vy);if(sp>4000){s.vx*=4000/sp;s.vy*=4000/sp;}
+        glide(s);}
+      el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+      // a tap: the trick; after a drag the click that follows is ignored
+      el.addEventListener('click',function(){if(s.skip){s.skip=false;return;}trick(s);});
+    });
+    // first: all in one stack in the middle, then they spread out once the pile is on screen
+    function place(){S.forEach(function(s){if(!s.moved)spot(s);else clamp(s);put(s);});}
+    if(still||!('IntersectionObserver' in window)){place();return;}
+    S.forEach(function(s){var W=pile.clientWidth,H=pile.clientHeight;s.x=(W-s.el.offsetWidth)/2;s.y=(H-s.el.offsetHeight)/2;var r=s.r;s.r=rnd(-3,3);put(s);s.r=r;s.el.style.opacity=0;});
+    var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+      S.forEach(function(s,i){s.el.classList.add('free');s.el.style.opacity=1;
+        setTimeout(function(){if(s.moved)return;spot(s);put(s);},220+i*90);});},{threshold:.25});
+    io.observe(pile);
+    addEventListener('resize',function(){S.forEach(function(s){if(!s.moved&&s.el.classList.contains('free'))spot(s);else if(s.moved)clamp(s);put(s);});});
+  });
 
 })();
 </script>

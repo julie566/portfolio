@@ -291,14 +291,31 @@ dialog[open]{animation:pop .42s var(--ease)}
 .dz h2{font:500 clamp(30px,5vw,44px)/1.05 var(--sans);letter-spacing:-.03em;margin:0 44px 10px 0}
 .dz p{margin:0 0 10px;max-width:52ch}
 .x{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:24px;cursor:pointer}
-.fan{display:flex;justify-content:center;height:230px;margin:22px 0 8px;padding-left:40px}
-.fan img{width:150px;height:auto;align-self:flex-start;border-radius:12px;margin-left:-40px;box-shadow:0 10px 24px rgba(0,0,0,.28);rotate:var(--r);transition:translate .35s var(--ease),rotate .35s var(--ease)}
-.fan img:hover{translate:0 -16px;rotate:0deg;z-index:2;position:relative}
-.nums{display:flex;gap:28px;margin:14px 0 18px}
-.nums b{display:block;font:500 40px/1 var(--sans);letter-spacing:-.03em}
-.nums span{color:var(--muted);font-size:15px}
-.dl{display:flex;flex-wrap:wrap;gap:10px}
-.dl a{min-height:48px;display:inline-flex;align-items:center;padding:0 18px;border-radius:999px;background:var(--plate);color:var(--on-plate);text-decoration:none;font-weight:700}
+.kick{color:var(--muted);font-size:15px}
+.lead{color:var(--muted)}
+/* spoiler cards: each one leads to its part of the about page */
+.spg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 20px}
+.spg:has(.yt:not([hidden])){grid-template-columns:repeat(3,minmax(0,1fr))}
+.sp{display:flex;flex-direction:column;gap:14px;padding:16px;border-radius:20px;background:var(--tint);color:var(--ink);text-decoration:none;transition:background-color .2s,translate .3s var(--ease)}
+.sp:hover,.sp:focus-visible{translate:0 -3px;background:#2a2b2f}
+.sp[hidden]{display:none}
+.sp.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px}
+.sp-t b{display:block;font:500 19px/1.2 var(--sans);margin-bottom:6px}
+.sp-t>span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
+.art{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;flex:none}
+.art svg{width:24px;height:24px}
+.art.pp{background:var(--plate);color:var(--on-plate);font:700 18px var(--sans);letter-spacing:-.02em}
+.art.play{background:#ff3b30;color:#fff}
+.art.mu{background:var(--line);color:var(--ink)}
+.mini{flex:none;display:flex;width:170px;height:120px;padding-left:34px}
+.mini img{width:78px;height:auto;align-self:flex-start;margin-left:-34px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.3);rotate:var(--r);transition:rotate .35s var(--ease),translate .35s var(--ease)}
+.sp:hover .mini img:nth-child(1){translate:-6px -4px;rotate:-14deg}.sp:hover .mini img:nth-child(3){translate:6px -4px;rotate:15deg}
+/* the blurred bit opens on hover, focus or tap */
+.spoil{padding:0 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:5px;color:transparent;text-shadow:0 0 7px var(--ink);background:radial-gradient(circle at 20% 30%,rgba(243,236,220,.28) 1px,transparent 1.5px) 0 0/7px 7px,var(--line);animation:fizz 1.2s steps(4) infinite;transition:color .3s,text-shadow .3s,background-color .3s}
+@keyframes fizz{to{background-position:7px 7px,0 0}}
+.sp:hover .spoil,.sp:focus-visible .spoil,.spoil.open{color:var(--ink);text-shadow:none;background:transparent;animation:none}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:999px;background:var(--plate);color:var(--on-plate);text-decoration:none;font-weight:700}
+.go span{transition:translate .25s var(--ease)}.go:hover span{translate:4px 0}
 
 /* cursor */
 .cur{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--dot);pointer-events:none;z-index:99;opacity:0;transition:width .2s,height .2s,margin .2s,opacity .2s}
@@ -314,9 +331,10 @@ dialog[open]{animation:pop .42s var(--ease)}
   .nb{width:44px;height:44px}
   .foot{position:fixed;left:0;right:0;bottom:0;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:var(--paper);border-top:1px solid var(--line);grid-template-columns:1fr auto;z-index:5}
   .foot .t{display:none}.tabs{justify-self:start}
-  .fan img{width:110px}.fan{height:180px}
+  .sp.wide{flex-direction:column;align-items:flex-start}
+  .spg,.spg:has(.yt:not([hidden])){grid-template-columns:1fr}
 }
-@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq,dialog[open]{animation:none}.tile,.win img,.ptr,.fan img{transition:none}.ptr{display:none}}
+@media (prefers-reduced-motion:reduce){.nb svg{transition:none}.sq,dialog[open]{animation:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
 </style>
 </head>
 <body>
@@ -382,20 +400,28 @@ dialog[open]{animation:pop .42s var(--ease)}
 <dialog id="sq" aria-labelledby="sqh">
   <div class="dz">
     <button class="x" type="button" aria-label="Close" data-close>×</button>
-    <h2 id="sqh">I also run a design community.</h2>
-    <p>Pixel Panic is for designers in Georgia. I co-founded it. We do meetups, film nights, and one accessibility design sprint so far.</p>
-    <div class="fan">
-      <img style="--r:-9deg" src="img/sp_lec1.jpg" width="640" height="800" alt="Post cover: six ideas about inclusion, insights from a lecture." loading="lazy">
-      <img style="--r:-4deg" src="img/sp_check.jpg" width="640" height="800" alt="Post cover: what mentors told the teams at the mid-sprint checkpoint." loading="lazy">
-      <img style="--r:2deg" src="img/sp_done.jpg" width="640" height="800" alt="Post cover: a11y sprint done." loading="lazy">
-      <img style="--r:6deg" src="img/sp_choice.jpg" width="640" height="800" alt="A finisher's card with a mentors' choice mark." loading="lazy">
-      <img style="--r:10deg" src="img/sp_lec2.jpg" width="640" height="800" alt="Post cover: WCAG in practice, insights from a lecture." loading="lazy">
+    <p class="kick">sidequests</p>
+    <h2 id="sqh">a few spoilers about me</h2>
+    <p class="lead">Hover or tap the blurred bits. The whole story is on the about page.</p>
+    <div class="spg">
+      <a class="sp wide" href="about.html#community">
+        <span class="mini" aria-hidden="true"><img style="--r:-8deg" src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"><img style="--r:1deg" src="img/sp_done.jpg" width="640" height="800" alt="" loading="lazy"><img style="--r:9deg" src="img/sp_lec2.jpg" width="640" height="800" alt="" loading="lazy"></span>
+        <span class="sp-t"><b>I ran an accessibility design sprint</b><span><span class="spoil">65</span> designers signed up, <span class="spoil">23</span> made it to the final. The whole thing was mine, from the brief on.</span></span>
+      </a>
+      <a class="sp" href="about.html#community">
+        <span class="art pp" aria-hidden="true">pp</span>
+        <span class="sp-t"><b>I co-founded a design community</b><span>Pixel Panic, for designers in <span class="spoil">Georgia</span>.</span></span>
+      </a>
+      <a class="sp yt" href="#todo-youtube" hidden>
+        <span class="art play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span class="sp-t"><b>We are on YouTube now</b><span>The sprint and <span class="spoil">more</span>.</span></span>
+      </a>
+      <a class="sp" href="about.html#outside">
+        <span class="art mu" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 9.5 12 4l9 5.5zM5 10v8M9.5 10v8M14.5 10v8M19 10v8M3.5 20.5h17"/></svg></span>
+        <span class="sp-t"><b>Outside work</b><span>Museums, <span class="spoil">the dustier the better</span>.</span></span>
+      </a>
     </div>
-    <div class="nums"><div><b>65</b><span>designers signed up</span></div><div><b>23</b><span>reached the final</span></div><div><b>5</b><span>mentors on every project</span></div></div>
-    <div class="dl">
-      <a href="https://www.instagram.com/pixelpanicdesign">@pixelpanicdesign</a>
-      <a href="about.html#community">more on the about page</a>
-    </div>
+    <a class="go" href="about.html">read the rest on about <span aria-hidden="true">→</span></a>
   </div>
 </dialog>
 
@@ -598,11 +624,14 @@ dialog[open]{animation:pop .42s var(--ease)}
 
   document.querySelectorAll('[data-sq]').forEach(function(b){b.addEventListener('click',function(){d.showModal();});});
   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))d.close();});
+  // a tap on a blurred bit opens it first; the next tap follows the link
+  d.addEventListener('click',function(e){var sp=e.target.closest('.spoil');if(sp&&!sp.classList.contains('open')){e.preventDefault();sp.classList.add('open');}});
+  d.addEventListener('close',function(){d.querySelectorAll('.spoil.open').forEach(function(x){x.classList.remove('open');});});
 
   if(matchMedia('(hover:hover) and (pointer:fine)').matches){
     root.classList.add('dot');
     addEventListener('pointermove',function(e){cur.style.opacity=1;cur.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)';
-      cur.classList.toggle('big',!!e.target.closest('a,button,.fan img'));
+      cur.classList.toggle('big',!!e.target.closest('a,button'));
       var host=d.open?d:document.body;if(cur.parentNode!==host)host.appendChild(cur);});
     document.addEventListener('pointerleave',function(){cur.style.opacity=0;});
   }

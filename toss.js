@@ -4,11 +4,12 @@
 // The spots sit over the screenshot (.grab, in % of the picture); data-state limits a spot to one step of the walkthrough.
 // The box physics is the one from the design system hero (dsDrop), without its drop-through loop and theme switch.
 // The hint: Julie's head pops up next to one piece and says a line that starts with "hey" (data-say, each case its own);
-// it goes after the first pull (once per visit). window.tossHead lends the same head to the design system hero
+// it goes after the first pull on that case (once per case per visit). window.tossHead lends the same head to the design system hero
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return;
-  var KEY='tossed',tossed=false;try{tossed=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  // remembered per case: a pull on one case does not silence the head on the others
+  var KEY='tossed:'+location.pathname.replace(/index\.html$/,''),tossed=false;try{tossed=sessionStorage.getItem(KEY)==='1';}catch(e){}
   var heads=[];
   function pulled(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}heads.forEach(function(f){f(false);});}
 

@@ -33,7 +33,7 @@ a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
 
 /* one screen on desktop: header, the rail, the caption, the footer */
-.shell{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;padding:32px 40px 22px;max-width:1600px;margin:0 auto;position:relative}
+.shell{min-height:100svh;display:grid;grid-template-rows:auto 1fr auto auto;grid-template-columns:minmax(0,1fr);padding:32px 40px 22px;max-width:1600px;margin:0 auto;position:relative}
 
 /* header, after michelle liu: name with capitals, what I do, the links */
 .head{display:grid;grid-template-columns:1fr auto;align-items:start;gap:0 20px}
@@ -69,7 +69,7 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 /* the rail: wheel moves it sideways (thano), the ends curve away (maria vareva) */
 .work{position:relative;display:grid;align-content:center;min-height:0}
 .rail{--th:clamp(220px,43vh,460px);display:flex;align-items:center;gap:30px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;
-  padding:60px 50vw;margin:-24px -40px 0;height:calc(var(--th) + 120px);
+  padding:60px 50%;margin:-24px -40px 0;height:calc(var(--th) + 120px);
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .rail::-webkit-scrollbar{display:none}
 .item{flex:none;scroll-snap-align:center;display:block;text-decoration:none;border-radius:14px}

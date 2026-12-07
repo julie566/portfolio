@@ -1,17 +1,33 @@
-/* a few UI pieces of the case lie in the corner of the hero plate; they can be grabbed and thrown (toss.js).
-   The layer covers the plate but lets clicks through; only the pieces catch the pointer */
-.toss{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;container-type:size}
-.tc{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.4em;padding:.55em .95em;border-radius:8px;background:var(--bg,#fff);color:var(--fg,#1f2023);border:1px solid var(--bd,transparent);box-shadow:0 1px 2px rgba(11,31,75,.08),0 8px 18px -8px rgba(11,31,75,.35);font:600 clamp(10px,1.45cqw,14px)/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;will-change:transform}
-.tc.on{opacity:1}
-.tc.r{border-radius:999px}
-.tc.sm{padding:.35em .65em;font-size:clamp(9px,1.25cqw,12px)}
-.tc small{font-weight:500;opacity:.75}
-.tc svg{width:1.1em;height:1.1em;flex:none}
-.toss.grabbing .tc{cursor:grabbing}
-.toss.still .tc{cursor:default;pointer-events:none}
+/* pieces of the case's own screen can be pulled out of it (toss.js).
+   .grab: an invisible spot over the screenshot, in % of the picture; .toss: the layer over the plate where the copies fly.
+   The layer lets clicks through; only a copy that is out catches the pointer */
+.grabs{display:contents}
+.grab{position:absolute;z-index:4;border-radius:7px;cursor:grab;touch-action:none;transition:box-shadow .25s ease}
+.grab::before{content:"";position:absolute;inset:-6px}
+.grab:hover{box-shadow:0 0 0 2px rgba(157,183,255,.95),0 0 18px rgba(29,58,143,.55)}
+.grab.out,.grab[hidden]{display:none}
+/* once, when the hint shows: every spot glows, so it is clear what can be pulled */
+.call .grab:not(.out){animation:grabcall 1.6s ease-in-out 2}
+@keyframes grabcall{0%,100%{box-shadow:0 0 0 0 rgba(157,183,255,0)}50%{box-shadow:0 0 0 2px rgba(157,183,255,.9),0 0 18px rgba(29,58,143,.6)}}
 
-/* the hint above the bottom pill: shows while the hero is on screen, until the first throw */
+.toss{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+.tc{position:absolute;left:0;top:0;box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:.35em;padding:0 .5em;border-radius:7px;background:var(--bg,#fff);color:var(--fg,#1f2023);border:1px solid var(--bd,transparent);box-shadow:0 2px 4px rgba(11,31,75,.12),0 14px 28px -10px rgba(0,0,0,.5);font:600 13px/1.15 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;overflow:hidden;visibility:hidden;pointer-events:none;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;will-change:transform}
+.tc.on{visibility:visible;pointer-events:auto}
+.tc.r{border-radius:999px}
+.tc.card{flex-direction:column;align-items:flex-start;gap:.25em;padding:0 .8em;border-radius:10px}
+.tc small{font-weight:500;opacity:.7}
+.tc .n{display:inline-grid;place-items:center;min-width:1.5em;height:1.5em;padding:0 .35em;border-radius:999px;background:#e7f3ea;color:#1a7a3e;font-size:.85em}
+.tc svg{width:1.15em;height:1.15em;flex:none}
+.toss.grabbing .tc{cursor:grabbing}
+
+/* tiho: the mascot itself is the piece. It is grabbed where it peeks out; once pulled out, the one in the hole is gone */
+.plate .tg-hole .tg-masc[data-tc]{pointer-events:auto;cursor:grab;touch-action:none}
+.plate .tg-masc.out{visibility:hidden}
+.tc.m{padding:0;border:0;background:none;box-shadow:none;overflow:visible}
+.tc.m svg{width:100%;height:100%;filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+
+/* the hint above the bottom pill: shows while the hero is on screen, until the first pull */
 .toss-hint{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));z-index:56;padding:8px 14px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#f3ecdc;font:15px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
 .toss-hint.on{opacity:1;transform:translate(-50%,0)}
-@media (prefers-reduced-motion:reduce){.toss-hint{transition:none}}
-.tc[hidden]{display:none}
+/* reduced motion: nothing to pull (toss.js does not start either) */
+@media (prefers-reduced-motion:reduce){.grab{display:none}.plate .tg-hole .tg-masc[data-tc]{pointer-events:none;cursor:default}}

@@ -1,22 +1,26 @@
-// a few UI pieces of the case in the corner of the hero plate: they fall in once the hero is on screen,
-// can be grabbed and thrown, bounce off the plate edges and stay inside it.
+// pieces of the case's own screen can be pulled out of it: press one (a button, a tab, a card, the tiho mascot),
+// a copy peels off the picture and goes where the pointer goes; let go and it is thrown, falls,
+// bounces off the plate edges and stays inside the plate.
+// The spots sit over the screenshot (.grab, in % of the picture); data-state limits a spot to one step of the walkthrough.
 // The box physics is the one from the design system hero (dsDrop), without its drop-through loop and theme switch.
-// A small hint above the bottom pill says they can be thrown; it goes after the first throw (once per visit)
+// A small hint above the bottom pill says it can be done; it goes after the first pull (once per visit)
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce)return;
   var KEY='tossed',tossed=false;try{tossed=sessionStorage.getItem(KEY)==='1';}catch(e){}
   var hint=null;
   function showHint(on){
-    if(on&&(tossed||reduce))return;
-    if(on&&!hint){hint=document.createElement('div');hint.className='toss-hint';hint.setAttribute('aria-hidden','true');hint.textContent='psst, you can throw these';document.body.appendChild(hint);void hint.offsetWidth;}
+    if(on&&tossed)return;
+    if(on&&!hint){hint=document.createElement('div');hint.className='toss-hint';hint.setAttribute('aria-hidden','true');hint.textContent='psst, you can pull things out of the screen';document.body.appendChild(hint);void hint.offsetWidth;}
     if(hint)hint.classList.toggle('on',!!on);
   }
-  function thrown(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}showHint(false);}
+  function pulled(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}showHint(false);}
 
   function toss(h){
-    var els=[].slice.call(h.querySelectorAll('.tc'));if(!els.length)return;
+    var plate=h.parentNode,grabs=[].slice.call(plate.querySelectorAll('[data-tc]')),tpl=[].slice.call(h.querySelectorAll('.tc'));
+    if(!grabs.length)return;
     var G=2600,DT=1/120,IT=10,MU=.7,BIAS=.2,SLOP=1,E=.45;
-    var B=[],walls=[],arbs={},q=[],W=0,H=0,raf=0,last=null,acc=0,t=0,calm=0,drag=null,inView=false,on=false;
+    var B=[],walls=[],arbs={},W=0,H=0,raf=0,last=null,acc=0,t=0,calm=0,drag=null,inView=false,on=false;
     function mk(w,hh,x,y,stat){var m=w*hh*.001;return {hw:w/2,hh:hh/2,x:x,y:y,a:0,c:1,s:0,vx:0,vy:0,av:0,im:stat?0:1/m,iI:stat?0:12/(m*(w*w+hh*hh)),r:Math.sqrt(w*w+hh*hh)/2,id:0};}
     function size(){W=h.clientWidth;H=h.clientHeight;if(!W||!H)return false;
       // floor, ceiling and both sides: the pieces never leave the plate
@@ -82,54 +86,56 @@
         Px=dt*tx;Py=dt*ty;a.vx-=a.im*Px;a.vy-=a.im*Py;a.av-=a.iI*(c.r1x*Py-c.r1y*Px);b.vx+=b.im*Px;b.vy+=b.im*Py;b.av+=b.iI*(c.r2x*Py-c.r2y*Px);});});
       var mv=0;for(i=0;i<n;i++){var b2=B[i],sp=Math.hypot(b2.vx,b2.vy);if(sp>3000){b2.vx*=3000/sp;b2.vy*=3000/sp;}
         b2.x+=b2.vx*DT;b2.y+=b2.vy*DT;b2.a+=b2.av*DT;b2.c=Math.cos(b2.a);b2.s=Math.sin(b2.a);mv=Math.max(mv,sp,Math.abs(b2.av)*b2.r);}
-      t+=DT;while(q.length&&q[0].at<=t)spawn(q.shift());
-      calm=(mv<12&&!q.length&&!drag)?calm+1:0;}
+      t+=DT;
+      calm=(mv<12&&!drag)?calm+1:0;}
     // each piece drops a short way onto its own spot: rows from the right edge of the floor, the next row on top,
     // so the pile lies flat in the bottom right corner
-    function spawn(p){var b=p.b;b.x=p.x;b.y=p.y-p.d;b.a=p.a;b.c=Math.cos(b.a);b.s=Math.sin(b.a);b.vx=0;b.vy=80;b.av=0;
-      B.push(b);b.el.classList.add('on');}
     function draw(){B.forEach(function(b){b.el.style.transform='translate('+(b.x-b.hw).toFixed(2)+'px,'+(b.y-b.hh).toFixed(2)+'px) rotate('+b.a.toFixed(4)+'rad)';});}
     function frame(ts){raf=0;if(last!==null)acc+=Math.min(.05,(ts-last)/1000);last=ts;
       while(acc>=DT){step();acc-=DT;}draw();
       if(calm>90)return;
       if(inView)raf=requestAnimationFrame(frame);}
     function wake(){calm=0;if(!raf&&on&&inView){last=null;raf=requestAnimationFrame(frame);}}
-    // only as many pieces as fit in about a seventh of the plate (half that on a phone);
-    // a plate narrower than data-min gets none, where the pile would cover the hero itself
-    function play(still){if(!size())return;if(W<(+h.getAttribute('data-min')||0)){h.hidden=true;return;}on=true;var area=0,lim=W*H*(W<600?.07:.14),at=.05,id=0,row=W*.46,x=W-8,y=H-2,rh=0,r=0;
-      // the first pieces in the markup make the cut; then the widest go to the bottom, so the pile stands steady
-      var keep=els.filter(function(e){var w=e.offsetWidth,hh=e.offsetHeight;if(area+w*hh>lim){e.hidden=true;return false;}area+=w*hh;return true;});
-      keep.sort(function(a,b){return b.offsetWidth-a.offsetWidth;}).forEach(function(e){var w=e.offsetWidth,hh=e.offsetHeight;
-        if(x-w<W-row&&x<W-8){r++;x=W-8-r*18;y-=rh+2;rh=0;}
-        var b=mk(w,hh,0,0,0);b.el=e;b.id=++id;q.push({b:b,at:at,x:x-w/2,y:y-hh/2,a:(Math.random()-.5)*.08,d:r?8:28});
-        x-=w+4+Math.random()*10;rh=Math.max(rh,hh);at+=.12;});
-      if(still){while(q.length||calm<60){step();if(t>12)break;}draw();return;}
-      wake();}
     addEventListener('resize',function(){if(on&&size()){draw();wake();}});
 
-    if(reduce){h.classList.add('still');(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){play(true);});return;}
-
-    var z=1;
+    var z=1,id=0;
     function pt(e){var r=h.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top};}
-    els.forEach(function(el){
-      el.addEventListener('pointerdown',function(e){if(e.button>0||!on)return;var b=null;B.forEach(function(x){if(x.el===el)b=x;});if(!b)return;
-        e.preventDefault();var p=pt(e),dx=p.x-b.x,dy=p.y-b.y;
-        drag={b:b,lx:b.c*dx+b.s*dy,ly:-b.s*dx+b.c*dy,tx:p.x,ty:p.y,x0:e.clientX,y0:e.clientY,id:e.pointerId};
-        try{el.setPointerCapture(e.pointerId);}catch(_){}
-        el.style.zIndex=++z;h.classList.add('grabbing');wake();});
+    function grabBody(b,e){var p=pt(e),dx=p.x-b.x,dy=p.y-b.y;
+      drag={b:b,lx:b.c*dx+b.s*dy,ly:-b.s*dx+b.c*dy,tx:p.x,ty:p.y,x0:e.clientX,y0:e.clientY,id:e.pointerId};
+      try{b.el.setPointerCapture(e.pointerId);}catch(_){}
+      b.el.style.zIndex=++z;h.classList.add('grabbing');wake();}
+    // a spot on the screen: the copy peels off right where the original is, the same size, and is already in hand
+    grabs.forEach(function(g){
+      g.addEventListener('pointerdown',function(e){if(e.button>0||g.hidden||g.classList.contains('out'))return;
+        var el=tpl[+g.getAttribute('data-tc')];if(!el)return;e.preventDefault();e.stopPropagation();
+        if(!on){if(!size())return;on=true;}
+        var r=g.getBoundingClientRect(),hr=h.getBoundingClientRect(),w=r.width,hh=r.height;
+        el.style.width=w+'px';el.style.height=hh+'px';
+        if(!el.classList.contains('m'))el.style.fontSize=(hh*(+el.getAttribute('data-fs')||.42)).toFixed(1)+'px';
+        var b=mk(w,hh,r.left-hr.left+w/2,r.top-hr.top+hh/2,0);b.el=el;b.id=++id;B.push(b);
+        el.classList.add('on');g.classList.add('out');plate.classList.add('pulled');draw();grabBody(b,e);pulled();});
+    });
+    tpl.forEach(function(el){
+      el.addEventListener('pointerdown',function(e){if(e.button>0)return;var b=null;B.forEach(function(x){if(x.el===el)b=x;});if(!b)return;e.preventDefault();grabBody(b,e);});
       el.addEventListener('pointermove',function(e){if(!drag||e.pointerId!==drag.id)return;var p=pt(e);drag.tx=p.x;drag.ty=p.y;wake();});
-      var up=function(e){if(!drag||e.pointerId!==drag.id)return;var d=drag;drag=null;h.classList.remove('grabbing');
-        if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>12)thrown();wake();};
+      var up=function(e){if(!drag||e.pointerId!==drag.id)return;drag=null;h.classList.remove('grabbing');wake();};
       el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
     });
 
-    // fall in the first time the hero is on screen; run only while it is; the hint shows with it
-    var started=false;
-    function view(v){inView=v;if(v){if(!started){started=true;play(false);}else wake();}else{cancelAnimationFrame(raf);raf=0;}
-      clearTimeout(view.t);if(v)view.t=setTimeout(function(){if(inView&&!h.hidden)showHint(true);},1400);else showHint(false);}
-    (document.fonts?document.fonts.ready:Promise.resolve()).then(function(){
-      if(!('IntersectionObserver' in window)){view(true);return;}
-      new IntersectionObserver(function(es){view(es[0].isIntersecting);},{threshold:.35}).observe(h);});
+    // spots that belong to one step of the walkthrough are there only while that step is on screen
+    var st=plate.querySelector('.stage');
+    if(st&&grabs.some(function(g){return g.hasAttribute('data-state');})){
+      var sync=function(){var on1=st.querySelector('img.on'),now=on1&&on1.getAttribute('data-state');
+        grabs.forEach(function(g){var s=g.getAttribute('data-state');if(s)g.hidden=s.split(' ').indexOf(now)<0;});};
+      new MutationObserver(sync).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});sync();
+    }
+
+    // run only while the hero is on screen; the hint shows with it, and the spots glow once to say where they are
+    function view(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}
+      clearTimeout(view.t);if(v)view.t=setTimeout(function(){if(!inView)return;showHint(true);
+        if(!tossed){plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');}},1400);else showHint(false);}
+    if(!('IntersectionObserver' in window)){view(true);return;}
+    new IntersectionObserver(function(es){view(es[0].isIntersecting);},{threshold:.35}).observe(h);
   }
   document.querySelectorAll('.toss').forEach(toss);
 })();

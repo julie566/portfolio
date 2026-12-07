@@ -34,7 +34,7 @@
   document.querySelectorAll('a[data-cv]').forEach(function(cv,i){
     var pdf=cv.getAttribute('href'),doc=cv.getAttribute('data-cv');
     cv.setAttribute('aria-haspopup','true');cv.setAttribute('aria-expanded','false');cv.setAttribute('aria-controls','cvpick'+i);
-    var b=bubble(cv,'cvpick'+i,'<b>my cv</b><a class="mp" href="'+pdf+'" download="Yuliya-Semtsova-CV.pdf">download pdf</a><a class="mp" href="'+doc+'" target="_blank" rel="noopener">open google doc</a>');
+    var b=bubble(cv,'cvpick'+i,'<a class="mp" href="'+pdf+'" download="Yuliya-Semtsova-CV.pdf">download pdf</a><a class="mp" href="'+doc+'" target="_blank" rel="noopener">open google doc</a>');
     cv.addEventListener('click',function(e){
       e.preventDefault();
       var o=!b.open();b.set(o);

@@ -4,10 +4,11 @@
 html{overscroll-behavior-x:none}
 
 /* contacts: always on the right, a mirror of the section list on the left.
-   Portrait and name on top, then only icons; a link's name slides out to the left on hover, focus or tap */
+   The portrait on top (no name next to it), then only icons; a link's name slides out to the left on hover, focus or tap */
 .reach{position:fixed;top:0;right:max(16px,calc((100vw - min(1040px,100vw - 440px)) / 2 - 196px));padding:calc(min(200px,24vh) - 10px) 0 24px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;font:15px/1 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#96938c}
 .reach-me{display:flex;align-items:center;gap:10px;margin:0 2px 12px 0;color:#f1ede4}
-.reach-me b{font-weight:500;white-space:nowrap}
+/* only the portrait: the name stays for screen readers, never on screen */
+.reach-me b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .reach-ava{flex:none;width:32px;height:32px;border-radius:50%;overflow:hidden;background:#f3ecdc;color:#18191b;display:grid;place-items:center;font-weight:700;font-size:12px;box-shadow:0 0 0 1px rgba(243,236,220,.18)}
 .reach-ava img{width:100%;height:100%;object-fit:cover;display:block}
 .reach ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;align-items:flex-end;gap:4px}

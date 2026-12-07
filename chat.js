@@ -208,7 +208,7 @@
   function hey(on){
     if (!on) { if (heyEl) heyEl.classList.remove('on'); clearTimeout(heyT); return; }
     if (!heyEl) { heyEl = document.createElement('button'); heyEl.type = 'button'; heyEl.className = 'ask-hey'; heyEl.tabIndex = -1;
-      heyEl.innerHTML = face + '<span>hey, my AI knows smth</span>'; document.body.appendChild(heyEl);
+      heyEl.innerHTML = '<span>hey, my AI knows smth</span>'; document.body.appendChild(heyEl);
       heyEl.addEventListener('click', function(){ open(true); }); void heyEl.offsetWidth; }
     heyEl.classList.add('on'); heyT = setTimeout(function(){ hey(false); }, 7000);
   }

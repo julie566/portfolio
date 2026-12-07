@@ -122,11 +122,9 @@
 .ask-m.ok::after{content:"copied";position:absolute;bottom:100%;right:0;padding:4px 8px;border-radius:8px;background:#2c2d31;color:#f3ecdc;font-size:12px;white-space:nowrap}
 
 /* the hint: Julie's head pops up over the button once a visit (same look as the case hint in toss.css) */
-.ask-hey{position:fixed;right:24px;bottom:calc(var(--ask-bottom,14px) + 58px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:8px;padding:4px 14px 4px 4px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 22px rgba(29,58,143,.45);color:#f3ecdc;font:600 14px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px) scale(.85);transform-origin:calc(100% - 30px) 100%;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s .45s}
+.ask-hey{position:fixed;right:24px;bottom:calc(var(--ask-bottom,14px) + 58px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 22px rgba(29,58,143,.45);color:#f3ecdc;font:600 14px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px) scale(.85);transform-origin:calc(100% - 30px) 100%;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s .45s}
 .ask-hey.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .ask-hey::before{content:"";position:absolute;right:30px;bottom:-6px;width:10px;height:10px;background:#222326;border-right:1px solid rgba(243,236,220,.14);border-bottom:1px solid rgba(243,236,220,.14);transform:rotate(45deg)}
-.ask-hey img{width:30px;height:30px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #3a5cb8}
-.ask-hey.on img{animation:asknod 1.2s ease-in-out .35s 2}
 .ask-hey:hover{color:#9db7ff}
 @keyframes asknod{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
 
@@ -141,4 +139,4 @@
   .ask-hey::before{right:20px}
   .ask{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(640px,calc(100dvh - 70px));transform-origin:50% 100%}
 }
-@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-hey.on img,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}
+@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}

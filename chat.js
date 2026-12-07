@@ -1,8 +1,8 @@
 // ask about julie: a small AI chat in the bottom right corner (styles in chat.css).
 // The answers come from the function in chat-api/ (on Vercel), which holds the API key and the texts the bot knows.
-// Until API is set, the chat stays hidden on the live site. On localhost it answers with a canned test reply, to check the look
+// If API is empty, the chat stays hidden on the live site, and on localhost it answers with a canned test reply
 (function(){
-  var API = ''; // e.g. https://<project>.vercel.app/api/chat
+  var API = 'https://portfolio-chat-api-hazel.vercel.app/api/chat'; // the Vercel project chat-api
   var local = /^(localhost|127\.0\.0\.1)$/.test(location.hostname);
   if (!API && !local) return;
   var KEY = 'askjulie', MAX = 400;

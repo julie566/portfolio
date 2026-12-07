@@ -72,12 +72,8 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
   padding:60px 50%;margin:-24px -40px 0;height:calc(var(--th) + 120px);
   -webkit-mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 1%,rgba(0,0,0,.6) 2.5%,rgba(0,0,0,.88) 4.5%,#000 7%,#000 93%,rgba(0,0,0,.88) 95.5%,rgba(0,0,0,.6) 97.5%,rgba(0,0,0,.25) 99%,transparent);mask-image:linear-gradient(90deg,transparent,rgba(0,0,0,.25) 1%,rgba(0,0,0,.6) 2.5%,rgba(0,0,0,.88) 4.5%,#000 7%,#000 93%,rgba(0,0,0,.88) 95.5%,rgba(0,0,0,.6) 97.5%,rgba(0,0,0,.25) 99%,transparent)}
 .rail::-webkit-scrollbar{display:none}
-/* the ends dissolve: a blur that grows towards the edge, then a short fade (no dark band) */
-.veil{position:absolute;top:0;height:0;z-index:1;width:clamp(56px,12vw,190px);pointer-events:none;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
-.veil.l{left:-40px;-webkit-mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.75) 30%,rgba(0,0,0,.3) 65%,transparent);mask-image:linear-gradient(90deg,#000,rgba(0,0,0,.75) 30%,rgba(0,0,0,.3) 65%,transparent)}
-.veil.r{right:-40px;-webkit-mask-image:linear-gradient(270deg,#000,rgba(0,0,0,.75) 30%,rgba(0,0,0,.3) 65%,transparent);mask-image:linear-gradient(270deg,#000,rgba(0,0,0,.75) 30%,rgba(0,0,0,.3) 65%,transparent)}
 .item{flex:none;scroll-snap-align:center;display:block;text-decoration:none;border-radius:14px}
-.tile{display:block;height:var(--th);width:calc(var(--th) * var(--ar,1.6667));transform:scale(calc(var(--s,1) * var(--h,1)));opacity:var(--o,1);transition:transform .14s linear,opacity .14s linear;transform-origin:50% 50%}
+.tile{display:block;height:var(--th);width:calc(var(--th) * var(--ar,1.6667));transform:scale(calc(var(--s,1) * var(--h,1)));opacity:var(--o,1);transition:transform .14s linear,opacity .14s linear,filter .14s linear;transform-origin:50% 50%}
 .item:hover .tile{--h:1.04}
 .item.on:hover .tile{--h:1}
 .win{position:relative;display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;background:var(--tint);box-shadow:0 16px 36px var(--shadow)}
@@ -397,7 +393,6 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
 @media (max-width:760px){
   .shell{min-height:0;padding:16px 18px 96px;display:block}
   .head{grid-template-columns:1fr}.tools{order:-1;justify-content:space-between;margin-bottom:14px}
-  .veil.l{left:-18px}.veil.r{right:-18px}
 .rail{--th:min(50vw,300px);margin:0 -18px;padding:28px 50vw;gap:14px;height:auto}
     .cap{grid-template-columns:44px 1fr 44px;gap:10px;min-height:0}
   .nb{width:44px;height:44px}
@@ -451,7 +446,6 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
         <span class="tile"><span class="win"><img class="on" data-state="a" src="img/f_g_a.jpg" alt="Creating a group, step 1 of 4: name, language, level, days and time."><img data-state="b" src="img/f_g_b.jpg" alt="" loading="lazy"><img data-state="c" src="img/f_g_c.jpg" alt="" loading="lazy"><img data-state="d" src="img/f_g_d.jpg" alt="" loading="lazy"><span class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 9.6-6.7 1.3-3.2 6.5z" fill="#111827" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></span></span></span>
       </a>
     </div>
-    <i class="veil l" aria-hidden="true"></i><i class="veil r" aria-hidden="true"></i>
     <div class="cap">
       <button class="nb l" type="button" id="prev" aria-label="Previous project"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.5 10h9.2V5.2L21 12l-8.3 6.8V14H3.5z"/></svg></button>
       <div class="txt">
@@ -679,13 +673,13 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
   var raf=0;
   function anchor(r){return r.left+r.width/2;}
   function pos(b){return b.left+b.width/2;}
-  // the blur veils sit over the rail's ends
-  var veils=document.querySelectorAll('.veil');
-  function fit(){var t=rail.offsetTop+'px',h=rail.offsetHeight+'px';veils.forEach(function(v){v.style.top=t;v.style.height=h;});}
+  function fit(){}
   function layout(){raf=0;var r=rail.getBoundingClientRect(),c=anchor(r),half=r.width/2,best=0,bd=1e9;
     items.forEach(function(it,i){var b=it.getBoundingClientRect(),dist=(pos(b)-c)/half,a=Math.min(Math.abs(dist),1.3),tile=it.firstElementChild;
       tile.style.setProperty('--s',(1-a*.24).toFixed(3));
       tile.style.setProperty('--o',(1-Math.min(a,1)*.08).toFixed(3));
+      // the projects on the sides go soft as a whole, so no straight edge shows through (no veil over the ends any more)
+      var bl=Math.min(10,(a-.45)*16);tile.style.filter=bl>0?'blur('+bl.toFixed(1)+'px)':'';
       if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i;}});
     setActive(best);}
   function req(){if(!raf)raf=requestAnimationFrame(layout);}

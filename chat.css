@@ -34,7 +34,7 @@
 .ask>*{position:relative}
 .ask-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-.ask-head{display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-bottom:1px solid rgba(243,236,220,.08)}
+.ask-head{display:flex;align-items:center;gap:10px;padding:10px 10px 4px 14px}
 .ask-ava{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#2c2d31;color:#9db7ff;box-shadow:0 0 0 1.5px #3a5cb8;overflow:hidden}
 .ask-ava img{width:100%;height:100%;object-fit:cover}
 .ask-ava svg{width:16px;height:16px}
@@ -60,7 +60,7 @@
 /* the empty chat: a question, suggestions as rows, and a way to the human. It sits low, near the input */
 .ask-intro{margin-top:auto}
 .ask-intro[hidden]{display:none}
-.ask-intro h3{margin:0 4px 10px;font:400 26px/1.1 "Times New Roman",Times,Tinos,serif}
+.ask-intro h3{margin:0 4px 8px;font:700 20px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif}
 .ask-sugg{margin:0;padding:0;list-style:none}
 .ask-sugg li+li{border-top:1px solid rgba(243,236,220,.08)}
 .ask-sugg button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:8px 6px;border:0;border-radius:12px;background:none;color:#f3ecdc;font:inherit;text-align:left;cursor:pointer;transition:background .2s ease,color .2s ease,scale .12s ease-out}
@@ -119,6 +119,5 @@
   .ask-hey{right:10px;bottom:calc(126px + env(safe-area-inset-bottom));transform-origin:calc(100% - 20px) 100%}
   .ask-hey::before{right:20px}
   .ask{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(640px,calc(100dvh - 70px));transform-origin:50% 100%}
-  .ask-intro h3{font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-hey.on img,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}

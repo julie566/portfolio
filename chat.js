@@ -30,7 +30,8 @@
   };
   // everything sits next to this script: the portrait, the case pictures, the pdf, the case pages
   var me = document.currentScript && document.currentScript.src, base = window.askBase || (me ? me.replace(/chat\.js(\?.*)?$/, '') : '');
-  var ava = window.askAva || (base ? base + 'img/me.jpg' : '');
+  // the chat's own portrait: Julie's head from the photo in the black suit (img/me_ai.jpg, cut from img/me_event.jpg)
+  var ava = window.askAva || (base ? base + 'img/me_ai.jpg' : '');
   var face = ava ? '<img alt="" src="' + ava + '">' : '';
   // the cases the answers can point at (titles and lines as on the home rail)
   var CASES = {

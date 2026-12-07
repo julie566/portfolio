@@ -1,4 +1,4 @@
-// ask my AI: a small AI chat in the bottom right corner (styles in chat.css).
+// ask AI: a small AI chat in the bottom right corner (styles in chat.css).
 // The answers come from the function in chat-api/ (on Vercel), which holds the API key and the texts the bot knows.
 // If API is empty, the chat stays hidden on the live site, and on localhost it answers with a canned test reply.
 // A page can set window.askSource = function(messages, onText){ return Promise<text> } to answer some other way (the preview artifact does).
@@ -51,11 +51,11 @@
 
   var btn = document.createElement('button');
   btn.type = 'button'; btn.className = 'ask-btn'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'ask');
-  // the pill: Julie's head with a little sparkle on it and "ask my AI"; while the chat is open the head turns into a cross
-  btn.innerHTML = '<span class="ask-ic"><i class="is">' + (face ? face + '<b>' + I.spark + '</b>' : I.spark) + '</i><i class="ix">' + I.x + '</i></span><span class="ask-lb">ask my AI</span>';
+  // the pill: Julie's head with a little sparkle on it and "ask AI"; while the chat is open the head turns into a cross
+  btn.innerHTML = '<span class="ask-ic"><i class="is">' + (face ? face + '<b>' + I.spark + '</b>' : I.spark) + '</i><i class="ix">' + I.x + '</i></span><span class="ask-lb">ask AI</span>';
   var box = document.createElement('div'); // not a section: pages style their sections
-  box.className = 'ask'; box.id = 'ask'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'ask my AI about julie');
-  box.innerHTML = '<div class="ask-head"><span class="ask-ava">' + (face || I.spark) + '</span><div><h2>ask my AI</h2></div>'
+  box.className = 'ask'; box.id = 'ask'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-label', 'ask AI about julie');
+  box.innerHTML = '<div class="ask-head"><span class="ask-ava">' + (face || I.spark) + '</span><div><h2>ask AI</h2></div>'
     + '<button class="ask-x" type="button" aria-label="Close the chat">' + I.x + '</button></div>'
     + '<div class="ask-log" aria-live="polite"></div>'
     + '<form autocomplete="off"><label for="askq" class="ask-sr">Your question</label>'
@@ -146,7 +146,7 @@
   chips(lastNext); talking();
 
   function open(o){
-    box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); lb.textContent = o ? 'close' : 'ask my AI';
+    box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); lb.textContent = o ? 'close' : 'ask AI';
     if (o) { hey(false); setTimeout(function(){ q.focus(); log.scrollTop = log.scrollHeight; }, 60); } else if (box.contains(document.activeElement)) btn.focus();
   }
   btn.addEventListener('click', function(){ open(!box.classList.contains('open')); });

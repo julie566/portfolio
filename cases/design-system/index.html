@@ -1077,9 +1077,12 @@ body{padding-bottom:88px}
     function frame(ts){raf=0;if(last!==null)acc+=Math.min(.05,(ts-last)/1000);last=ts;
       while(acc>=DT){step();acc-=DT;}draw();
       // the pile has fallen out of sight: start over from the top
-      // the next pile falls in the other theme: light, dark, light... (only the auto loop; after a grab it stays light)
-      if(dropping&&B.every(function(b){return b.y-b.r>H+40;})){var nd=o.autoTheme&&!touched&&!dark;dropping=false;play(false);theme(nd);return;}
-      if(calm>90){if(!settled){settled=true;clearTimeout(fall);fall=setTimeout(drop,touched?6000:500);}return;}
+      // the next pile falls in the light theme again
+      if(dropping&&B.every(function(b){return b.y-b.r>H+40;})){dropping=false;play(false);return;}
+      // the pile lies still: the dark theme switches on right on it, then the pile drops through (only the auto loop; after a grab it stays as it is)
+      if(calm>90){if(!settled){settled=true;clearTimeout(fall);clearTimeout(auto);
+        if(o.autoTheme&&!touched)auto=setTimeout(function(){if(!touched)theme(true);},300);
+        fall=setTimeout(drop,touched?6000:1700);}return;}
       if(inView)raf=requestAnimationFrame(frame);}
     // a while after it settles, the floor and the sides give way and the whole pile drops through
     function drop(){if(!on||drag||!B.length)return;dropping=true;settled=false;walls=[];

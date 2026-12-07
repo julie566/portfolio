@@ -3,18 +3,13 @@
 // bounces off the plate edges and stays inside the plate.
 // The spots sit over the screenshot (.grab, in % of the picture); data-state limits a spot to one step of the walkthrough.
 // The box physics is the one from the design system hero (dsDrop), without its drop-through loop and theme switch.
-// A small hint above the bottom pill says it can be done; it goes after the first pull (once per visit)
+// The hint: Julie's head pops up next to one piece and says "psst, pull this out"; it goes after the first pull (once per visit)
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return;
   var KEY='tossed',tossed=false;try{tossed=sessionStorage.getItem(KEY)==='1';}catch(e){}
-  var hint=null;
-  function showHint(on){
-    if(on&&tossed)return;
-    if(on&&!hint){hint=document.createElement('div');hint.className='toss-hint';hint.setAttribute('aria-hidden','true');hint.textContent='psst, you can pull things out of the screen';document.body.appendChild(hint);void hint.offsetWidth;}
-    if(hint)hint.classList.toggle('on',!!on);
-  }
-  function pulled(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}showHint(false);}
+  var heads=[];
+  function pulled(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}heads.forEach(function(f){f(false);});}
 
   function toss(h){
     var plate=h.parentNode,grabs=[].slice.call(plate.querySelectorAll('[data-tc]')),tpl=[].slice.call(h.querySelectorAll('.tc'));
@@ -130,10 +125,36 @@
       new MutationObserver(sync).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});sync();
     }
 
-    // run only while the hero is on screen; the hint shows with it, and the spots glow once to say where they are
+    // the hint: the portrait from the contacts pops up next to one piece (data-hint, else the first one on screen)
+    // with a bubble pointing at it; the pieces glow once. It stays a few seconds, and comes back each time the hero does
+    var me=null,ava=document.querySelector('.reach-ava img'),hideT=0;
+    function target(){var c=grabs.filter(function(g){return !g.hidden&&!g.classList.contains('out');});
+      return c.filter(function(g){return g.hasAttribute('data-hint');})[0]||c[0];}
+    function place(){var g=target();if(!g){me.classList.remove('on');return false;}
+      me.querySelector('span').textContent=g.getAttribute('data-say')||'psst, pull this out';
+      var hole=g.closest('.tg-hole'),box=hole||g,pr=plate.getBoundingClientRect(),r=box.getBoundingClientRect(),mw=me.offsetWidth,mh=me.offsetHeight;
+      var cx=r.left-pr.left+r.width/2,y=r.bottom-pr.top+12,up=false;
+      // below the piece if it fits; above it if not, and always above the tiho mascot, so the input line stays clear
+      if(hole||y+mh>pr.height-8){y=r.top-pr.top-12-mh;up=true;}
+      var x=Math.max(8,Math.min(pr.width-mw-8,cx-24));
+      me.style.left=x+'px';me.style.top=Math.max(8,y)+'px';me.classList.toggle('up',up);
+      me.style.setProperty('--tx',Math.max(14,Math.min(mw-14,cx-x))+'px');return true;}
+    function head(on){
+      if(on&&tossed)return;
+      if(on&&!me){me=document.createElement('div');me.className='toss-me';me.setAttribute('aria-hidden','true');
+        me.innerHTML=(ava?'<img alt="" src="'+ava.getAttribute('src')+'">':'')+'<span></span>';plate.appendChild(me);void me.offsetWidth;}
+      if(!me)return;clearTimeout(hideT);
+      if(on&&place()){me.classList.add('on');plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');
+        hideT=setTimeout(function(){me.classList.remove('on');},7000);}
+      else me.classList.remove('on');}
+    heads.push(head);
+    // the walkthrough moves on: follow the piece, or step aside if it is gone from this step
+    if(st)new MutationObserver(function(){if(me&&me.classList.contains('on')&&!place())me.classList.remove('on');}).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
+    addEventListener('resize',function(){if(me&&me.classList.contains('on'))place();});
+
+    // run only while the hero is on screen; the head shows with it
     function view(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}
-      clearTimeout(view.t);if(v)view.t=setTimeout(function(){if(!inView)return;showHint(true);
-        if(!tossed){plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');}},1400);else showHint(false);}
+      clearTimeout(view.t);if(v)view.t=setTimeout(function(){if(inView)head(true);},1400);else head(false);}
     if(!('IntersectionObserver' in window)){view(true);return;}
     new IntersectionObserver(function(es){view(es[0].isIntersecting);},{threshold:.35}).observe(h);
   }

@@ -1,0 +1,10 @@
+{
+  "name": "julieworks-chat-api",
+  "private": true,
+  "type": "module",
+  "description": "The serverless function behind the ask-about-julie chat on julieworks.com (deployed on Vercel, root directory chat-api)",
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.136.0"
+  }
+}

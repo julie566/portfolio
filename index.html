@@ -397,6 +397,8 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
   .spg,.spg:has(.yt:not([hidden])){grid-template-columns:1fr}
 }
 @media (prefers-reduced-motion:reduce){.sq::before,.go::before{animation:none}.sq:active,.go:active{scale:none}.nb svg{transition:none}dialog[open],dialog.out,dialog.out::backdrop{animation:none}.x{transition:none}.tile,.win img,.ptr,.mini img{transition:none}.spoil{animation:none}.ptr{display:none}}
+/* the ask-about-me pill (chat.css) sits above the project counter here */
+html{--ask-bottom:58px}
 </style>
 <link rel="stylesheet" href="mail.css">
 </head>
@@ -756,5 +758,7 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
 })();
 </script>
 <script src="mail.js"></script>
+<link rel="stylesheet" href="chat.css">
+<script src="chat.js"></script>
 </body>
 </html>

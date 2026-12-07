@@ -154,7 +154,7 @@
 
     // run only while the hero is on screen; the head shows with it
     function view(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}
-      clearTimeout(view.t);if(v)view.t=setTimeout(function(){if(inView)head(true);},1400);else head(false);}
+      clearTimeout(view.t);if(v)view.t=setTimeout(function(){if(inView)head(true);},500);else head(false);}
     if(!('IntersectionObserver' in window)){view(true);return;}
     new IntersectionObserver(function(es){view(es[0].isIntersecting);},{threshold:.35}).observe(h);
   }

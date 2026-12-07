@@ -37,3 +37,6 @@
 @keyframes tossnod{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}
 /* reduced motion: nothing to pull (toss.js does not start either) */
 @media (prefers-reduced-motion:reduce){.grab{display:none}.plate .tg-hole .tg-masc[data-tc]{pointer-events:none;cursor:default}}
+/* the head with no piece to point at (design system: the pile keeps moving): top centre of the plate, no tail */
+.toss-me.free{transform-origin:50% 0}
+.toss-me.free::before{display:none}

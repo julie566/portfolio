@@ -672,6 +672,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 body{padding-bottom:88px}
 </style>
 <link rel="stylesheet" href="../../side.css">
+<link rel="stylesheet" href="../../toss.css">
 <link rel="stylesheet" href="../../mail.css">
 </head>
 <body>
@@ -927,6 +928,7 @@ body{padding-bottom:88px}
 </div>
 </div>
 
+<script src="../../toss.js"></script>
 <script>
 (function(){
   var root=document.documentElement; root.classList.add('js');
@@ -1116,8 +1118,12 @@ body{padding-bottom:88px}
     var d=dsDrop(h,{drag:true,autoTheme:true,still:reduce,onTheme:function(x){cap.innerHTML=x?CD:CL;}});
     var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
     ready.then(function(){again.hidden=false;again.addEventListener('click',function(){d.play();});
-      if(!hasIO){d.play();return;}var started=false;
-      new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!started){started=true;d.play();}d.view(v);},{threshold:.2}).observe(h);});
+      // the hint: Julie's head at the top of the plate while the pile falls (toss.js); it goes after the first grab
+      var hd=window.tossHead&&tossHead(h.parentNode,'hey, try catching one'),ht=0;
+      if(hd)h.addEventListener('pointerdown',function(){if(h.classList.contains('grabbing'))hd.pulled();});
+      function hint(v){if(!hd)return;clearTimeout(ht);if(v)ht=setTimeout(hd.show,500);else hd.hide();}
+      if(!hasIO){d.play();hint(true);return;}var started=false;
+      new IntersectionObserver(function(es){var v=es[0].isIntersecting;if(v&&!started){started=true;d.play();}d.view(v);hint(v);},{threshold:.2}).observe(h);});
   })();
   var nb=document.getElementById('nmBtn');if(nb)nb.addEventListener('click',function(){var on=document.getElementById('nm').classList.toggle('re');nb.setAttribute('aria-pressed',on?'true':'false');nb.textContent=on?'Reset':'Change the button colour';});
   var rail=document.getElementById('rail'),links=all('a',rail),map={};

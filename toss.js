@@ -3,13 +3,43 @@
 // bounces off the plate edges and stays inside the plate.
 // The spots sit over the screenshot (.grab, in % of the picture); data-state limits a spot to one step of the walkthrough.
 // The box physics is the one from the design system hero (dsDrop), without its drop-through loop and theme switch.
-// The hint: Julie's head pops up next to one piece and says "psst, pull this out"; it goes after the first pull (once per visit)
+// The hint: Julie's head pops up next to one piece and says a line that starts with "hey" (data-say, each case its own);
+// it goes after the first pull (once per visit). window.tossHead lends the same head to the design system hero
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return;
   var KEY='tossed',tossed=false;try{tossed=sessionStorage.getItem(KEY)==='1';}catch(e){}
   var heads=[];
   function pulled(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}heads.forEach(function(f){f(false);});}
+
+  // the head: the portrait from the contacts pops up in a bubble that points at a piece; the plate gets .call once (pieces glow).
+  // pick() gives the piece to point at, or null: then the bubble sits at the top centre of the plate. It hides after 7s
+  function makeHead(plate,pick,say){
+    var me=null,ava=document.querySelector('.reach-ava img'),hideT=0;
+    function place(){var g=pick();if(g===false){me.classList.remove('on');return false;}
+      me.querySelector('span').textContent=(g&&g.getAttribute('data-say'))||say||'hey, pull this out';
+      var pr=plate.getBoundingClientRect(),mw=me.offsetWidth,mh=me.offsetHeight,x,y,up=false,cx;
+      if(!g){cx=pr.width/2;x=Math.max(8,cx-mw/2);y=14;}
+      else{var hole=g.closest('.tg-hole'),r=(hole||g).getBoundingClientRect();
+        cx=r.left-pr.left+r.width/2;y=r.bottom-pr.top+12;
+        // below the piece if it fits; above it if not, and always above the tiho mascot, so the input line stays clear
+        if(hole||y+mh>pr.height-8){y=r.top-pr.top-12-mh;up=true;}
+        x=Math.max(8,Math.min(pr.width-mw-8,cx-24));}
+      me.style.left=x+'px';me.style.top=Math.max(8,y)+'px';me.classList.toggle('up',up);me.classList.toggle('free',!g);
+      me.style.setProperty('--tx',Math.max(14,Math.min(mw-14,cx-x))+'px');return true;}
+    function head(on){
+      if(on&&tossed)return;
+      if(on&&!me){me=document.createElement('div');me.className='toss-me';me.setAttribute('aria-hidden','true');
+        me.innerHTML=(ava?'<img alt="" src="'+ava.getAttribute('src')+'">':'')+'<span></span>';plate.appendChild(me);void me.offsetWidth;}
+      if(!me)return;clearTimeout(hideT);
+      if(on&&place()){me.classList.add('on');plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');
+        hideT=setTimeout(function(){me.classList.remove('on');},7000);}
+      else me.classList.remove('on');}
+    head.place=function(){if(me&&me.classList.contains('on')&&!place())me.classList.remove('on');};
+    heads.push(head);
+    addEventListener('resize',head.place);
+    return head;}
+  window.tossHead=function(plate,say){var f=makeHead(plate,function(){return null;},say);return {show:function(){f(true);},hide:function(){f(false);},pulled:pulled};};
 
   function toss(h){
     var plate=h.parentNode,grabs=[].slice.call(plate.querySelectorAll('[data-tc]')),tpl=[].slice.call(h.querySelectorAll('.tc'));
@@ -125,32 +155,11 @@
       new MutationObserver(sync).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});sync();
     }
 
-    // the hint: the portrait from the contacts pops up next to one piece (data-hint, else the first one on screen)
-    // with a bubble pointing at it; the pieces glow once. It stays a few seconds, and comes back each time the hero does
-    var me=null,ava=document.querySelector('.reach-ava img'),hideT=0;
-    function target(){var c=grabs.filter(function(g){return !g.hidden&&!g.classList.contains('out');});
-      return c.filter(function(g){return g.hasAttribute('data-hint');})[0]||c[0];}
-    function place(){var g=target();if(!g){me.classList.remove('on');return false;}
-      me.querySelector('span').textContent=g.getAttribute('data-say')||'psst, pull this out';
-      var hole=g.closest('.tg-hole'),box=hole||g,pr=plate.getBoundingClientRect(),r=box.getBoundingClientRect(),mw=me.offsetWidth,mh=me.offsetHeight;
-      var cx=r.left-pr.left+r.width/2,y=r.bottom-pr.top+12,up=false;
-      // below the piece if it fits; above it if not, and always above the tiho mascot, so the input line stays clear
-      if(hole||y+mh>pr.height-8){y=r.top-pr.top-12-mh;up=true;}
-      var x=Math.max(8,Math.min(pr.width-mw-8,cx-24));
-      me.style.left=x+'px';me.style.top=Math.max(8,y)+'px';me.classList.toggle('up',up);
-      me.style.setProperty('--tx',Math.max(14,Math.min(mw-14,cx-x))+'px');return true;}
-    function head(on){
-      if(on&&tossed)return;
-      if(on&&!me){me=document.createElement('div');me.className='toss-me';me.setAttribute('aria-hidden','true');
-        me.innerHTML=(ava?'<img alt="" src="'+ava.getAttribute('src')+'">':'')+'<span></span>';plate.appendChild(me);void me.offsetWidth;}
-      if(!me)return;clearTimeout(hideT);
-      if(on&&place()){me.classList.add('on');plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');
-        hideT=setTimeout(function(){me.classList.remove('on');},7000);}
-      else me.classList.remove('on');}
-    heads.push(head);
+    // the hint points at the piece with data-hint, else the first one on screen; it comes back each time the hero does
+    var head=makeHead(plate,function(){var c=grabs.filter(function(g){return !g.hidden&&!g.classList.contains('out');});
+      return c.filter(function(g){return g.hasAttribute('data-hint');})[0]||c[0]||false;});
     // the walkthrough moves on: follow the piece, or step aside if it is gone from this step
-    if(st)new MutationObserver(function(){if(me&&me.classList.contains('on')&&!place())me.classList.remove('on');}).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
-    addEventListener('resize',function(){if(me&&me.classList.contains('on'))place();});
+    if(st)new MutationObserver(head.place).observe(st,{subtree:true,attributes:true,attributeFilter:['class']});
 
     // run only while the hero is on screen; the head shows with it
     function view(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}

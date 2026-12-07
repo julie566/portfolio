@@ -40,7 +40,7 @@
   box.innerHTML = '<div class="ask-head"><span class="ask-ava">' + (face || I.spark) + '</span><div><h2>ask my AI</h2></div>'
     + '<button class="ask-x" type="button" aria-label="Close the chat">' + I.x + '</button></div>'
     + '<div class="ask-log" aria-live="polite"><div class="ask-intro"><h3>what do you wanna know?</h3><ul class="ask-sugg"></ul>'
-    + '<div class="ask-human"><b>rather talk to a human? email julie</b><div>' + ways('ask-way') + '</div></div></div></div>'
+    + '<div class="ask-human"><b>rather talk to a human?</b><div>' + ways('ask-way') + '</div></div></div></div>'
     + '<form autocomplete="off"><label for="askq" class="ask-sr">Your question</label>'
     + '<input id="askq" maxlength="' + MAX + '" placeholder="ask anything about my work"><button class="ask-go" type="submit" aria-label="Send" disabled>' + I.up + '</button></form>'
     + '<div class="ask-foot"><span>AI can be wrong</span><span class="ask-mini">' + ways('ask-m') + '</span></div>';

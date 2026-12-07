@@ -341,14 +341,11 @@ dialog[open]{animation:pop .42s var(--ease)}
 .dz{padding:26px 28px 28px;position:relative}
 .dz h2{font:500 clamp(30px,5vw,44px)/1.05 var(--sans);letter-spacing:-.03em;margin:0 44px 10px 0}
 .dz p{margin:0 0 10px;max-width:52ch}
-.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:color .2s ease,scale .12s ease-out}
-.x svg{width:20px;height:20px}
-/* close: no circle, no turn; like the underlined links, the cross wipes out and redraws in blue, a press squeezes it */
-.x path{stroke-dasharray:1;stroke-dashoffset:0}
-.x:hover,.x:focus-visible{color:#9db7ff}.x:hover path,.x:focus-visible path{animation:xwipe .5s cubic-bezier(.2,.8,.2,1) both}
-.x:active{scale:.88}
-@keyframes xwipe{0%{stroke-dashoffset:0}45%{stroke-dashoffset:-1}46%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
-@media (prefers-reduced-motion:reduce){.x path{animation:none!important}}
+.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border:0;padding:0;background:none;color:#96938c;cursor:pointer;display:grid;place-items:center;transition:color .2s ease,scale .12s ease-out}
+.x svg{width:18px;height:18px}
+/* close: the same cross as in the chat: grey, blue on hover, a press squeezes it */
+.x:hover,.x:focus-visible{color:#9db7ff}
+.x:active{scale:.9}
 /* the popup leaves the same way it came */
 dialog.out{animation:popout .2s ease-in forwards}
 dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
@@ -466,7 +463,7 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
 
 <dialog id="sq" aria-labelledby="sqh">
   <div class="dz">
-    <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <p class="kick">sidequests</p>
     <h2 id="sqh">a few spoilers about me</h2>
     <div class="spg">

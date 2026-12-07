@@ -133,7 +133,7 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .tg-act.tap::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:tgtap .55s ease-out}
 @keyframes tgtap{from{box-shadow:0 0 0 0 rgba(39,72,201,.6)}to{box-shadow:0 0 0 .9em rgba(39,72,201,0)}}
 /* voice: the line stays on screen, the mic turns into stop, the voice fills everything above the line */
-.tg-voice{position:absolute;left:-.7em;right:-.7em;top:-.7em;bottom:4.65em;z-index:3;display:flex;flex-direction:column;background:#fff;color:var(--a-ink);border-radius:1.6em;padding:.9em 1.1em 1em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);opacity:0;transform:scale(.97);transform-origin:50% 100%;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.tg-voice{position:absolute;left:0;right:0;top:-.7em;bottom:4.65em;z-index:3;display:flex;flex-direction:column;background:#fff;color:var(--a-ink);border-radius:1.6em;padding:.9em 1.1em 1em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);opacity:0;transform:scale(.97);transform-origin:50% 100%;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .tg.listen .tg-voice{opacity:1;transform:none}
 .tg-masc{transition:opacity .3s ease}.tg.listen .tg-masc{opacity:0}
 .tg-vh{display:flex;align-items:center;gap:.6em}
@@ -153,9 +153,10 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 @media (prefers-reduced-motion:reduce){.tg-ring,.tg-masc,.tg-caret,.tg-bars i,.tg-time::before{animation:none}.tg-card,.tg-voice{transition:none}}
 .tw{display:flex;align-items:center;justify-content:center;gap:7%;padding:0 6%}
 .tw .tg{flex:none;width:22em;margin:0;font-size:calc(var(--th) / 30)}
-.tphone{position:relative;flex:none;height:86%;aspect-ratio:600/1301;border:calc(var(--th) / 70) solid #111;border-radius:calc(var(--th) / 14);overflow:hidden;background:#111;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.tphone{position:relative;flex:none;height:86%;aspect-ratio:600/1301;border:calc(var(--th) / 70) solid #111;border-radius:calc(var(--th) / 14);overflow:hidden;background:#f6f6f4;box-shadow:0 14px 30px rgba(0,0,0,.35)}
 /* the phone on the tiho tile walks through the app tabs: today, patterns, doctor; a dot shows each tap */
-.tphone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+/* the screenshots have no status bar, so the screen keeps a margin in the app's own colour and the round corners cut nothing */
+.tphone img{position:absolute;top:5.5%;bottom:3.5%;left:3%;right:3%;width:94%;height:91%;object-fit:contain;opacity:0;transition:opacity .35s ease}
 .tphone img.on{opacity:1}
 .tdot{position:absolute;left:0;top:0;width:16%;aspect-ratio:1;margin:-8% 0 0 -8%;border-radius:50%;background:rgba(17,24,39,.22);box-shadow:0 0 0 .15em rgba(255,255,255,.95),0 2px 8px rgba(0,0,0,.3);opacity:0;pointer-events:none}
 .tdot.hit{animation:tdot .7s ease-out}
@@ -166,7 +167,7 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 
 /* design system tile: the falling components from the case page */
 .fw .dsdoc{--bg-canvas:#f3f4f6;--bg-surface:#ffffff;--bg-subtle:#eff1f3;--text-primary:#111315;--text-secondary:#5b6168;--text-tertiary:#676e77;--border-default:#e3e6e9;--border-strong:#c9ced4;--border-subtle:#eff1f3;--action-bg:#15803d;--action-fg:#ffffff;--action-subtle:#e8f6ec;--action-text:#15803d;--focus:#16a34a;--rrp-fg:#6d28d9;--rrp-bg:#f3effe;--rsa-fg:#1d4ed8;--rsa-bg:#e8eefd;--man-fg:#c2410c;--man-bg:#fdeee4;--ok-fg:#15803d;--ok-bg:#e8f6ec;--warn-fg:#9a6700;--warn-bg:#fff4d6;--bad-fg:#b42318;--bad-bg:#fdecea;background:var(--bg-canvas);color:var(--text-primary);border-radius:10px;padding:clamp(14px,2.4vw,26px);font-family:"Golos Text",Arimo,Arial,sans-serif;font-size:14px;line-height:20px;text-align:left;display:grid;gap:14px;transition:background-color .3s var(--ease),color .3s var(--ease)}
-.fw .dsdoc[data-ds=dark]{--bg-canvas:#2a2e33;--bg-surface:#17191c;--bg-subtle:#1f2226;--text-primary:#f3f4f6;--text-secondary:#a3a9b1;--text-tertiary:#969ca5;--border-default:#2a2e33;--border-strong:#3a3f46;--border-subtle:#1f2226;--action-bg:#22c55e;--action-fg:#0e0f11;--action-subtle:#12301d;--action-text:#4ade80;--focus:#22c55e;--rrp-fg:#c4b5fd;--rrp-bg:#2a1650;--rsa-fg:#7aa7ff;--rsa-bg:#14244a;--man-fg:#fb923c;--man-bg:#3a1e0e;--ok-fg:#4ade80;--ok-bg:#12301d;--warn-fg:#f2c94c;--warn-bg:#33290a;--bad-fg:#f97066;--bad-bg:#3a1513;}
+.fw .dsdoc[data-ds=dark],.fw .dsdoc .pc.dk{--bg-canvas:#2a2e33;--bg-surface:#17191c;--bg-subtle:#1f2226;--text-primary:#f3f4f6;--text-secondary:#a3a9b1;--text-tertiary:#969ca5;--border-default:#2a2e33;--border-strong:#3a3f46;--border-subtle:#1f2226;--action-bg:#22c55e;--action-fg:#0e0f11;--action-subtle:#12301d;--action-text:#4ade80;--focus:#22c55e;--rrp-fg:#c4b5fd;--rrp-bg:#2a1650;--rsa-fg:#7aa7ff;--rsa-bg:#14244a;--man-fg:#fb923c;--man-bg:#3a1e0e;--ok-fg:#4ade80;--ok-bg:#12301d;--warn-fg:#f2c94c;--warn-bg:#33290a;--bad-fg:#f97066;--bad-bg:#3a1513;}
 .fw .dsdoc *{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
 .fw .dsdoc .panel{background:var(--bg-surface);border-radius:16px;padding:clamp(14px,2.2vw,22px);display:grid;gap:14px;min-width:0}
 .fw .dsdoc h4{margin:0;font:600 16px/22px "Golos Text",Arimo,sans-serif;color:var(--text-primary);letter-spacing:0}
@@ -294,7 +295,7 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .fw .dsw{flex:1 1 100%;display:flex;border-radius:8px;overflow:hidden}.fw .dsw i{flex:1;height:34px}
 @media (max-width:760px){.fw .kit,.fw .cgrid{grid-template-columns:1fr}.fw .kit .tr{grid-template-columns:26px 1fr 1fr}.fw .kit .tr span:nth-child(3),.fw .kit .tr span:nth-child(5){display:none}.fw .timeline{grid-template-columns:1fr 1fr;row-gap:22px}.fw .tok>div{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr)}.fw .tok>div>span:last-child{display:none}.fw .tscale>div{grid-template-columns:1fr;gap:2px}.fw .rampx{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.fw .dsdoc,.fw .dsdoc *{transition:none}}
-.fw .tok i.sw{background:var(--l)}.fw .dsdoc[data-ds=dark] .tok i.sw{background:var(--d)}
+.fw .tok i.sw{background:var(--l)}.fw .dsdoc[data-ds=dark] .tok i.sw,.fw .dsdoc .pc.dk .tok i.sw{background:var(--d)}
 /* design system hero: components fall into a pile */
 .fw .dsdoc.drop{display:block;position:relative;overflow:hidden;padding:0;height:clamp(360px,46vw,540px);border-radius:10px;gap:0}
 .fw .drop .stage{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -582,12 +583,14 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
     function drop(){if(!on||drag||!B.length)return;dropping=true;settled=false;walls=[];
       B.forEach(function(b){b.av+=(Math.random()-.5)*1.6;b.vx+=(Math.random()-.5)*60;});wake();}
     function wake(){calm=0;if(!raf&&on&&inView){last=null;raf=requestAnimationFrame(frame);}}
-    function theme(d){dark=d;h.setAttribute('data-ds',d?'dark':'light');if(th)th.firstChild.classList.toggle('on',d);if(o.onTheme)o.onTheme(d);}
+    function theme(d){dark=d;h.setAttribute('data-ds',d?'dark':'light');els.forEach(function(e){e.classList.remove('dk');});if(th)th.firstChild.classList.toggle('on',d);if(o.onTheme)o.onTheme(d);}
     function reset(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);clearTimeout(fall);dropping=false;B=[];arbs={};q=[];t=0;acc=0;calm=0;drag=null;settled=false;touched=false;
       els.forEach(function(e){e.classList.remove('on');e.style.transform='';});theme(false);}
     function play(still){reset();if(!size())return;on=true;var area=0,lim=W*H*.5,at=.15,id=0;
       els.forEach(function(e){var w=e.offsetWidth,hh=e.offsetHeight;if(area+w*hh>lim)return;area+=w*hh;
         var b=mk(w,hh,0,0,0);b.el=e;b.id=++id;q.push({b:b,at:at});at+=.06;});
+      // the first third falls light, then dark ones mix in more and more, the last ones are dark; once the pile settles the whole theme turns dark
+      q.forEach(function(p,i){var f=i/Math.max(1,q.length-1);p.b.el.classList.toggle('dk',f>.85||(f>.3&&Math.random()<(f-.3)/.55));});
       if(still||o.still){while(q.length||calm<60){step();if(t>12)break;}draw();settled=true;return;}
       wake();}
     function stop(){reset();on=false;}
@@ -614,7 +617,7 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
   function tabs(ph){
     var ims=ph.querySelectorAll('img'),dot=ph.querySelector('.tdot'),taps=[50,81,18],n=0,t=0;
     function show(i){ims.forEach(function(m,k){m.classList.toggle('on',k===i);});}
-    function step(){dot.style.left=taps[n]+'%';dot.style.top='95.5%';dot.classList.remove('hit');void dot.offsetWidth;dot.classList.add('hit');
+    function step(){dot.style.left=(3+taps[n]*.94)+'%';dot.style.top=(5.5+95.5*.91)+'%';dot.classList.remove('hit');void dot.offsetWidth;dot.classList.add('hit');
       t=setTimeout(function(){n=(n+1)%ims.length;show(n);t=setTimeout(step,2600);},220);}
     return {play:function(){clearTimeout(t);n=0;show(0);t=setTimeout(step,2200);},stop:function(){clearTimeout(t);n=0;show(0);dot.classList.remove('hit');}};
   }

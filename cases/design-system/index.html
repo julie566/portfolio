@@ -491,7 +491,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
 .seg button:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
 .dsdoc{--bg-canvas:#f3f4f6;--bg-surface:#ffffff;--bg-subtle:#eff1f3;--text-primary:#111315;--text-secondary:#5b6168;--text-tertiary:#676e77;--border-default:#e3e6e9;--border-strong:#c9ced4;--border-subtle:#eff1f3;--action-bg:#15803d;--action-fg:#ffffff;--action-subtle:#e8f6ec;--action-text:#15803d;--focus:#16a34a;--rrp-fg:#6d28d9;--rrp-bg:#f3effe;--rsa-fg:#1d4ed8;--rsa-bg:#e8eefd;--man-fg:#c2410c;--man-bg:#fdeee4;--ok-fg:#15803d;--ok-bg:#e8f6ec;--warn-fg:#9a6700;--warn-bg:#fff4d6;--bad-fg:#b42318;--bad-bg:#fdecea;background:var(--bg-canvas);color:var(--text-primary);border-radius:10px;padding:clamp(14px,2.4vw,26px);font-family:"Golos Text",Arimo,Arial,sans-serif;font-size:14px;line-height:20px;text-align:left;display:grid;gap:14px;transition:background-color .3s var(--ease),color .3s var(--ease)}
-.dsdoc[data-ds=dark]{--bg-canvas:#2a2e33;--bg-surface:#17191c;--bg-subtle:#1f2226;--text-primary:#f3f4f6;--text-secondary:#a3a9b1;--text-tertiary:#969ca5;--border-default:#2a2e33;--border-strong:#3a3f46;--border-subtle:#1f2226;--action-bg:#22c55e;--action-fg:#0e0f11;--action-subtle:#12301d;--action-text:#4ade80;--focus:#22c55e;--rrp-fg:#c4b5fd;--rrp-bg:#2a1650;--rsa-fg:#7aa7ff;--rsa-bg:#14244a;--man-fg:#fb923c;--man-bg:#3a1e0e;--ok-fg:#4ade80;--ok-bg:#12301d;--warn-fg:#f2c94c;--warn-bg:#33290a;--bad-fg:#f97066;--bad-bg:#3a1513;}
+.dsdoc[data-ds=dark],.dsdoc .pc.dk{--bg-canvas:#2a2e33;--bg-surface:#17191c;--bg-subtle:#1f2226;--text-primary:#f3f4f6;--text-secondary:#a3a9b1;--text-tertiary:#969ca5;--border-default:#2a2e33;--border-strong:#3a3f46;--border-subtle:#1f2226;--action-bg:#22c55e;--action-fg:#0e0f11;--action-subtle:#12301d;--action-text:#4ade80;--focus:#22c55e;--rrp-fg:#c4b5fd;--rrp-bg:#2a1650;--rsa-fg:#7aa7ff;--rsa-bg:#14244a;--man-fg:#fb923c;--man-bg:#3a1e0e;--ok-fg:#4ade80;--ok-bg:#12301d;--warn-fg:#f2c94c;--warn-bg:#33290a;--bad-fg:#f97066;--bad-bg:#3a1513;}
 .dsdoc *{transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
 .dsdoc .panel{background:var(--bg-surface);border-radius:16px;padding:clamp(14px,2.2vw,22px);display:grid;gap:14px;min-width:0}
 .dsdoc h4{margin:0;font:600 16px/22px "Golos Text",Arimo,sans-serif;color:var(--text-primary);letter-spacing:0}
@@ -619,7 +619,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .dsw{flex:1 1 100%;display:flex;border-radius:8px;overflow:hidden}.dsw i{flex:1;height:34px}
 @media (max-width:760px){.kit,.cgrid{grid-template-columns:1fr}.kit .tr{grid-template-columns:26px 1fr 1fr}.kit .tr span:nth-child(3),.kit .tr span:nth-child(5){display:none}.timeline{grid-template-columns:1fr 1fr;row-gap:22px}.tok>div{grid-template-columns:22px minmax(0,1fr) minmax(0,1fr)}.tok>div>span:last-child{display:none}.tscale>div{grid-template-columns:1fr;gap:2px}.rampx{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.dsdoc,.dsdoc *{transition:none}}
-.tok i.sw{background:var(--l)}.dsdoc[data-ds=dark] .tok i.sw{background:var(--d)}
+.tok i.sw{background:var(--l)}.dsdoc[data-ds=dark] .tok i.sw,.dsdoc .pc.dk .tok i.sw{background:var(--d)}
 /* design system hero: components fall into a pile */
 .dsdoc.drop{display:block;position:relative;overflow:hidden;padding:0;height:clamp(360px,46vw,540px);border-radius:10px;gap:0}
 .drop .stage{position:absolute;left:0;top:0;transform-origin:0 0}
@@ -1088,12 +1088,14 @@ body{padding-bottom:88px}
     function drop(){if(!on||drag||!B.length)return;dropping=true;settled=false;walls=[];
       B.forEach(function(b){b.av+=(Math.random()-.5)*1.6;b.vx+=(Math.random()-.5)*60;});wake();}
     function wake(){calm=0;if(!raf&&on&&inView){last=null;raf=requestAnimationFrame(frame);}}
-    function theme(d){dark=d;h.setAttribute('data-ds',d?'dark':'light');if(th)th.firstChild.classList.toggle('on',d);if(o.onTheme)o.onTheme(d);}
+    function theme(d){dark=d;h.setAttribute('data-ds',d?'dark':'light');els.forEach(function(e){e.classList.remove('dk');});if(th)th.firstChild.classList.toggle('on',d);if(o.onTheme)o.onTheme(d);}
     function reset(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);clearTimeout(fall);dropping=false;B=[];arbs={};q=[];t=0;acc=0;calm=0;drag=null;settled=false;touched=false;
       els.forEach(function(e){e.classList.remove('on');e.style.transform='';});theme(false);}
     function play(still){reset();if(!size())return;on=true;var area=0,lim=W*H*.5,at=.15,id=0;
       els.forEach(function(e){var w=e.offsetWidth,hh=e.offsetHeight;if(area+w*hh>lim)return;area+=w*hh;
         var b=mk(w,hh,0,0,0);b.el=e;b.id=++id;q.push({b:b,at:at});at+=.06;});
+      // the first third falls light, then dark ones mix in more and more, the last ones are dark; once the pile settles the whole theme turns dark
+      q.forEach(function(p,i){var f=i/Math.max(1,q.length-1);p.b.el.classList.toggle('dk',f>.85||(f>.3&&Math.random()<(f-.3)/.55));});
       if(still||o.still){while(q.length||calm<60){step();if(t>12)break;}draw();settled=true;return;}
       wake();}
     function stop(){reset();on=false;}

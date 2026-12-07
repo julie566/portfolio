@@ -2,7 +2,7 @@
 // The answers come from the function in chat-api/ (on Vercel), which holds the API key and the texts the bot knows.
 // If API is empty, the chat stays hidden on the live site, and on localhost it answers with a canned test reply.
 // A page can set window.askSource = function(messages, onText){ return Promise<text> } to answer some other way (the preview artifact does).
-// Generative answers: the text comes with UI built from what it mentions. A case link becomes a case card, the email brings
+// Generative answers: the text comes with UI built from what it mentions. Key phrases marked [[phrase|question]] are tappable words that ask the question. A case link becomes a case card, the email brings
 // the contact buttons, the cv brings the cv buttons, and a last line "NEXT: question | question" becomes the next questions to tap
 (function(){
   var API = 'https://portfolio-chat-api-hazel.vercel.app/api/chat'; // the Vercel project chat-api
@@ -89,9 +89,14 @@
     return { text: t.slice(0, i), next: t.slice(i).replace(/^\s*NEXT\s*:/, '').split('|').map(function(s){ return s.trim().replace(/^["“]|["”]$/g, ''); }).filter(function(s){ return s && s.length < 90; }).slice(0, 3) };
   }
   // the text: https links and email addresses become links (built from text nodes, never markup); a case link reads as the case name and stays in this tab
+  // [[phrase|question]] marks words the reader can tap: the phrase stays in the sentence, a tap asks the question.
+  // While it streams, a half-written mark shows as plain words
   function fill(el, text){
     el.textContent = '';
-    text.split(/(https:\/\/[^\s)]+|[\w.+-]+@[\w-]+\.[\w.]+\w)/g).forEach(function(p, i){
+    text = text.replace(/\[\[([^\]|]*)(\|[^\]]*)?\]?$/, '$1');
+    text.split(/(\[\[[^\]]+\]\]|https:\/\/[^\s)\]]+|[\w.+-]+@[\w-]+\.[\w.]+\w)/g).forEach(function(p, i){
+      if (i % 2 && p.indexOf('[[') === 0) { var parts = p.slice(2, -2).split('|'), w = parts[0].trim(), qq = (parts[1] || '').trim() || ('tell me more about ' + w);
+        var t = document.createElement('button'); t.type = 'button'; t.className = 'ask-q'; t.textContent = w; t.setAttribute('data-q', qq); t.title = qq; el.appendChild(t); return; }
       // an email address is a link too: a tap copies it (the same handler as the email buttons)
       if (i % 2 && p.indexOf('@') > -1 && p.indexOf('https://') !== 0) { var m0 = document.createElement('a'); m0.href = 'mailto:' + p; m0.setAttribute('data-askmail', ''); m0.textContent = p; el.appendChild(m0); return; }
       if (i % 2) { var url = p.replace(/[.,;:!?]+$/, ''), tail = p.slice(url.length), a = document.createElement('a'), m = url.match(CASE_RE);
@@ -151,7 +156,7 @@
 
   // on localhost without the API: a canned reply, streamed word by word, to check the look
   function fake(msgs, onText){
-    var t = 'This is a test answer on localhost. On the live site the AI answers from the cases, for example https://julieworks.com/cases/design-system/ and https://julieworks.com/cases/tiho/, and the cv. Or write to Julie at ' + MAIL + '.\nNEXT: how was the design system moved into code? | what did tiho teach her?', i = 0;
+    var t = 'This is a test answer on localhost. On the live site the AI answers from [[the cases|which case should I read first?]], for example https://julieworks.com/cases/design-system/ and https://julieworks.com/cases/tiho/, and the cv. Or write to Julie at ' + MAIL + '.\nNEXT: how was the design system moved into code? | what did tiho teach her?', i = 0;
     return new Promise(function(done){ setTimeout(function tick(){ i += 3; onText(t.slice(0, i)); if (i < t.length) setTimeout(tick, 30); else done(t); }, 1400); });
   }
   async function real(msgs, onText){
@@ -191,7 +196,10 @@
     busy = false; go.disabled = !q.value.trim(); q.focus();
   }
   form.addEventListener('submit', function(e){ e.preventDefault(); ask(q.value); });
-  log.addEventListener('click', function(e){ var b = e.target.closest('.ask-next button'); if (b) ask(b.textContent); });
+  log.addEventListener('click', function(e){
+    var t = e.target.closest('.ask-q'); if (t) return ask(t.getAttribute('data-q'));
+    var b = e.target.closest('.ask-next button'); if (b) ask(b.textContent);
+  });
 
   // the hint: once a visit, Julie's head pops up over the button and says the AI knows things.
   // Not while the case hint (toss.js) is on screen, not after the chat was opened, gone after 7 s; a tap on it opens the chat

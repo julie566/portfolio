@@ -52,7 +52,14 @@
 @keyframes askin{from{opacity:0;transform:translateY(6px)}}
 .ask-me{align-self:flex-end;background:#f3ecdc;color:#18191b;border-bottom-right-radius:5px}
 .ask-bot{align-self:flex-start;background:#2c2d31;border-bottom-left-radius:5px}
-.ask-bot a{position:relative;color:#9db7ff}
+/* links in answers and the tappable phrases share the site's link motion: the line slips out to the right and comes back from the left in blue, a press squeezes the word.
+   Links have a solid line; tappable phrases a dotted navy one, so they read as "ask more", not "go somewhere" */
+.ask-bot a,.ask-q{--uy:100%;position:relative;display:inline;color:#9db7ff;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 var(--uy)/100% 1px no-repeat;transition:color .2s ease,scale .12s ease-out}
+.ask-q{padding:0;border:0;color:inherit;font:inherit;line-height:inherit;text-align:inherit;cursor:pointer;background:radial-gradient(circle,rgba(157,183,255,.85) 0 .9px,transparent 1.3px) 0 var(--uy)/4.5px 2.5px repeat-x}
+.ask-bot a:hover,.ask-bot a:focus-visible,.ask-q:hover,.ask-q:focus-visible{color:#9db7ff;outline:0;background:linear-gradient(currentColor,currentColor) 0 var(--uy)/100% 1px no-repeat;animation:askwipe .5s cubic-bezier(.2,.8,.2,1) both}
+.ask-q:focus-visible{outline:2px solid #9db7ff;outline-offset:2px;border-radius:3px}
+.ask-bot a:active,.ask-q:active{scale:.96}
+@keyframes askwipe{0%{background-size:100% 1px;background-position:100% var(--uy)}45%{background-size:0 1px;background-position:100% var(--uy)}46%{background-size:0 1px;background-position:0 var(--uy)}100%{background-size:100% 2px;background-position:0 var(--uy)}}
 .ask-bot a.ok::after{content:"copied";position:absolute;left:0;bottom:calc(100% + 4px);padding:4px 8px;border-radius:8px;background:#18191b;color:#f3ecdc;font-size:12px;white-space:nowrap}
 /* thinking: no bubble, a light runs over the line */
 .ask-msg.ask-wait{padding:9px 2px;background:linear-gradient(90deg,#96938c 0 35%,#dfe6ff 50%,#96938c 65% 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:askin .3s cubic-bezier(.2,.8,.2,1),askshine 1.6s linear infinite}
@@ -134,4 +141,4 @@
   .ask-hey::before{right:20px}
   .ask{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(640px,calc(100dvh - 70px));transform-origin:50% 100%}
 }
-@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-gen,.ask-next button,.ask-card::after,.ask-hey.on img,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}
+@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-hey.on img,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}

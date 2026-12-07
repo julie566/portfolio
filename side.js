@@ -53,7 +53,7 @@
   // leave alone anything that moves sideways by itself: scrollers, sliders, draggable demos
   function busy(el){
     for(;el&&el!==document.body&&el.nodeType===1;el=el.parentNode){
-      if(el.matches('input,textarea,select,[contenteditable],dialog'))return true;
+      if(el.matches('input,textarea,select,[contenteditable],dialog,.ask'))return true;
       var cs=getComputedStyle(el);
       if(cs.touchAction&&cs.touchAction!=='auto'&&cs.touchAction!=='manipulation')return true;
       if(/(auto|scroll)/.test(cs.overflowX)&&el.scrollWidth>el.clientWidth+2)return true;

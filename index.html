@@ -706,10 +706,10 @@ html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
 
   // the wheel and the arrow keys step one project at a time (desktop)
   var acc=0,lock=false;
-  addEventListener('wheel',function(e){if(d.open||matchMedia('(max-width:760px)').matches)return;
+  addEventListener('wheel',function(e){if(d.open||matchMedia('(max-width:760px)').matches||e.target.closest&&e.target.closest('.ask'))return; // the open chat scrolls itself
     var v=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX;e.preventDefault();if(lock)return;acc+=v;
     if(Math.abs(acc)>28){step(acc>0?1:-1);acc=0;lock=true;setTimeout(function(){lock=false;acc=0;},480);}},{passive:false});
-  addEventListener('keydown',function(e){if(d.open||e.altKey||e.metaKey||e.ctrlKey)return;
+  addEventListener('keydown',function(e){if(d.open||e.altKey||e.metaKey||e.ctrlKey||e.target.closest&&e.target.closest('.ask,input,textarea'))return;
     if(e.key==='ArrowRight'){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 
   layout();setActive(0);balance();rail.scrollLeft+=items[0].getBoundingClientRect().left-anchor(rail.getBoundingClientRect())+items[0].offsetWidth/2;layout();

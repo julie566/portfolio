@@ -173,6 +173,7 @@
   async function ask(text){
     text = (text || '').trim().slice(0, MAX); if (!text || busy) return;
     busy = true; go.disabled = true; q.value = '';
+    if (window.stat) stat('ask AI: question');
     var old = log.querySelector('.ask-next'); if (old) old.remove();
     bubble('me', text); history.push({ role: 'user', content: text }); talking();
     // while it thinks: a line with a light running over it, a new line every 1.8 s

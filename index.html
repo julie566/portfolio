@@ -6,6 +6,18 @@
 <meta name="theme-color" content="#18191b">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>julie s, AI-native product designer</title>
+<meta name="description" content="AI-native product designer for heavy B2B tools. kinda healthtech, a11y fan">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="julie s">
+<meta property="og:title" content="julie s, AI-native product designer">
+<meta property="og:description" content="AI-native product designer for heavy B2B tools. kinda healthtech, a11y fan">
+<meta property="og:url" content="https://julieworks.com/">
+<meta property="og:image" content="https://julieworks.com/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -43,11 +55,13 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 /* sidequests and the button in its popup: the same pill as work/about at the bottom */
 .sq,.go{position:relative;display:inline-flex;align-items:center;gap:10px;padding:4px;border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);font:16px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#f3ecdc;cursor:pointer;text-decoration:none;transition:scale .15s ease-out,box-shadow .35s ease}
 .sq span,.go span{display:flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;background:#18191b;font-weight:700}
-.sq::before,.go::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#0b1a5e,#1f3fbf,#4d7cff,#a9c2ff,#2f5bea,#0b1a5e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.sq::before,.go::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
 .sq:hover::before,.sq:focus-visible::before,.go:hover::before,.go:focus-visible::before{opacity:.9;animation-play-state:running}
 .sq:active::before,.go:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
-.sq:hover,.sq:focus-visible,.go:hover,.go:focus-visible{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(61,99,255,.38)}
+.sq:hover,.sq:focus-visible,.go:hover,.go:focus-visible{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(29,58,143,.5)}
 .sq:active,.go:active{scale:.97}
+/* sidequests sits on the page, so its whole shadow shows; the pill at the bottom loses half of its shadow under the screen edge. A shorter, softer shadow makes the two look the same */
+.sq{box-shadow:0 3px 14px rgba(0,0,0,.28)}.sq:hover,.sq:focus-visible{box-shadow:0 3px 14px rgba(0,0,0,.28),0 0 26px rgba(29,58,143,.5)}
 .sq:focus-visible,.go:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
 .go svg{width:18px;height:18px;transition:translate .25s var(--ease)}.go:hover svg{translate:3px 0}
 @keyframes flow{to{background-position:300% 0}}
@@ -59,7 +73,7 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .rail::-webkit-scrollbar{display:none}
 .item{flex:none;scroll-snap-align:center;display:block;text-decoration:none;border-radius:14px}
-.tile{display:block;height:var(--th);width:calc(var(--th) * var(--ar,1.6667));transform:perspective(1600px) rotateY(var(--ry,0deg)) scale(calc(var(--s,1) * var(--h,1)));opacity:var(--o,1);transition:transform .14s linear,opacity .14s linear;transform-origin:50% 50%}
+.tile{display:block;height:var(--th);width:calc(var(--th) * var(--ar,1.6667));transform:scale(calc(var(--s,1) * var(--h,1)));opacity:var(--o,1);transition:transform .14s linear,opacity .14s linear;transform-origin:50% 50%}
 .item:hover .tile{--h:1.04}
 .item.on:hover .tile{--h:1}
 .win{position:relative;display:block;width:100%;height:100%;border-radius:12px;overflow:hidden;background:var(--tint);box-shadow:0 16px 36px var(--shadow)}
@@ -99,8 +113,9 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .tg-ring{position:absolute;inset:-.2em;border-radius:999px;background:conic-gradient(from var(--tga,0deg),transparent 0 62%,rgba(39,72,201,.55) 78%,rgba(226,152,112,.75) 90%,transparent 100%);filter:blur(5px);animation:tgspin 5s linear infinite;opacity:.9}
 @property --tga{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes tgspin{to{--tga:360deg}}
-.tg-masc{position:absolute;right:4em;bottom:2.4em;width:4.75em;height:4.75em;animation:tgpeek 7s cubic-bezier(.2,.8,.2,1) infinite;transform-origin:50% 100%}
-@keyframes tgpeek{0%,12%{transform:translateY(4em)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-.25em) rotate(3deg)}82%,100%{transform:translateY(4em)}}
+.tg-hole{position:absolute;right:3.5em;bottom:1.875em;width:5.75em;height:6.5em;overflow:hidden;pointer-events:none}
+.tg-masc{position:absolute;left:.5em;bottom:.5em;width:4.75em;height:4.75em;animation:tgpeek 7s cubic-bezier(.2,.8,.2,1) infinite;transform-origin:50% 100%}
+@keyframes tgpeek{0%,12%{transform:translateY(5.6em)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-.25em) rotate(3deg)}82%,100%{transform:translateY(5.6em)}}
 .tg-line{position:relative;display:flex;align-items:center;gap:.6em;height:3.75em;padding:0 .4em;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 .14em var(--a-ink);color:var(--a-ink)}
 .tg-cam{flex:none;width:2.9em;height:2.9em;border-radius:50%;background:var(--a-soft);display:grid;place-items:center}
 .tg-cam svg,.tg-act svg{width:1.2em;height:1.2em}
@@ -139,6 +154,12 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .tw{display:flex;align-items:center;justify-content:center;gap:7%;padding:0 6%}
 .tw .tg{flex:none;width:22em;margin:0;font-size:calc(var(--th) / 30)}
 .tphone{position:relative;flex:none;height:86%;aspect-ratio:600/1301;border:calc(var(--th) / 70) solid #111;border-radius:calc(var(--th) / 14);overflow:hidden;background:#111;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+/* the phone on the tiho tile walks through the app tabs: today, patterns, doctor; a dot shows each tap */
+.tphone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .35s ease}
+.tphone img.on{opacity:1}
+.tdot{position:absolute;left:0;top:0;width:16%;aspect-ratio:1;margin:-8% 0 0 -8%;border-radius:50%;background:rgba(17,24,39,.22);box-shadow:0 0 0 .15em rgba(255,255,255,.95),0 2px 8px rgba(0,0,0,.3);opacity:0;pointer-events:none}
+.tdot.hit{animation:tdot .7s ease-out}
+@keyframes tdot{0%{opacity:0;transform:scale(.5)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.5)}}
 /* prev and next: bare arrows, after New York subway signs */
 .nb svg{width:34px;height:34px;display:block}
 .nb.l svg{transform:scaleX(-1)}
@@ -299,11 +320,11 @@ h1{font:500 clamp(30px,3.4vw,42px)/1.05 var(--sans);letter-spacing:-.03em;margin
 .dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
 /* a thin ring in deep blues runs round the pill on hover and press */
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
-.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#0b1a5e,#1f3fbf,#4d7cff,#a9c2ff,#2f5bea,#0b1a5e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
 .dock:hover::before,.dock:focus-within::before{opacity:.9;animation-play-state:running}
 .dock:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
 .dock{transition:scale .15s ease-out,box-shadow .35s ease}.dock:active{scale:.97}
-.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(61,99,255,.38)}
+.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(29,58,143,.5)}
 @keyframes ring{to{--ra:360deg}}
 @media (prefers-reduced-motion:reduce){.dock::before{animation:none}.dock:active{scale:none}}
 
@@ -315,10 +336,14 @@ dialog[open]{animation:pop .42s var(--ease)}
 .dz{padding:26px 28px 28px;position:relative}
 .dz h2{font:500 clamp(30px,5vw,44px)/1.05 var(--sans);letter-spacing:-.03em;margin:0 44px 10px 0}
 .dz p{margin:0 0 10px;max-width:52ch}
-.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border-radius:50%;border:0;background:var(--line);color:var(--ink);font-size:24px;cursor:pointer;display:grid;place-items:center;transition:background-color .2s,rotate .35s var(--ease),scale .15s ease-out}
+.x{position:absolute;right:16px;top:16px;width:48px;height:48px;border:0;padding:0;background:none;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:color .2s ease,scale .12s ease-out}
 .x svg{width:20px;height:20px}
-.x:hover{background:rgba(243,236,220,.24);rotate:90deg}
-.x:active{scale:.84}
+/* close: no circle, no turn; like the underlined links, the cross wipes out and redraws in blue, a press squeezes it */
+.x path{stroke-dasharray:1;stroke-dashoffset:0}
+.x:hover,.x:focus-visible{color:#9db7ff}.x:hover path,.x:focus-visible path{animation:xwipe .5s cubic-bezier(.2,.8,.2,1) both}
+.x:active{scale:.88}
+@keyframes xwipe{0%{stroke-dashoffset:0}45%{stroke-dashoffset:-1}46%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.x path{animation:none!important}}
 /* the popup leaves the same way it came */
 dialog.out{animation:popout .2s ease-in forwards}
 dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
@@ -333,30 +358,33 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 .sp:hover,.sp:focus-visible{translate:0 -3px;background:#2a2b2f}
 .sp[hidden]{display:none}
 .sp.wide{grid-column:1/-1;flex-direction:row;align-items:center;gap:22px}
+/* the small cards share rows: the icons, the titles and the texts start on the same lines in every card */
+.sp:not(.wide){display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0;align-content:start}
+.sp:not(.wide) .sp-t{display:contents}
+.sp:not(.wide) .art{margin-bottom:14px}
 .sp-t b{display:block;font:500 19px/1.2 var(--sans);margin-bottom:6px}
 .sp-t>span{display:block;color:var(--muted);font-size:15px;line-height:1.45}
 .art{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;flex:none}
 .art svg{width:24px;height:24px}
-.art.pp{background:#7f50f5;border-radius:14px;overflow:hidden}.art.pp img{width:100%;height:100%;display:block}
+.art.pp{background:#7f50f5;overflow:hidden}.art.pp img{width:100%;height:100%;display:block}
 .art.play{background:#ff3b30;color:#fff}
 .art.mu{background:var(--line);color:var(--ink)}
 .mini{flex:none;display:flex;width:170px;height:120px;padding-left:34px}
 .mini img{width:78px;height:auto;align-self:flex-start;margin-left:-34px;border-radius:8px;box-shadow:0 8px 18px rgba(0,0,0,.3);rotate:var(--r);transition:rotate .35s var(--ease),translate .35s var(--ease)}
+.mini img:nth-child(1){--r:-8deg}.mini img:nth-child(2){--r:1deg}.mini img:nth-child(3){--r:9deg}
 .sp:hover .mini img:nth-child(1){translate:-6px -4px;rotate:-14deg}.sp:hover .mini img:nth-child(3){translate:6px -4px;rotate:15deg}
+/* a tap on the posters turns the carousel: the front one slides away and comes back at the bottom of the pile */
+.mini{cursor:pointer}.mini img.away{translate:60px -10px;rotate:24deg;opacity:0;transition:translate .22s ease-in,rotate .22s ease-in,opacity .22s ease-in}
 /* the blurred bit opens on hover, focus or tap */
-.spoil{padding:0 3px;margin:0 -1px;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:5px;color:transparent;text-shadow:0 0 7px var(--ink);background:radial-gradient(circle at 20% 30%,rgba(243,236,220,.28) 1px,transparent 1.5px) 0 0/7px 7px,var(--line);animation:fizz 1.2s steps(4) infinite;transition:color .3s,text-shadow .3s,background-color .3s}
-@keyframes fizz{to{background-position:7px 7px,0 0}}
-.sp:hover .spoil,.sp:focus-visible .spoil,.spoil.open{color:var(--ink);text-shadow:none;background:transparent;animation:none}
+.sp{position:relative}
+.spoil{color:transparent;transition:color .45s ease}
+.spoil.open{color:var(--ink)}
+.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit}
+/* no script: a quiet box instead of the dust */
+html:not(.js) .spoil:not(.open){background:var(--line);border-radius:5px}
 
 
 
-/* desktop: the current project starts at the header's left edge, the next ones wait on the right */
-@media (min-width:761px){
-  .rail{padding-left:40px;scroll-padding-inline:40px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40px,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40px,#000 88%,transparent)}
-  .item{scroll-snap-align:start}
-  .tile{transform-origin:0 50%}
-  .cap{justify-content:start}
-}
 @media (max-height:720px) and (min-width:761px){.shell{padding-top:22px}.what{margin-top:6px}.rail{--th:clamp(200px,40vh,420px)}}
 @media (max-width:760px){
   .shell{min-height:0;padding:16px 18px 96px;display:block}
@@ -381,11 +409,11 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
       <p class="aside">kinda healthtech, a11y fan</p>
       <nav class="links" aria-label="Contacts">
         <span class="mailwrap"><a href="mailto:yuliyasuxui@gmail.com" data-mail>email</a></span>
-        <a href="https://t.me/deinade">telegram</a>
-        <a href="https://wa.me/995599002336">whatsapp</a>
-        <a href="https://www.linkedin.com/in/yuliya-s-uxui">linkedin</a>
-        <a href="https://github.com/julie566">github</a>
-        <a href="resume.pdf">resume</a>
+        <a href="https://www.linkedin.com/in/yuliya-s-uxui" target="_blank" rel="noopener">linkedin</a>
+        <span class="mailwrap"><a href="resume.pdf" target="_blank" rel="noopener" data-cv="https://docs.google.com/document/d/1XQBUlzGaVJoLqaDPMNDi5YRLbVcBTO3PGSygXFEmrWY/edit?usp=sharing">cv</a></span>
+        <a href="https://t.me/deinade" target="_blank" rel="noopener">telegram</a>
+        <a href="https://wa.me/995599002336" target="_blank" rel="noopener">whatsapp</a>
+        <a href="https://github.com/julie566" target="_blank" rel="noopener">github</a>
       </nav>
     </div>
     <div class="tools">
@@ -408,7 +436,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
         <span class="tile"><span class="win fw"><div class="dsdoc drop" data-ds="light" role="img" aria-label="The design system components fall into a pile, then the dark theme switches on."><div class="stage" aria-hidden="true"><div class="pc"><span class="dbtn">Recalculate</span></div><div class="pc card th"><span class="dtg"></span>Dark theme</div><div class="pc card"><span class="dfield" style="width:170px"><label>Discount</label><div>6 <span>%</span></div></span></div><div class="pc"><span class="dbadge ok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Complete</span></div><div class="pc card"><span class="dscard act" style="width:210px"><small>RSA, active</small><b>142 574.20 ₽</b></span></div><div class="pc"><div class="dtoast" style="width:240px"><span>3 photos unlinked</span><b>Undo</b></div></div><div class="pc card"><span class="dseg"><span class="on">By steps</span><span>Quick</span></span></div><div class="pc"><span class="dchip rsa">RSA</span></div><div class="pc card"><span class="dck on"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>Photos available</span></div><div class="pc"><span class="dbtn sec">Export</span></div><div class="pc"><div class="dmod" style="width:250px"><b style="font-weight:500">Complete this version?</b><span style="display:flex;gap:6px;justify-content:flex-end"><span class="dbtn sec sm">Cancel</span><span class="dbtn sm">Complete</span></span></div></div><div class="pc card"><span class="dtab on">Parts <em>12</em></span><span class="dtab">Labour <em>7</em></span><span class="dtab">Paint <em>4</em></span></div><div class="pc"><span class="dbadge warn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/></svg>Incomplete</span></div><div class="pc card col"><span class="dprog" style="width:190px"><i style="width:38%"></i></span><small style="color:var(--text-secondary);font-size:12px">Step 3 of 8</small></div><div class="pc"><span class="dchip rrp">RRP</span></div><div class="pc card"><span class="dpg"><i>‹</i><i class="on">1</i><i>2</i><i>3</i><i>›</i></span></div><div class="pc card"><span class="dava">AS</span><span class="dcnt on">13</span></div><div class="pc card col"><div class="dsw" style="width:190px"><i style="background:#e8f6ec"></i><i style="background:#4ade80"></i><i style="background:#22c55e"></i><i style="background:#15803d"></i><i style="background:#14532d"></i></div></div><div class="pc"><span class="dchip man">Manual</span></div><div class="pc card"><b style="font:600 24px/30px 'Golos Text',Arimo,sans-serif">142 574.20 ₽</b></div><div class="pc"><span class="dtag" style="color:var(--rsa-fg);background:var(--rsa-bg)">Expert</span></div><div class="pc"><div class="dban" style="width:250px;grid-template-columns:1fr;padding:8px 12px"><div><b>1 position has no price</b><span>The total is incomplete.</span></div></div></div><div class="pc"><span class="dchip" style="background:var(--action-subtle);color:var(--action-text)">AI 94%</span></div><div class="pc card"><span class="dfield" style="width:190px"><div style="justify-content:flex-start;color:var(--text-tertiary)">Search parts</div></span></div><div class="pc"><span class="dib"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.5-4.5"/></svg></span></div><div class="pc"><span class="dbtn foc">Recalculate</span></div><div class="pc card"><span class="drd on"></span>By line</div><div class="pc"><span class="dtag" style="color:var(--rrp-fg);background:var(--rrp-bg)">Partner</span></div><div class="pc card"><span class="dnav on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M10 10v9"/></svg>Results</span></div><div class="pc"><span class="dib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></div><div class="pc card"><span class="dtg on"></span>With wear</div><div class="pc"><span class="dchip" style="color:var(--ok-fg);background:var(--ok-bg)">Bumper</span></div><div class="pc card"><span class="dstep cur" style="width:220px"><i>3</i>Vehicle<em>2 required left</em></span></div><div class="pc"><span class="dtip">Calculation results</span></div><div class="pc card"><div class="dver" style="width:230px"><span><b style="font-weight:500">Version 2</b> 12 Nov</span><span class="dbadge ok">Done</span></div></div><div class="pc"><span class="dbadge bad"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>Impossible</span></div><div class="pc card"><span class="dck"><i></i>Repeat inspection</span></div><div class="pc"><span class="dchip" style="background:var(--warn-bg);color:var(--warn-fg)">AI unsure</span></div><div class="pc card"><div class="drow" style="width:280px;border:0;padding:0"><div><b>Hood</b><small>RRP 108 500.00</small></div><span class="dchip rsa">RSA</span><span class="sum">110 599.03 ₽</span></div></div><div class="pc"><span class="dbtn sm">Complete</span></div><div class="pc card"><span class="dava">MI</span><span class="dava">+3</span></div><div class="pc"><span class="dchip" style="color:var(--rsa-fg);background:var(--rsa-bg)">Glass</span></div><div class="pc card"><span class="dparty" style="width:180px;box-shadow:inset 0 0 0 1px var(--border-default)"><u style="background:var(--man-fg)"></u><div><b>At fault</b><small>Policy and contacts</small></div></span></div><div class="pc"><span class="dbtn dis">Recalculate</span></div><div class="pc card"><div class="dtotal" style="width:220px"><div class="grand"><span>Total</span><span>142 574<small>.20 ₽</small></span></div></div></div><div class="pc"><span class="dcnt">135</span></div><div class="pc card"><div class="dempty" style="padding:0;width:200px"><b>No photos yet</b><span class="dbtn sec sm">Add photos</span></div></div><div class="pc"><span class="dtag" style="color:var(--man-fg);background:var(--man-bg)">Admin</span></div><div class="pc card"><div class="dsk" style="width:180px"><i></i><i></i><i></i></div></div><div class="pc"><span class="dib"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 12h8l1-12"/></svg></span></div><div class="pc"><span class="dbadge mix"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Mixed</span></div><div class="pc card"><span class="ddd" style="width:200px"><span class="h">Inspection type <span>⌃</span></span><span class="m"><span class="s">Primary</span><span>Repeat</span></span></span></div><div class="pc"><span class="dbtn gh" style="background:var(--bg-surface)">Cancel</span></div></div></div></span></span>
       </a>
       <a class="item" href="cases/tiho/" style="--b:#fccc0a" data-title="tiho" data-desc="One bold guess, tested, half wrong." data-meta="web prototype, in testing, 2026" data-gen>
-        <span class="tile"><span class="win tw"><div class="tg" aria-hidden="true">  <div class="tg-card"><p class="tg-k">saved</p><p class="tg-t">numb fingers, strong</p><p class="tg-s">today, after a hot shower</p></div>  <div class="tg-wrap">    <svg class="tg-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg>    <div class="tg-ring"></div>    <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">say or type</span><span class="tg-rec">recording</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b><b class="st">stop</b></span></div>  </div>  <div class="tg-voice"><span class="tg-vh"><b>listening</b><span class="tg-time">0:00</span></span><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-ai">✦ AI turns speech into text. It can mishear, so check before saving</span></div></div><span class="tphone"><img class="on" src="img/f_t_home.jpg" alt="Tiho, the day screen with today’s check-in and medications."></span></span></span>
+        <span class="tile"><span class="win tw"><div class="tg" aria-hidden="true">  <div class="tg-card"><p class="tg-k">saved</p><p class="tg-t">numb fingers, strong</p><p class="tg-s">today, after a hot shower</p></div>  <div class="tg-wrap">    <span class="tg-hole"><svg class="tg-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg></span>    <div class="tg-ring"></div>    <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">say or type</span><span class="tg-rec">recording</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b><b class="st">stop</b></span></div>  </div>  <div class="tg-voice"><span class="tg-vh"><b>listening</b><span class="tg-time">0:00</span></span><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-ai">✦ AI turns speech into text. It can mishear, so check before saving</span></div></div><span class="tphone"><img class="on" src="img/f_t_home.jpg" alt="Tiho, the day screen with today’s check-in and medications."><img src="cases/tiho/img/v7_coin.jpg" alt="" loading="lazy"><img src="cases/tiho/img/v7_doctor.jpg" alt="" loading="lazy"><i class="tdot" aria-hidden="true"></i></span></span></span>
       </a>
       <a class="item" href="cases/study-groups/" style="--b:#b933ad;--ar:1.605" data-title="study groups" data-desc="The tool that replaced one Excel file." data-meta="edtech platform, shipped, 2023 to 2024" data-steps='[[35.7,84.3,"b"],[45.9,69.9,"c"],[87.7,92.1,"d"],[6,3,"a",1]]'>
         <span class="tile"><span class="win"><img class="on" data-state="a" src="img/f_g_a.jpg" alt="Creating a group, step 1 of 4: name, language, level, days and time."><img data-state="b" src="img/f_g_b.jpg" alt="" loading="lazy"><img data-state="c" src="img/f_g_c.jpg" alt="" loading="lazy"><img data-state="d" src="img/f_g_d.jpg" alt="" loading="lazy"><span class="ptr" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 2l15 9.6-6.7 1.3-3.2 6.5z" fill="#111827" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg><i></i></span></span></span>
@@ -427,26 +455,26 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
 
   <footer class="foot">
     <span class="t">made with eternal love for nyc</span>
-    <nav class="dock" aria-label="Main"><a class="on" href="./" aria-current="page">work</a><a href="about.html">about</a></nav>
+    <nav class="dock" aria-label="Main"><a class="on" href="./" aria-current="page">works</a><a href="about.html">about</a></nav>
     <span class="n" id="count" aria-hidden="true"></span>
   </footer>
 </div>
 
 <dialog id="sq" aria-labelledby="sqh">
   <div class="dz">
-    <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <button class="x" type="button" aria-label="Close" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6 6 18"/></svg></button>
     <p class="kick">sidequests</p>
     <h2 id="sqh">a few spoilers about me</h2>
     <div class="spg">
       <a class="sp wide" href="about.html#community">
-        <span class="mini" aria-hidden="true"><img style="--r:-8deg" src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"><img style="--r:1deg" src="img/sp_done.jpg" width="640" height="800" alt="" loading="lazy"><img style="--r:9deg" src="img/sp_lec2.jpg" width="640" height="800" alt="" loading="lazy"></span>
+        <span class="mini" aria-hidden="true"><img src="img/sp_lec1.jpg" width="640" height="800" alt="" loading="lazy"><img src="img/sp_done.jpg" width="640" height="800" alt="" loading="lazy"><img src="img/sp_lec2.jpg" width="640" height="800" alt="" loading="lazy"></span>
         <span class="sp-t"><b>ran an accessibility design sprint</b><span><span class="spoil">65</span> designers signed up, <span class="spoil">23</span> made it to the final</span></span>
       </a>
       <a class="sp" href="about.html#community">
         <span class="art pp" aria-hidden="true"><img src="img/pp.jpg" width="240" height="240" alt=""></span>
         <span class="sp-t"><b>co-founded a design community</b><span>Pixel Panic, for designers in <span class="spoil">Georgia</span></span></span>
       </a>
-      <a class="sp yt" href="https://www.youtube.com/@PixelPanic_ge">
+      <a class="sp yt" href="https://www.youtube.com/@PixelPanic_ge" target="_blank" rel="noopener">
         <span class="art play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
         <span class="sp-t"><b>started posting on YouTube</b><span>Videos from the sprint and <span class="spoil">more</span></span></span>
       </a>
@@ -539,10 +567,10 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
     function draw(){B.forEach(function(b){b.el.style.transform='translate('+(b.x-b.hw).toFixed(2)+'px,'+(b.y-b.hh).toFixed(2)+'px) rotate('+b.a.toFixed(4)+'rad)';});}
     function frame(ts){raf=0;if(last!==null)acc+=Math.min(.05,(ts-last)/1000);last=ts;
       while(acc>=DT){step();acc-=DT;}draw();
-      // the pile has fallen out of sight: start over from the top, in the light theme
-      if(dropping&&B.every(function(b){return b.y-b.r>H+40;})){dropping=false;play(false);return;}
-      if(calm>90){if(!settled){settled=true;if(o.autoTheme&&!touched)auto=setTimeout(function(){if(!touched)theme(true);},1200);
-        clearTimeout(fall);fall=setTimeout(drop,touched?6000:2700);}return;}
+      // the pile has fallen out of sight: start over from the top
+      // the next pile falls in the other theme: light, dark, light... (only the auto loop; after a grab it stays light)
+      if(dropping&&B.every(function(b){return b.y-b.r>H+40;})){var nd=o.autoTheme&&!touched&&!dark;dropping=false;play(false);theme(nd);return;}
+      if(calm>90){if(!settled){settled=true;clearTimeout(fall);fall=setTimeout(drop,touched?6000:500);}return;}
       if(inView)raf=requestAnimationFrame(frame);}
     // a while after it settles, the floor and the sides give way and the whole pile drops through
     function drop(){if(!on||drag||!B.length)return;dropping=true;settled=false;walls=[];
@@ -574,6 +602,15 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
       pause:function(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);clearTimeout(fall);},
       view:function(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}},
       theme:function(){touched=true;clearTimeout(auto);theme(!dark);}};
+  }
+
+  // the phone on the tiho tile: a tap on the bottom tabs (patterns, doctor, today), the screen changes
+  function tabs(ph){
+    var ims=ph.querySelectorAll('img'),dot=ph.querySelector('.tdot'),taps=[50,81,18],n=0,t=0;
+    function show(i){ims.forEach(function(m,k){m.classList.toggle('on',k===i);});}
+    function step(){dot.style.left=taps[n]+'%';dot.style.top='95.5%';dot.classList.remove('hit');void dot.offsetWidth;dot.classList.add('hit');
+      t=setTimeout(function(){n=(n+1)%ims.length;show(n);t=setTimeout(step,2600);},220);}
+    return {play:function(){clearTimeout(t);n=0;show(0);t=setTimeout(step,2200);},stop:function(){clearTimeout(t);n=0;show(0);dot.classList.remove('hit');}};
   }
 
   // tiho hero: type or speak into the line, save, the card above changes
@@ -609,7 +646,7 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   // walkthrough: the same clicks as on the case page, only on the centred project
   items.forEach(function(it){
     if(it.hasAttribute('data-fly')){var f=dsDrop(it.querySelector('.drop'),{autoTheme:true});f.still();(document.fonts?document.fonts.ready:Promise.resolve()).then(function(){if(!f._p)f.still();});it._play=function(){f._p=1;if(!reduce)f.play();};it._stop=f.pause;return;}
-    if(it.hasAttribute('data-gen')){var g=tihoGen(it.querySelector('.tg'));it._play=function(){if(!reduce)g.play();};it._stop=g.stop;return;}
+    if(it.hasAttribute('data-gen')){var g=tihoGen(it.querySelector('.tg')),ph=tabs(it.querySelector('.tphone'));it._play=function(){if(reduce)return;g.play();ph.play();};it._stop=function(){g.stop();ph.stop();};return;}
     var ims=it.querySelectorAll('.win img'),ptr=it.querySelector('.ptr'),win=it.querySelector('.win'),steps=JSON.parse(it.dataset.steps),first=ims[0].dataset.state,n=0,t=null;
     function setState(s){ims.forEach(function(m){m.classList.toggle('on',m.dataset.state===s);});}
     function go(){var s=steps[n%steps.length];ptr.style.transform='translate('+(win.clientWidth*s[0]/100)+'px,'+(win.clientHeight*s[1]/100)+'px)';
@@ -626,17 +663,15 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
     ct.textContent=it.dataset.title;cd.textContent=it.dataset.desc;cm.textContent=it.dataset.meta;
     cnt.textContent=(i+1)+' of '+items.length;}
 
-  // size, tilt and fade from the distance to the centre
+  // size and fade from the distance to the centre (no tilt: the current project stands straight in the middle)
   var raf=0;
-  var wide=matchMedia('(min-width:761px)');
-  function anchor(r){return wide.matches?r.left+40:r.left+r.width/2;}
-  function pos(b){return wide.matches?b.left:b.left+b.width/2;}
-  function fit(){rail.style.paddingRight=wide.matches?Math.max(40,rail.clientWidth-40-rail.lastElementChild.offsetWidth)+'px':'';}
+  function anchor(r){return r.left+r.width/2;}
+  function pos(b){return b.left+b.width/2;}
+  function fit(){}
   function layout(){raf=0;var r=rail.getBoundingClientRect(),c=anchor(r),half=r.width/2,best=0,bd=1e9;
     items.forEach(function(it,i){var b=it.getBoundingClientRect(),dist=(pos(b)-c)/half,a=Math.min(Math.abs(dist),1.3),tile=it.firstElementChild;
       tile.style.setProperty('--s',(1-a*.24).toFixed(3));
       tile.style.setProperty('--o',(1-Math.min(a,1)*.2).toFixed(3));
-      tile.style.setProperty('--ry',reduce?'0deg':(Math.max(-1,Math.min(1,dist))*-24).toFixed(2)+'deg');
       if(Math.abs(dist)<bd){bd=Math.abs(dist);best=i;}});
     setActive(best);}
   function req(){if(!raf)raf=requestAnimationFrame(layout);}
@@ -671,16 +706,52 @@ dialog.out::backdrop{animation:fadeout .2s ease-in forwards}
   addEventListener('keydown',function(e){if(d.open||e.altKey||e.metaKey||e.ctrlKey)return;
     if(e.key==='ArrowRight'){e.preventDefault();step(1);}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1);}});
 
-  layout();setActive(0);balance();rail.scrollLeft+=items[0].getBoundingClientRect().left-anchor(rail.getBoundingClientRect())+(wide.matches?0:items[0].offsetWidth/2);layout();
+  layout();setActive(0);balance();rail.scrollLeft+=items[0].getBoundingClientRect().left-anchor(rail.getBoundingClientRect())+items[0].offsetWidth/2;layout();
 
 
   document.querySelectorAll('[data-sq]').forEach(function(b){b.addEventListener('click',function(){d.showModal();});});
   function shut(){if(!d.open||d.classList.contains('out'))return;if(reduce){d.close();return;}d.classList.add('out');setTimeout(function(){d.classList.remove('out');d.close();},200);}
   d.addEventListener('click',function(e){if(e.target===d||e.target.closest('[data-close]'))shut();});
   d.addEventListener('cancel',function(e){e.preventDefault();shut();});
-  // a tap on a blurred bit opens it first; the next tap follows the link
-  d.addEventListener('click',function(e){var sp=e.target.closest('.spoil');if(sp&&!sp.classList.contains('open')){e.preventDefault();sp.classList.add('open');}});
-  d.addEventListener('close',function(){d.querySelectorAll('.spoil.open').forEach(function(x){x.classList.remove('open');});});
+  // spoilers in the Telegram style: fine dust dances over the hidden words; hover, focus or a tap blows it away
+  // from the pointer and the words fade in. A tap on a hidden bit opens it first; the next tap follows the link
+  document.documentElement.classList.add('js');
+  var cards=[].slice.call(d.querySelectorAll('.sp')).filter(function(c){return c.querySelector('.spoil');}),dpr=Math.min(2,devicePixelRatio||1),loop=0;
+  cards.forEach(function(c){var cv=document.createElement('canvas');cv.className='dust';cv.setAttribute('aria-hidden','true');c.appendChild(cv);
+    c._cv=cv;c._sp=[].slice.call(c.querySelectorAll('.spoil')).map(function(el){return {el:el,ps:[],open:false};});});
+  function seed(c){var r=c.getBoundingClientRect();c._cv.width=Math.round(r.width*dpr);c._cv.height=Math.round(r.height*dpr);
+    c._sp.forEach(function(s){s.ps=[];[].forEach.call(s.el.getClientRects(),function(q){var x0=q.left-r.left,y0=q.top-r.top+2,w=q.width,h=q.height-4,n=Math.round(w*h/9);
+      for(var i=0;i<n;i++)s.ps.push({x:x0+Math.random()*w,y:y0+Math.random()*h,x0:x0,y0:y0,w:w,h:h,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,a:.25+Math.random()*.7,r:.55+Math.random()*.6,life:1,fly:0});});});}
+  function reveal(c,s,px,py){if(s.open)return;s.open=true;s.el.classList.add('open');if(reduce){s.ps=[];return;}var r=c.getBoundingClientRect();
+    s.ps.forEach(function(p){var dx=p.x-(px-r.left),dy=p.y-(py-r.top),m=Math.hypot(dx,dy)||1,sp=1.2+Math.random()*2.2;p.vx=dx/m*sp;p.vy=dy/m*sp-.3;p.fly=1;});}
+  function cover(c,s){if(!s.open)return;s.open=false;s.el.classList.remove('open');seed1(c,s);if(!reduce)s.ps.forEach(function(p){p.life=0;});}
+  function seed1(c,s){var all=c._sp;c._sp=[s];seed(c);c._sp=all;}
+  function draw(){loop=0;if(!d.open)return;var any=false;
+    cards.forEach(function(c){var g=c._cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,c._cv.width,c._cv.height);
+      c._sp.forEach(function(s){s.ps.forEach(function(p){
+        if(p.fly){p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy*=.97;p.life-=.03;}
+        else{if(p.life<1)p.life=Math.min(1,p.life+.06);p.x+=p.vx;p.y+=p.vy;p.vx+=(Math.random()-.5)*.08;p.vy+=(Math.random()-.5)*.08;p.vx*=.96;p.vy*=.96;
+          if(p.x<p.x0)p.x=p.x0+p.w;else if(p.x>p.x0+p.w)p.x=p.x0;if(p.y<p.y0)p.y=p.y0+p.h;else if(p.y>p.y0+p.h)p.y=p.y0;}
+        if(p.life>0){any=true;g.globalAlpha=p.a*p.life;g.fillStyle='#f3ecdc';g.beginPath();g.arc(p.x,p.y,p.r,0,6.283);g.fill();}});
+        if(s.open)s.ps=s.ps.filter(function(p){return p.life>0;});});});
+    if(any&&!reduce)loop=requestAnimationFrame(draw);}
+  function go(){if(!loop)loop=requestAnimationFrame(draw);}
+  function prep(){cards.forEach(function(c){c._sp.forEach(function(s){s.open=false;s.el.classList.remove('open');});seed(c);});go();}
+  document.querySelectorAll('[data-sq]').forEach(function(b){b.addEventListener('click',function(){requestAnimationFrame(prep);setTimeout(prep,380);});});
+  addEventListener('resize',function(){if(d.open)prep();});
+  cards.forEach(function(c){
+    c.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;c._sp.forEach(function(s){reveal(c,s,e.clientX,e.clientY);});go();});
+    c.addEventListener('pointerleave',function(e){if(e.pointerType!=='mouse')return;c._sp.forEach(function(s){cover(c,s);});go();});
+    c.addEventListener('focus',function(){var r=c.getBoundingClientRect();c._sp.forEach(function(s){reveal(c,s,r.left+r.width/2,r.top+r.height/2);});go();});
+    c.addEventListener('blur',function(){c._sp.forEach(function(s){cover(c,s);});go();});
+    c.addEventListener('click',function(e){var hid=c._sp.filter(function(s){return !s.open;});if(hid.length){e.preventDefault();hid.forEach(function(s){reveal(c,s,e.clientX,e.clientY);});go();}});
+  });
+
+  // the sprint posters turn like a carousel on a tap (the card itself still leads to about)
+  var mini=d.querySelector('.mini');
+  if(mini)mini.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();var top=mini.lastElementChild;if(top.classList.contains('away'))return;
+    if(reduce){mini.insertBefore(top,mini.firstElementChild);return;}
+    top.classList.add('away');setTimeout(function(){top.classList.remove('away');mini.insertBefore(top,mini.firstElementChild);},230);});
 
 })();
 </script>

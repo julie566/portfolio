@@ -1,0 +1,17 @@
+/* a few UI pieces of the case lie in the corner of the hero plate; they can be grabbed and thrown (toss.js).
+   The layer covers the plate but lets clicks through; only the pieces catch the pointer */
+.toss{position:absolute;inset:0;z-index:5;pointer-events:none;overflow:hidden;container-type:size}
+.tc{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:.4em;padding:.55em .95em;border-radius:8px;background:var(--bg,#fff);color:var(--fg,#1f2023);border:1px solid var(--bd,transparent);box-shadow:0 1px 2px rgba(11,31,75,.08),0 8px 18px -8px rgba(11,31,75,.35);font:600 clamp(10px,1.45cqw,14px)/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;pointer-events:auto;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;opacity:0;will-change:transform}
+.tc.on{opacity:1}
+.tc.r{border-radius:999px}
+.tc.sm{padding:.35em .65em;font-size:clamp(9px,1.25cqw,12px)}
+.tc small{font-weight:500;opacity:.75}
+.tc svg{width:1.1em;height:1.1em;flex:none}
+.toss.grabbing .tc{cursor:grabbing}
+.toss.still .tc{cursor:default;pointer-events:none}
+
+/* the hint above the bottom pill: shows while the hero is on screen, until the first throw */
+.toss-hint{position:fixed;left:50%;bottom:calc(72px + env(safe-area-inset-bottom));z-index:56;padding:8px 14px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#f3ecdc;font:15px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,8px);transition:opacity .25s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.toss-hint.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.toss-hint{transition:none}}
+.tc[hidden]{display:none}

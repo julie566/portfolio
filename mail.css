@@ -1,10 +1,10 @@
-/* email menu: a tap on an email link offers the mail apps with the address already filled in (mail.js).
+/* email bubble: a tap on an email link copies the address and says so here, with a link to the mail app (mail.js).
    By default it drops down under the link; side.css moves it to the left of the icon in the contacts column */
 .mailwrap{position:relative;display:inline-flex}
 .mailpick{position:absolute;left:0;top:calc(100% + 4px);z-index:80;width:196px;padding:6px;border-radius:16px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 18px 44px rgba(0,0,0,.45);font:15px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;opacity:0;visibility:hidden;transform:translateY(-6px) scale(.97);transform-origin:0 0;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 .menu>.mailpick{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
-.mailpick small{display:block;padding:6px 10px 8px;color:#96938c;font-size:13px;line-height:1.35}
+.mailpick b{display:block;padding:8px 10px 2px;color:#f3ecdc;font-weight:700}
+.mailpick small{display:block;padding:0 10px 8px;color:#96938c;font-size:13px;line-height:1.35}
 .mailpick .mp{display:flex;align-items:center;width:100%;min-height:40px;padding:0 10px;border:0;border-radius:10px;background:none;color:#f3ecdc;font:inherit;text-align:left;text-decoration:none;cursor:pointer;animation:none;scale:none}
 .mailpick .mp:hover,.mailpick .mp:focus-visible{background:rgba(243,236,220,.08);color:#9db7ff;outline:0;animation:none}
-.mailpick button.mp{color:#b2b3b7}
 @media (prefers-reduced-motion:reduce){.mailpick,.menu>.mailpick{transition:none}}

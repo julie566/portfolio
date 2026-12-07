@@ -9,6 +9,18 @@
 <meta name="theme-color" content="#18191b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiho: case study</title>
+<meta name="description" content="tiho is my own app for people with multiple sclerosis. I started with one bold guess about the interface, tested it, and was half wrong.">
+<link rel="icon" type="image/png" href="../../favicon.png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="julie s">
+<meta property="og:title" content="Tiho: case study">
+<meta property="og:description" content="tiho is my own app for people with multiple sclerosis. I started with one bold guess about the interface, tested it, and was half wrong.">
+<meta property="og:url" content="https://julieworks.com/cases/tiho/">
+<meta property="og:image" content="https://julieworks.com/img/og/tiho.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -284,7 +296,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .phones-wrap .phone{align-content:start}
 .phone figcaption b{display:block}
 
-.next{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding:26px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+.next{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding:26px 0 60px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
 .next nav{display:flex;gap:20px;flex-wrap:wrap}
 
 @media (max-width:1000px){.opts{grid-template-columns:1fr}.princ{grid-template-columns:1fr}.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -500,8 +512,11 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 
 .zoom figcaption{color:#fff;font-size:16px;max-width:44ch;text-align:center;opacity:0;transition:opacity .3s .15s}
 .zoom.in figcaption{opacity:1}
-.zoom .zx{position:absolute;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:24px;line-height:1;cursor:pointer}
-.zoom .zx{display:grid;place-items:center;padding:0;transition:background-color .2s,rotate .35s var(--ease),scale .15s ease-out}.zx svg{width:20px;height:20px}.zx:hover{rotate:90deg}.zx:active{scale:.84}
+.zoom .zx{position:absolute;top:18px;right:18px;width:48px;height:48px;border:0;background:none;color:var(--ink);cursor:pointer}
+.zoom .zx{display:grid;place-items:center;padding:0;transition:color .2s ease,scale .12s ease-out}.zx svg{width:20px;height:20px}
+.zx path{stroke-dasharray:1;stroke-dashoffset:0}.zx:hover,.zx:focus-visible{color:#9db7ff}.zx:hover path,.zx:focus-visible path{animation:xwipe .5s cubic-bezier(.2,.8,.2,1) both}.zx:active{scale:.88}
+@keyframes xwipe{0%{stroke-dashoffset:0}45%{stroke-dashoffset:-1}46%{stroke-dashoffset:1}100%{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.zx path{animation:none!important}}
 @media (prefers-reduced-motion:reduce){.zx{transition:none}}
 .zx:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .ver{cursor:zoom-in}
@@ -516,7 +531,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .ztap.on{opacity:1;transform:scale(1)}
 .ztap::after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:0 0 0 2px rgba(39,72,201,.6);opacity:0}
 .ztap.hit::after{animation:ring .6s ease-out}
-.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(61,99,255,.38)}
+.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(29,58,143,.5)}
 @keyframes ring{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
 .zhap{position:absolute;left:50%;top:14px;transform:translate(-50%,-8px);padding:6px 12px;border-radius:999px;background:var(--ink);color:#fff;font-size:13px;font-weight:600;opacity:0;transition:opacity .2s,transform .2s;white-space:nowrap}
 .zhap.on{opacity:1;transform:translate(-50%,0)}
@@ -556,8 +571,9 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .tg-ring{position:absolute;inset:-.2em;border-radius:999px;background:conic-gradient(from var(--tga,0deg),transparent 0 62%,rgba(39,72,201,.55) 78%,rgba(226,152,112,.75) 90%,transparent 100%);filter:blur(5px);animation:tgspin 5s linear infinite;opacity:.9}
 @property --tga{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes tgspin{to{--tga:360deg}}
-.tg-masc{position:absolute;right:4em;bottom:2.4em;width:4.75em;height:4.75em;animation:tgpeek 7s cubic-bezier(.2,.8,.2,1) infinite;transform-origin:50% 100%}
-@keyframes tgpeek{0%,12%{transform:translateY(4em)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-.25em) rotate(3deg)}82%,100%{transform:translateY(4em)}}
+.tg-hole{position:absolute;right:3.5em;bottom:1.875em;width:5.75em;height:6.5em;overflow:hidden;pointer-events:none}
+.tg-masc{position:absolute;left:.5em;bottom:.5em;width:4.75em;height:4.75em;animation:tgpeek 7s cubic-bezier(.2,.8,.2,1) infinite;transform-origin:50% 100%}
+@keyframes tgpeek{0%,12%{transform:translateY(5.6em)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-.25em) rotate(3deg)}82%,100%{transform:translateY(5.6em)}}
 .tg-line{position:relative;display:flex;align-items:center;gap:.6em;height:3.75em;padding:0 .4em;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 .14em var(--a-ink);color:var(--a-ink)}
 .tg-cam{flex:none;width:2.9em;height:2.9em;border-radius:50%;background:var(--a-soft);display:grid;place-items:center}
 .tg-cam svg,.tg-act svg{width:1.2em;height:1.2em}
@@ -625,7 +641,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
 /* a thin ring in deep blues runs round the pill on hover and press */
 @property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
-.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:2px;background:conic-gradient(from var(--ra),#0b1a5e,#1f3fbf,#4d7cff,#a9c2ff,#2f5bea,#0b1a5e);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
 .dock:hover::before,.dock:focus-within::before{opacity:.9;animation-play-state:running}
 .dock:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
 .dock{transition:scale .15s ease-out,box-shadow .35s ease}.dock:active{scale:.97}
@@ -634,12 +650,13 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 body{padding-bottom:88px}
 </style>
 <link rel="stylesheet" href="../../side.css">
+<link rel="stylesheet" href="../../toss.css">
 <link rel="stylesheet" href="../../mail.css">
 </head>
 <body>
 <aside class="reach" aria-label="Contacts">
   <div class="reach-me"><span class="reach-ava"><img src="../../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><b>julie s</b></div>
-  <ul><li><a href="mailto:yuliyasuxui@gmail.com" data-mail><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email</span></a></li><li><a href="https://t.me/deinade"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram</span></a></li><li><a href="https://wa.me/995599002336"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp</span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin</span></a></li><li><a href="https://github.com/julie566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github</span></a></li><li><a href="../../resume.pdf"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>resume</span></a></li></ul>
+  <ul><li><a href="mailto:yuliyasuxui@gmail.com" data-mail><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email</span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin</span></a></li><li><a href="../../resume.pdf" target="_blank" rel="noopener" data-cv="https://docs.google.com/document/d/1XQBUlzGaVJoLqaDPMNDi5YRLbVcBTO3PGSygXFEmrWY/edit?usp=sharing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>cv</span></a></li><li><a href="https://t.me/deinade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram</span></a></li><li><a href="https://wa.me/995599002336" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp</span></a></li><li><a href="https://github.com/julie566" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github</span></a></li></ul>
 </aside>
 
 
@@ -659,10 +676,11 @@ body{padding-bottom:88px}
 <header class="wide">
   <figure>
     <div class="plate pad" data-media>
+      <div class="toss" aria-hidden="true" data-min="560"><span class="tc r" style="--bg:#1f2023;--fg:#fff;--bd:rgba(243,236,220,.5)">save</span><span class="tc r" style="--bg:#1f2023;--fg:#fff;--bd:rgba(243,236,220,.5)">stop</span><span class="tc" style="--bg:#1f2023;--fg:#fff;--bd:rgba(243,236,220,.5)">✓ as usual</span><span class="tc" style="--bg:#f1f0ec;--fg:#1f2023;--bd:#1f2023">good</span><span class="tc r" style="--bg:#1f2023;--fg:#fff;--bd:rgba(243,236,220,.5)">✓ 2 weeks</span><span class="tc r sm" style="--bg:#f1f0ec;--fg:#1f2023">few days so far</span></div>
       <div class="tg" aria-hidden="true">
         <div class="tg-card"><p class="tg-k">saved</p><p class="tg-t">numb fingers, strong</p><p class="tg-s">today, after a hot shower</p></div>
         <div class="tg-wrap">
-          <svg class="tg-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg>
+          <span class="tg-hole"><svg class="tg-masc" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg></span>
           <div class="tg-ring"></div>
           <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">say or type</span><span class="tg-rec">recording</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b><b class="st">stop</b></span></div>
         </div>
@@ -685,7 +703,7 @@ body{padding-bottom:88px}
       <div><dt>role</dt><dd>everything: research, design, prototype in code</dd></div>
       <div><dt>when</dt><dd>September to December 2026</dd></div>
       <div><dt>product</dt><dd>a companion app, not a medical one</dd></div>
-      <div><dt>status</dt><dd><a class="ulink" href="https://tihoapp.github.io/tiho/">web prototype</a>, in testing</dd></div>
+      <div><dt>status</dt><dd><a class="ulink" href="https://tihoapp.github.io/tiho/" target="_blank" rel="noopener">web prototype</a>, in testing</dd></div>
     </dl>
   </div>
 
@@ -723,9 +741,9 @@ body{padding-bottom:88px}
         <p class="kn">I read</p>
         <h2>the idea is not only mine, and it is not proven</h2>
         <ul class="src">
-          <li><a class="ulink" href="https://www.nngroup.com/articles/generative-ui/">Nielsen Norman Group</a> describes the shift: the designer stops drawing every screen and starts setting goals and limits for the system. That matched my plan: a fixed frame, and an answer area built from a small set of ready parts.</li>
-          <li><a class="ulink" href="https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/">Google Research</a> tested it in 2025. People clearly preferred generated interfaces to a plain text answer. Screens made by human experts still scored highest.</li>
-          <li>And one old rule pulled the other way. <a class="ulink" href="https://www.nngroup.com/articles/ten-usability-heuristics/">Recognition is easier than recall</a>. An empty line asks you to recall. I noted it and moved on. That was a mistake.</li>
+          <li><a class="ulink" href="https://www.nngroup.com/articles/generative-ui/" target="_blank" rel="noopener">Nielsen Norman Group</a> describes the shift: the designer stops drawing every screen and starts setting goals and limits for the system. That matched my plan: a fixed frame, and an answer area built from a small set of ready parts.</li>
+          <li><a class="ulink" href="https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/" target="_blank" rel="noopener">Google Research</a> tested it in 2025. People clearly preferred generated interfaces to a plain text answer. Screens made by human experts still scored highest.</li>
+          <li>And one old rule pulled the other way. <a class="ulink" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Recognition is easier than recall</a>. An empty line asks you to recall. I noted it and moved on. That was a mistake.</li>
         </ul>
       </article>
 
@@ -844,8 +862,8 @@ body{padding-bottom:88px}
       <svg class="try-masc" viewBox="0 0 120 120" width="92" height="92" aria-hidden="true"><defs><radialGradient id="mb2" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><ellipse cx="60" cy="108" rx="34" ry="6" fill="#0b1f4b" opacity=".10"/><g class="try-b"><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb2)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></g></svg>
       <div class="try-t">
         <h3>wanna give it a try?</h3>
-        <p>Point your phone camera at the code, or <a class="ulink" href="https://tihoapp.github.io/tiho/">open the web version</a>. It has sample data, so you can look around without logging anything.</p>
-        <p class="try-src"><a class="ulink" href="https://github.com/tihoapp/tiho">source on GitHub</a></p>
+        <p>Point your phone camera at the code, or <a class="ulink" href="https://tihoapp.github.io/tiho/" target="_blank" rel="noopener">open the web version</a>. It has sample data, so you can look around without logging anything.</p>
+        <p class="try-src"><a class="ulink" href="https://github.com/tihoapp/tiho" target="_blank" rel="noopener">source on GitHub</a></p>
       </div>
       <span class="try-qrw"><img class="try-qr" src="img/qr.png" width="480" height="480" alt="QR code that opens the Tiho web version: tihoapp.github.io/tiho" loading="lazy"></span>
     </div>
@@ -862,7 +880,6 @@ body{padding-bottom:88px}
   <footer class="wrap next">
     <span>julie s, AI-native product designer</span>
     <nav aria-label="Footer">
-      <button class="ulink" type="button" data-copy="yuliyasuxui@gmail.com" aria-live="polite">copy email</button>
       <a class="ulink" href="#h1">back to top</a>
     </nav>
   </footer>
@@ -978,7 +995,7 @@ body{padding-bottom:88px}
     function play(){clearInterval(t);if(reduce)return;t=setInterval(function(){show((n+1)%vs.length);},1900);}
     function zoom(v,i){
       var img=v.querySelector('img'),r=img.getBoundingClientRect(),fr=JSON.parse(v.dataset.frames||'[]'),o=document.createElement('div'),timers=[];o.className='zoom';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','Version, large view');
-      var h='<button class="zx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button><figure><div class="zph">';
+      var h='<button class="zx" type="button" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path pathLength="1" d="M6 6l12 12M18 6 6 18"/></svg></button><figure><div class="zph">';
       fr.forEach(function(f,k){h+='<img'+(k?'':' class="on"')+' src="'+f[0]+'" alt="'+(k?'':img.alt.replace(/"/g,'&quot;'))+'">';});
       h+='<span class="ztap"></span><span class="zhap">haptic pulse</span></div><figcaption>'+v.dataset.cap+'</figcaption></figure>';
       o.innerHTML=h;document.body.appendChild(o);var big=o.querySelector('.zph'),x=o.querySelector('.zx'),ims=all('img',big),tap=o.querySelector('.ztap'),hap=o.querySelector('.zhap');
@@ -1039,13 +1056,8 @@ body{padding-bottom:88px}
   }
 })();
 </script>
-<nav class="dock" aria-label="Main"><a href="../../">work</a><a class="on" href="#" aria-current="page" title="back to the top">tiho</a><a href="../../about.html">about</a></nav>
-<script>
-// footer: copy the email, say so for a moment
-document.querySelectorAll('[data-copy]').forEach(function(b){var t=b.textContent,m='mailto:'+b.dataset.copy;
-  b.addEventListener('click',function(){if(!navigator.clipboard){location.href=m;return;}
-    navigator.clipboard.writeText(b.dataset.copy).then(function(){b.textContent='copied';setTimeout(function(){b.textContent=t;},1600);},function(){location.href=m;});});});
-</script>
+<nav class="dock" aria-label="Main"><a href="../../">works</a><a class="on" href="#" aria-current="page" title="back to the top">tiho</a><a href="../../about.html">about</a></nav>
+<script src="../../toss.js"></script>
 <script src="../../side.js"></script>
 <script src="../../mail.js"></script>
 </body>

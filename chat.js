@@ -64,6 +64,14 @@
     + '<div class="ask-foot"><span>AI can be wrong</span><span class="ask-mini">' + ways('ask-m') + '</span></div>';
   document.body.appendChild(box); document.body.appendChild(btn);
 
+  // on home, on wide screens, the pill lines up with the right edge of "sidequests" (the page column has a max width, the window may be wider)
+  var sq = document.querySelector('[data-sq]'), wide = matchMedia('(min-width:761px)'), root = document.documentElement;
+  function place(){
+    var on = !!sq && wide.matches; root.classList.toggle('ask-al', on); if (!on) return;
+    root.style.setProperty('--ask-right', Math.max(8, Math.round(root.clientWidth - sq.getBoundingClientRect().right)) + 'px');
+  }
+  if (sq) { place(); addEventListener('resize', place); addEventListener('scroll', place, { passive: true }); if (document.fonts) document.fonts.ready.then(place); }
+
   var log = box.querySelector('.ask-log'), form = box.querySelector('form'), q = box.querySelector('input'), go = box.querySelector('.ask-go'), lb = btn.querySelector('.ask-lb');
   // the icon-only links in the footer still need names for screen readers
   box.querySelectorAll('.ask-m').forEach(function(a){ var s = a.querySelector('span'); a.setAttribute('aria-label', s.textContent); a.title = s.textContent; s.remove(); });

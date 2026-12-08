@@ -4,14 +4,14 @@
 // The spots sit over the screenshot (.grab, in % of the picture); data-state limits a spot to one step of the walkthrough.
 // The box physics is the one from the design system hero (dsDrop), without its drop-through loop and theme switch.
 // The hint: Julie's head pops up next to one piece and says a line that starts with "hey" (data-say, each case its own);
-// it goes after the first pull on that case (once per case per visit). window.tossHead lends the same head to the design system hero
+// it goes after the first pull and is back the next time the page opens. window.tossHead lends the same head to the design system hero
 (function(){
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(reduce)return;
-  // remembered per case: a pull on one case does not silence the head on the others
-  var KEY='tossed:'+location.pathname.replace(/index\.html$/,''),tossed=false;try{tossed=sessionStorage.getItem(KEY)==='1';}catch(e){}
+  // remembered only while the page is open: after the first pull the head keeps quiet, and it is back the next time the page opens
+  var tossed=false;
   var heads=[];
-  function pulled(){if(tossed)return;tossed=true;try{sessionStorage.setItem(KEY,'1');}catch(e){}heads.forEach(function(f){f(false);});}
+  function pulled(){if(tossed)return;tossed=true;heads.forEach(function(f){f(false);});}
 
   // the head: the portrait from the contacts pops up in a bubble that points at a piece; the plate gets .call once (pieces glow).
   // pick() gives the piece to point at, or null: then the bubble sits at the top centre of the plate. It hides after 7s

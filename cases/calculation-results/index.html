@@ -282,7 +282,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 @media (prefers-reduced-motion:reduce){.arw svg{transition:none}}
 
 .phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 4px 22px;scrollbar-width:thin}
-.phone{flex:0 0 auto;width:clamp(210px,58vw,250px);min-width:0;scroll-snap-align:start;display:grid;gap:12px;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
+.phone{flex:0 0 auto;width:clamp(210px,58vw,250px);min-width:0;scroll-snap-align:start;display:grid;gap:12px;align-content:start;transition:opacity .6s var(--ease),transform .6s var(--ease);transition-delay:var(--d,0ms)}
 .js .phone.pending{opacity:0;transform:translateY(28px)}
 .device{aspect-ratio:390/844;border-radius:34px;border:7px solid var(--ink);background:var(--tint);overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .device::-webkit-scrollbar{display:none}

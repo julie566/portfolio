@@ -1,6 +1,6 @@
 // Visit stats: GoatCounter, https://julieworks.goatcounter.com (no cookies, so no consent banner; it skips localhost).
 // It counts page views by itself. A few clicks are counted as events, by what they lead to:
-// email, cv (and which one: pdf or google doc), linkedin, telegram, whatsapp, github, opening the chat, a question asked in it.
+// email, cv (and which one: pdf or google doc), linkedin, telegram, whatsapp, github, opening the chat, a question asked in it, voice input started in it.
 // The text of a question is never sent.
 (function(){
   window.goatcounter = window.goatcounter || {};

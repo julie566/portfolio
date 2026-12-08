@@ -26,8 +26,13 @@
     tg: svg('<path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/>'),
     wa: svg('<path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/>'),
     doc: svg('<path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/>'),
-    down: svg('<path d="M12 4v11M6.5 9.5 12 15l5.5-5.5M5 20h14"/>')
+    down: svg('<path d="M12 4v11M6.5 9.5 12 15l5.5-5.5M5 20h14"/>'),
+    mic: svg('<rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/>'),
+    stop: svg('<rect x="7" y="7" width="10" height="10" rx="2.5"/>', 1)
   };
+  // voice: the browser's own speech recognition (Chrome, Safari, Edge). Where there is none, there is no microphone button
+  var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  var PH = SR ? 'go on, say or type' : 'go on, type anything';
   // everything sits next to this script: the portrait, the case pictures, the pdf, the case pages
   var me = document.currentScript && document.currentScript.src, base = window.askBase || (me ? me.replace(/chat\.js(\?.*)?$/, '') : '');
   // the chat's own portrait: Julie's head from the photo in the black suit (img/me_ai.jpg, cut from img/me_event.jpg)
@@ -60,8 +65,10 @@
     + '<button class="ask-x" type="button" aria-label="Close the chat">' + I.x + '</button></div>'
     + '<div class="ask-log" aria-live="polite"></div>'
     + '<form autocomplete="off"><label for="askq" class="ask-sr">Your question</label>'
-    + '<input id="askq" maxlength="' + MAX + '" placeholder="ask anything about my work"><button class="ask-go" type="submit" aria-label="Send" disabled>' + I.up + '</button></form>'
-    + '<div class="ask-foot"><span>AI can be wrong</span><span class="ask-mini">' + ways('ask-m') + '</span></div>';
+    + '<input id="askq" maxlength="' + MAX + '" placeholder="' + PH + '">'
+    + (SR ? '<button class="ask-mic" type="button" aria-label="Speak your question" aria-pressed="false"><span class="i-mic">' + I.mic + '</span><span class="i-stop">' + I.stop + '</span></button>' : '')
+    + '<button class="ask-go" type="submit" aria-label="Send" disabled>' + I.up + '</button></form>'
+    + '<div class="ask-foot"><span class="ask-note" role="status">AI can be wrong</span><span class="ask-mini">' + ways('ask-m') + '</span></div>';
   document.body.appendChild(box); document.body.appendChild(btn);
 
   // on home, on wide screens, the pill lines up with the right edge of "sidequests" (the page column has a max width, the window may be wider)
@@ -156,12 +163,42 @@
 
   function open(o){
     box.classList.toggle('open', o); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); lb.textContent = o ? 'close' : 'ask AI';
-    if (o) { hey(false); setTimeout(function(){ q.focus(); log.scrollTop = log.scrollHeight; }, 60); } else if (box.contains(document.activeElement)) btn.focus();
+    if (o) { hey(false); setTimeout(function(){ q.focus(); log.scrollTop = log.scrollHeight; }, 60); } else { hush(true); if (box.contains(document.activeElement)) btn.focus(); }
   }
   btn.addEventListener('click', function(){ open(!box.classList.contains('open')); });
   box.querySelector('.ask-x').addEventListener('click', function(){ open(false); });
   document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && box.classList.contains('open')) open(false); });
   q.addEventListener('input', function(){ go.disabled = busy || !q.value.trim(); });
+
+  // voice, as in tiho ("say or type"): the microphone turns into stop, the words land in the line as they are heard,
+  // and after the stop (or a pause) the text stays there to fix and send. Nothing is sent by itself
+  var mic = box.querySelector('.ask-mic'), note = box.querySelector('.ask-note'), rec = null, noteT = 0;
+  function say(t){ clearTimeout(noteT); note.textContent = t; noteT = setTimeout(function(){ note.textContent = 'AI can be wrong'; }, 5000); }
+  function heard(on){
+    form.classList.toggle('rec', on); mic.setAttribute('aria-pressed', on ? 'true' : 'false');
+    mic.setAttribute('aria-label', on ? 'Stop listening' : 'Speak your question'); q.placeholder = on ? 'listening…' : PH;
+  }
+  // stop listening; with drop the words still on their way are thrown out (the question was sent, or the chat closed)
+  function hush(drop){ if (!rec) return; try { if (drop) { rec.onresult = null; rec.abort(); } else rec.stop(); } catch (e) {} }
+  if (mic) mic.addEventListener('click', function(){
+    if (rec) return hush();
+    var r, was = q.value.trim();
+    try { r = new SR(); } catch (e) { return say('voice input didn’t start'); }
+    r.lang = navigator.language || 'en-US'; r.interimResults = true; r.continuous = false;
+    r.onresult = function(e){
+      var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      q.value = ((was ? was + ' ' : '') + t.trim()).slice(0, MAX); go.disabled = busy || !q.value.trim();
+    };
+    r.onerror = function(e){
+      var c = e && e.error;
+      if (c === 'not-allowed' || c === 'service-not-allowed') say('the microphone is blocked in the browser');
+      else if (c === 'audio-capture') say('no microphone found');
+      else if (c === 'network') say('voice input needs a connection');
+    };
+    r.onend = function(){ if (rec === r) rec = null; heard(false); if (box.classList.contains('open')) q.focus(); };
+    try { r.start(); } catch (e) { return say('voice input didn’t start'); }
+    rec = r; heard(true); if (window.stat) stat('ask AI: voice');
+  });
 
   // on localhost without the API: a canned reply, streamed word by word, to check the look
   function fake(msgs, onText){
@@ -180,7 +217,7 @@
   var busy = false;
   async function ask(text){
     text = (text || '').trim().slice(0, MAX); if (!text || busy) return;
-    busy = true; go.disabled = true; q.value = '';
+    hush(true); busy = true; go.disabled = true; q.value = '';
     if (window.stat) stat('ask AI: question');
     var old = log.querySelector('.ask-next'); if (old) old.remove();
     bubble('me', text); history.push({ role: 'user', content: text }); talking();

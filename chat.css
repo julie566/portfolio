@@ -101,9 +101,11 @@
 .ask-next button:hover,.ask-next button:focus-visible{border-color:#9db7ff;color:#9db7ff;background:rgba(29,58,143,.3);outline:0}
 .ask-next button:active{scale:.96}
 
-/* the input: a pill with a round send button */
-.ask form{display:flex;align-items:center;gap:6px;margin:4px 12px 6px;padding:4px 4px 4px 0;border-radius:999px;background:#18191b;border:1px solid rgba(243,236,220,.14);transition:box-shadow .3s ease}
-.ask form:focus-within{box-shadow:0 0 0 1.5px #1d3a8f,0 0 22px rgba(29,58,143,.45)}
+/* the input: a pill with a round send button. In focus it gets the ring of the other pills: 1.5px, flowing navy, over the border */
+.ask form{position:relative;display:flex;align-items:center;gap:6px;margin:4px 12px 6px;padding:4px 4px 4px 0;border-radius:999px;background:#18191b;border:1px solid rgba(243,236,220,.14);transition:box-shadow .3s ease}
+.ask form::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ara),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease;animation:askring 2.8s linear infinite paused;pointer-events:none}
+.ask form:focus-within::before,.ask form.rec::before{opacity:1;animation-play-state:running}
+.ask form:focus-within,.ask form.rec{box-shadow:0 0 26px rgba(29,58,143,.5)}
 .ask input{flex:1;min-width:0;font:inherit;font-size:16px;color:#f3ecdc;background:none;border:0;padding:0 14px;min-height:40px;outline:0}
 .ask input::placeholder{color:#96938c}
 .ask-go{flex:none;display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:50%;background:#f3ecdc;color:#18191b;cursor:pointer;transition:opacity .2s ease,scale .12s ease-out}
@@ -111,6 +113,17 @@
 .ask-go:disabled{opacity:.3;cursor:default}
 .ask-go:not(:disabled):active{scale:.9}
 .ask-go:focus-visible{outline:2px solid #9db7ff;outline-offset:2px}
+/* the microphone: quiet next to the send button; while it listens it is a navy stop */
+.ask-mic{flex:none;display:grid;place-items:center;width:40px;height:40px;margin-right:-2px;border:0;border-radius:50%;background:none;color:#c9c5bc;cursor:pointer;transition:background-color .2s ease,color .2s ease,scale .12s ease-out}
+.ask-mic span{display:grid}
+.ask-mic svg{width:19px;height:19px}
+.ask-mic .i-stop{display:none}
+.ask-mic:hover{color:#f3ecdc;background:rgba(243,236,220,.08)}
+.ask-mic:active{scale:.9}
+.ask-mic:focus-visible{outline:2px solid #9db7ff;outline-offset:2px}
+.ask-mic[aria-pressed="true"]{background:#1d3a8f;color:#f3ecdc}
+.ask-mic[aria-pressed="true"] .i-mic{display:none}
+.ask-mic[aria-pressed="true"] .i-stop{display:grid}
 /* under the input: the AI can be wrong, and Julie's contacts as small icons */
 .ask-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:32px;padding:0 14px 8px 18px;color:#96938c;font-size:12px}
 .ask-mini{display:flex;gap:2px}
@@ -144,4 +157,4 @@
   .ask-btn,.ask,.ask-hey{right:max(40px,calc((100vw - 1600px) / 2 + 40px))}
   .ask-al .ask-btn,.ask-al .ask,.ask-al .ask-hey{right:var(--ask-right)}
 }
-@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}
+@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask form::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}

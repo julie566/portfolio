@@ -142,6 +142,10 @@ figcaption b{color:var(--ink);font-weight:500}
 .dragstack b:nth-child(2){transform:rotate(7deg) translate(10%,4%)}
 .dragstack em{position:absolute;right:-14%;top:-14%;min-width:38%;padding:0 8%;aspect-ratio:1;display:grid;place-items:center;border-radius:99px;background:#15803d;color:#fff;font:600 11px/1 Arimo,Helvetica,Arial,sans-serif;font-style:normal}
 @keyframes tap{0%{opacity:.45;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
+/* the hero window (side.css, .stage.zoom): the teacher step: its title and the four teacher cards whole. No stepper above, no button row below.
+   The screenshots here are 2440 by 1520, not 5 by 3, so the picture's own proportion is set here */
+#stage{--cx:0;--cy:17.24;--cw:55.7;--ar:1.807}
+#stage .shot{aspect-ratio:2440/1520;top:calc(var(--cy) * var(--ar) / (var(--cw) * 1.6053) * -100%)}
 .stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
 .stage-cap{transition:opacity .25s var(--ease)}
 .stage-cap.swap{opacity:0}
@@ -495,7 +499,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 @media (prefers-reduced-motion:reduce){.dock::before{animation:none}.dock:active{scale:none}}
 body{padding-bottom:88px}
 </style>
-<link rel="stylesheet" href="../../side.css">
+<link rel="stylesheet" href="../../side.css?v=2">
 <link rel="stylesheet" href="../../toss.css?v=5">
 <link rel="stylesheet" href="../../mail.css">
 </head>
@@ -524,18 +528,18 @@ body{padding-bottom:88px}
 <header class="wide">
   <figure>
     <div class="plate pad" data-media>
-      <div class="toss" aria-hidden="true"><span class="tc" style="--bg:#fff;--fg:#7a8299;font-weight:400" data-fs="0.5">← Groups</span><span class="tc" style="--bg:#fff;--fg:#13214d" data-fs="0.5">New group</span><span class="tc" style="--bg:#13214d;--fg:#fff">Mo</span><span class="tc" style="--bg:#13214d;--fg:#fff">We</span><span class="tc" style="--bg:#13214d;--fg:#fff">Fr</span><span class="tc" style="--bg:#fff;--fg:#13214d;--bd:#d7dbe3">Cancel</span><span class="tc" style="--bg:#13214d;--fg:#fff">Next: assign teacher →</span></div>
-      <div class="stage" id="stage">
-        <img class="on" data-state="a" src="img/s1.jpg" width="1220" height="760" alt="Creating a group, step 1 of 4: group name, language, level, days of the week, start time and duration.">
+      <div class="toss" aria-hidden="true"><span class="tc r" style="--bg:#eceef1;--fg:#3b4466" data-fs="0.34">MI</span><span class="tc r" style="--bg:#eceef1;--fg:#3b4466" data-fs="0.34">JD</span><span class="tc r" style="--bg:#eceef1;--fg:#3b4466" data-fs="0.34">CR</span><span class="tc r" style="--bg:#eceef1;--fg:#3b4466" data-fs="0.34">FA</span><span class="tc" style="--bg:#fff;--fg:#a67f0f;font-weight:500" data-fs="0.6"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 1.5 21h21L12 3zm-1 6.5h2v6h-2v-6zm0 7.5h2v2h-2v-2z"/></svg>Near capacity</span><span class="tc" style="--bg:#fff;--fg:#a67f0f;font-weight:500" data-fs="0.6">5 of 6 groups</span><span class="tc r" style="--bg:#13214d;--fg:#fff;padding:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></div>
+      <div class="stage zoom" id="stage">
+        <div class="shot">
+        <img class="on" data-state="a" src="img/s2a.jpg" width="1220" height="760" alt="Creating a group, the step where a teacher is assigned: four teacher cards. Each shows languages, levels and a bar with the current load, for example 2 of 6 groups. One card is amber and says near capacity. The first teacher gets selected.">
         <img data-state="b" src="img/s2.jpg" width="1220" height="760" alt="" aria-hidden="true">
-        <img data-state="c" src="img/s3.jpg" width="1220" height="760" alt="" aria-hidden="true">
-        <img data-state="d" src="img/s4.jpg" width="1220" height="760" alt="" aria-hidden="true">
-        <span class="grabs" aria-hidden="true"><span class="grab" data-tc="0" style="left:2.6%;top:2.4%;width:5.7%;height:2.6%"></span><span class="grab" data-tc="1" style="left:10.5%;top:2.4%;width:6.3%;height:2.6%"></span><span class="grab" data-tc="2" data-state="a" style="left:2.6%;top:62.3%;width:3.1%;height:4.4%"></span><span class="grab" data-tc="3" data-state="a" style="left:9.9%;top:62.3%;width:3.1%;height:4.4%"></span><span class="grab" data-tc="4" data-state="a" style="left:17.1%;top:62.3%;width:3.1%;height:4.4%"></span><span class="grab" data-tc="5" data-state="a" style="left:20.5%;top:81.8%;width:6.5%;height:5.1%"></span><span class="grab" data-tc="6" data-hint data-say="hey, steal the next button" data-state="a" style="left:28.1%;top:81.8%;width:15.2%;height:5.1%"></span></span>
+        <span class="grabs" aria-hidden="true"><span class="grab" data-tc="0" style="left:4.02%;top:32.24%;width:2.62%;height:4.21%;border-radius:50%"></span><span class="grab" data-tc="1" style="left:29.75%;top:32.24%;width:2.62%;height:4.21%;border-radius:50%"></span><span class="grab" data-tc="2" style="left:4.02%;top:48.42%;width:2.62%;height:4.21%;border-radius:50%"></span><span class="grab" data-tc="3" style="left:29.75%;top:48.42%;width:2.62%;height:4.21%;border-radius:50%"></span><span class="grab" data-tc="4" data-hint data-say="hey, that warning peels off" style="left:3.85%;top:59.4%;width:7.6%;height:2.5%"></span><span class="grab" data-tc="5" style="left:20.08%;top:54.74%;width:5.98%;height:2.24%"></span><span class="grab" data-tc="6" data-state="b" style="left:24.67%;top:31.71%;width:1.48%;height:2.37%;border-radius:50%"></span></span>
         <span class="cursor" id="cursor" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M4 2l15 9.6-6.7 1.3-3.2 6.5z" fill="#111827" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        </div>
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap" id="stageCap"><b>the tool.</b> a study group is created in four steps</span>
+      <span class="stage-cap" id="stageCap"><b>step 2: teacher.</b> every card shows how many groups the teacher already has</span>
       <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -794,10 +798,9 @@ body{padding-bottom:88px}
   player({stage:stage,cursor:$('cursor'),cap:$('stageCap'),toggle:$('stageToggle'),icon:$('stageIcon'),
     set:function(k){all('img',stage).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});},
     steps:[
-      {x:35.7,y:84.3,to:'b',hold:3000,cap:'<b>step 2: teacher.</b> every card shows how many groups the teacher already has'},
-      {x:45.9,y:69.9,to:'c',hold:3000,cap:'<b>step 3: students.</b> filtered by language and level. students without a group come first'},
-      {x:87.7,y:92.1,to:'d',hold:3200,cap:'<b>step 4: confirm.</b> one page to check. “Activate” tells the teacher'},
-      {x:6,y:3,to:'a',quiet:true,hold:2600,cap:'<b>step 1: the group.</b> language, level, days and time'}]});
+      {x:15,y:54.9,to:'a',quiet:true,hold:2800,cap:'<b>Carlos: 5 of 6.</b> the card warns before the choice, not after'},
+      {x:15,y:37,to:'b',hold:3000,cap:'<b>Maria: 2 of 6.</b> free enough. picked'},
+      {x:40,y:25,to:'a',quiet:true,hold:2400,cap:'<b>step 2: teacher.</b> every card shows how many groups the teacher already has'}]});
 
   function mk(k,steps){var st=$('st'+k);if(!st)return;player({stage:st,cursor:$('cur'+k),cap:$('cap'+k),toggle:$('tog'+k),icon:$('ico'+k),
     set:function(s){all('img',st).forEach(function(i){i.classList.toggle('on',i.dataset.state===s);});},steps:steps});}

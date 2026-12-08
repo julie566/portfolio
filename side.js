@@ -77,8 +77,11 @@
     if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*1.8&&Date.now()-st<700)go(dx<0?1:-1);else hint(0,0);
   },{passive:true});
 
-  // trackpad: a two-finger sideways swipe
-  var acc=0,quiet=0,locked=false;
+  // trackpad: a two-finger sideways swipe.
+  // Right after the page opens the swipe is deaf until the trackpad is still: the inertia of the swipe that opened this page
+  // (next case, or back from one) would otherwise go on and flip one more page
+  var acc=0,locked=true,quiet=setTimeout(function(){acc=0;locked=false;},300);
+  addEventListener('pageshow',function(e){if(!e.persisted)return;locked=true;clearTimeout(quiet);quiet=setTimeout(function(){acc=0;locked=false;},300);});
   addEventListener('wheel',function(e){
     if(e.ctrlKey||Math.abs(e.deltaX)<=Math.abs(e.deltaY)*1.5||busy(e.target))return;
     clearTimeout(quiet);quiet=setTimeout(function(){acc=0;locked=false;hint(0,0);},260);

@@ -466,7 +466,7 @@ body{padding-bottom:88px}
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap" id="stageCap"><b>version 2, live since 2026.</b> pick a price on any line and every total follows</span>
+      <span class="stage-cap" id="stageCap"><b>version 2, live since 2026</b></span>
       <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -794,10 +794,10 @@ body{padding-bottom:88px}
   // On phones the window holds the price columns only, so the walkthrough stays on the prices: the view switch is not in it
   var UP=3.06;
   var steps=[
-    {x:51.3,y:37.2,to:'b',cap:'<b>pick another price.</b> the line and the total update'},
-    {x:59.8,y:37.2,to:'a',cap:'<b>change it back</b> in one click'},
-    {x:60.2,y:19.4,to:'active',cam:UP,cap:'<b>short view.</b> one chosen price per line'},
-    {x:68.3,y:19.4,to:'a',cam:UP,back:true,cap:'<b>compare view.</b> three prices per line, the chosen one filled'}];
+    {x:51.3,y:37.2,to:'b',cap:'<b>pick another price</b>'},
+    {x:59.8,y:37.2,to:'a',cap:'<b>change it back</b>'},
+    {x:60.2,y:19.4,to:'active',cam:UP,cap:'<b>short view</b>'},
+    {x:68.3,y:19.4,to:'a',cam:UP,back:true,cap:'<b>compare view</b>'}];
   if(window.matchMedia&&matchMedia('(max-width:700px)').matches)steps=steps.slice(0,2);
   function look(cam){if(cam)stage.style.setProperty('--cy',cam);else stage.style.removeProperty('--cy');}
   var si2=0,stTimer=0,userPaused=false,inView=false,running=false;

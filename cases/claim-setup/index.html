@@ -540,7 +540,7 @@ body{padding-bottom:88px}
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap" id="stageCap"><b>redesign.</b> one long sheet became eight short steps</span>
+      <span class="stage-cap" id="stageCap"><b>redesign</b></span>
       <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -765,9 +765,9 @@ body{padding-bottom:88px}
   player({stage:stage,cursor:$('cursor'),cap:$('stageCap'),toggle:$('stageToggle'),icon:$('stageIcon'),
     set:function(k){all('img',stage).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});},
     steps:[
-      {x:47.5,y:40,to:'b',quiet:true,hold:2200,cap:'<b>step 1.</b> the three required fields are filled. “Next” wakes up'},
-      {x:47.5,y:64.4,to:'c',hold:3000,cap:'<b>step 3 of 8.</b> finished steps are ticked on the left; this one has two required fields left'},
-      {x:9,y:13.5,to:'a',quiet:true,hold:2600,cap:'<b>new claim.</b> four groups and all eight steps on the left. required fields are marked before anything is typed'}]});
+      {x:47.5,y:40,to:'b',quiet:true,hold:2200,cap:'<b>step 1</b>'},
+      {x:47.5,y:64.4,to:'c',hold:3000,cap:'<b>step 3 of 8</b>'},
+      {x:9,y:13.5,to:'a',quiet:true,hold:2600,cap:'<b>new claim</b>'}]});
 
   var rail=document.getElementById('rail'),links=all('a',rail),map={};
   links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});

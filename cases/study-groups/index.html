@@ -539,7 +539,7 @@ body{padding-bottom:88px}
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap" id="stageCap"><b>step 2: teacher.</b> every card shows how many groups the teacher already has</span>
+      <span class="stage-cap" id="stageCap"><b>step 2: teacher</b></span>
       <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -798,9 +798,9 @@ body{padding-bottom:88px}
   player({stage:stage,cursor:$('cursor'),cap:$('stageCap'),toggle:$('stageToggle'),icon:$('stageIcon'),
     set:function(k){all('img',stage).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});},
     steps:[
-      {x:15,y:54.9,to:'a',quiet:true,hold:2800,cap:'<b>Carlos: 5 of 6.</b> the card warns before the choice, not after'},
-      {x:15,y:37,to:'b',hold:3000,cap:'<b>Maria: 2 of 6.</b> free enough. picked'},
-      {x:40,y:25,to:'a',quiet:true,hold:2400,cap:'<b>step 2: teacher.</b> every card shows how many groups the teacher already has'}]});
+      {x:15,y:54.9,to:'a',quiet:true,hold:2800,cap:'<b>Carlos: 5 of 6</b>'},
+      {x:15,y:37,to:'b',hold:3000,cap:'<b>Maria: 2 of 6</b>'},
+      {x:40,y:25,to:'a',quiet:true,hold:2400,cap:'<b>step 2: teacher</b>'}]});
 
   function mk(k,steps){var st=$('st'+k);if(!st)return;player({stage:st,cursor:$('cur'+k),cap:$('cap'+k),toggle:$('tog'+k),icon:$('ico'+k),
     set:function(s){all('img',st).forEach(function(i){i.classList.toggle('on',i.dataset.state===s);});},steps:steps});}

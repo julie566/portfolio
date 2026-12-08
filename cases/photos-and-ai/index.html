@@ -503,7 +503,7 @@ body{padding-bottom:88px}
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap" id="stageCap"><b>redesign, 2026.</b> a photo is linked to a car part in two clicks</span>
+      <span class="stage-cap" id="stageCap"><b>redesign, 2026</b></span>
       <button class="icon-btn" id="stageToggle" type="button" aria-label="Pause the walkthrough" hidden>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="stageIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -802,10 +802,10 @@ body{padding-bottom:88px}
   player({stage:stage,cursor:$('cursor'),cap:$('stageCap'),toggle:$('stageToggle'),icon:$('stageIcon'),
     set:function(k){all('img',stage).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});},
     steps:[
-      {x:68.7,y:76.5,to:'b',cap:'<b>link.</b> the picker opens with the AI’s guess on top'},
-      {x:37.8,y:36.1,to:'b2',cap:'<b>pick the guess</b> or any other part'},
-      {x:61.7,y:73.6,to:'c',cap:'<b>link.</b> the photo takes the part and its colour. the “not sure” mark is gone'},
-      {x:67.5,y:67.4,to:'a',cap:'<b>unlink</b> returns the photo to “not linked”. the AI’s guess stays'}]});
+      {x:68.7,y:76.5,to:'b',cap:'<b>link</b>'},
+      {x:37.8,y:36.1,to:'b2',cap:'<b>pick the guess</b>'},
+      {x:61.7,y:73.6,to:'c',cap:'<b>link</b>'},
+      {x:67.5,y:67.4,to:'a',cap:'<b>unlink</b>'}]});
   var sA=$('stageA');
   player({stage:sA,cursor:$('curA'),cap:$('capA'),toggle:$('togA'),icon:$('icoA'),
     set:function(k){sA.setAttribute('data-state',k);all('img',sA).forEach(function(i){i.classList.toggle('on',i.dataset.state===k);});},

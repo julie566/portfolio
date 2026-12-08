@@ -318,29 +318,37 @@ body{padding-bottom:88px}
     {k:[{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(7deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],o:{duration:540,easing:'ease-in-out'}},
     {k:[{transform:'rotate(0) scale(1)'},{transform:'rotate(180deg) scale(.86)'},{transform:'rotate(360deg) scale(1)'}],o:{duration:720,easing:'cubic-bezier(.4,0,.2,1)'}}];
   // collect photos: a real button that shows up once a photo has been thrown out of its pile. With a mouse it
-  // rides next to the cursor and stops when the cursor comes close, so it can be pressed; on a touch screen
-  // it waits above the pill at the bottom. A press sends every photo home, then the button goes away
-  var collector=(function(){var b=document.createElement('button'),on=false,hide=false,mx=0,my=0,bx=-200,by=-200,raf=0,piles=[],
-      fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-    b.type='button';b.className='collect'+(fine?' follow':'');b.innerHTML='<span>collect photos</span>';
+  // rides next to the cursor and stops when the cursor comes close, so it can be pressed; after a touch
+  // it waits above the pill at the bottom. A press sends every photo home, then the button goes away.
+  // Which of the two is decided by the last pointer, not once at load: some phones and touch laptops report a mouse
+  var collector=(function(){var b=document.createElement('button'),on=false,hide=false,follow=false,mx=0,my=0,bx=-200,by=-200,raf=0,piles=[],
+      fine=matchMedia('(hover:hover) and (pointer:fine)');
+    b.type='button';b.className='collect';b.innerHTML='<span>collect photos</span>';
     document.body.appendChild(b);
     function moved(){return piles.some(function(p){return p.moved();});}
     function vis(){b.classList.toggle('on',on&&!hide);}
-    function show(){var was=on;on=moved();if(on&&!was&&fine){bx=mx;by=my;place();}vis();}
+    function mode(f){if(f===follow)return;follow=f;b.classList.toggle('follow',f);
+      if(f){bx=mx;by=my;place();}else{cancelAnimationFrame(raf);raf=0;hide=false;b.style.transform='';vis();}}
+    function show(){var was=on;on=moved();if(on&&!was&&follow){bx=mx;by=my;place();}vis();}
     // the button goes away after a press, so it must not keep the focus: otherwise the next key press
     // shows its keyboard ring (the light outline) the next time it appears. A mouse press just lets go;
     // from the keyboard the focus moves to the first photo, so it is not lost
     b.addEventListener('click',function(e){piles.forEach(function(p){p.home();});on=false;vis();
       var c=document.querySelector('.pcard');if(e.detail||!c)b.blur();else c.focus({preventScroll:true});});
-    function place(){b.style.transform='translate('+(bx+16).toFixed(1)+'px,'+(by+20).toFixed(1)+'px)';}
+    // next to the cursor, and always whole inside the window
+    function place(){var x=Math.max(8,Math.min(bx+16,document.documentElement.clientWidth-b.offsetWidth-8)),y=Math.max(8,Math.min(by+20,innerHeight-b.offsetHeight-8));
+      b.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px)';}
     // close to the button: it stops and waits for the press
     function near(){var r=b.getBoundingClientRect();return mx>r.left-28&&mx<r.right+28&&my>r.top-28&&my<r.bottom+28;}
     function tick(){raf=0;if(near())return;bx+=(mx-bx)*.2;by+=(my-by)*.2;place();if(Math.abs(mx-bx)+Math.abs(my-by)>.5)raf=requestAnimationFrame(tick);}
-    if(fine){
-      addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;
-        // out of the way while a photo is in hand
-        hide=!!document.querySelector('.pcard.lift');vis();if(on&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
-    }
+    addEventListener('pointermove',function(e){if(e.pointerType!=='mouse'||!fine.matches)return;mx=e.clientX;my=e.clientY;mode(true);
+      // out of the way while a photo is in hand
+      hide=!!document.querySelector('.pcard.lift');vis();if(on&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
+    addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||!fine.matches)mode(false);},{passive:true,capture:true});
+    // the window got narrow or turned into a touch screen: back above the pill; a resize keeps a following button inside
+    var drop=function(){if(!fine.matches)mode(false);else if(follow)place();};
+    if(fine.addEventListener)fine.addEventListener('change',drop);else if(fine.addListener)fine.addListener(drop);
+    addEventListener('resize',drop);
     return {piles:piles,show:show};})();
   // a photo under the contacts column: a dark pill fades in behind the icons (side.css .reach.over)
   var shade=(function(){var reach=document.querySelector('.reach'),raf=0,cards=document.getElementsByClassName('pcard');
@@ -383,7 +391,7 @@ body{padding-bottom:88px}
       var tr=TRICKS[s.trick++%TRICKS.length];if(s.inn.animate)s.inn.animate(tr.k,tr.o);
       s.el.classList.add('free');s.r=rnd(-13,13);put(s);}
     S.forEach(function(s){var el=s.el;
-      el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();
+      el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();s.skip=false;
         cancelAnimationFrame(s.raf);try{el.setPointerCapture(e.pointerId);}catch(x){}
         el.classList.remove('free');el.classList.add('lift');el.style.zIndex=++Z;pile.style.zIndex=++PZ;
         var pr=pile.getBoundingClientRect();s.vx=s.vy=0;s.docH=document.documentElement.scrollHeight;

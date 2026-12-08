@@ -6,6 +6,11 @@ html{overscroll-behavior-x:none}
 /* contacts: always on the right, a mirror of the section list on the left.
    The portrait on top (no name next to it), then only icons; a link's name slides out to the left on hover, focus or tap */
 .reach{position:fixed;top:0;right:max(16px,calc((100vw - min(1040px,100vw - 440px)) / 2 - 196px));padding:calc(min(200px,24vh) - 10px) 0 24px;z-index:50;display:flex;flex-direction:column;align-items:flex-end;font:15px/1 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;color:#96938c}
+/* wide screens: the icons float with no backing. When a thrown photo (about) slides under them, a dark pill fades in behind them (.over, set by about.html), the same pill as on narrower screens, so the icons stay readable and easy to hit */
+@media (min-width:1200px){
+  .reach::before{content:"";position:absolute;z-index:-1;top:calc(min(200px,24vh) - 10px - 6px);bottom:18px;left:-6px;right:-6px;border-radius:999px;background:rgba(34,35,38,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;transition:opacity .25s ease;pointer-events:none}
+  .reach.over::before{opacity:1}
+}
 .reach-me{display:flex;align-items:center;gap:10px;margin:0 2px 12px 0;color:#f1ede4}
 /* only the portrait: the name stays for screen readers, never on screen */
 .reach-me b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -55,7 +60,7 @@ html{overscroll-behavior-x:none}
 .swipe-hint svg{width:18px;height:18px;transform:scaleX(-1)}
 .swipe-hint.r{left:auto;right:12px;flex-direction:row-reverse;padding:10px 12px 10px 16px;transform:translate(calc(40px - var(--p) * 40px),-50%)}
 .swipe-hint.r svg{transform:none}
-@media (prefers-reduced-motion:reduce){.reach,.reach ul,.reach.open ul,.reach li>a,.reach li>a span{transition:none}.swipe-hint{transform:translateY(-50%)}.swipe-hint.r{transform:translateY(-50%)}}
+@media (prefers-reduced-motion:reduce){.reach::before,.reach,.reach ul,.reach.open ul,.reach li>a,.reach li>a span{transition:none}.swipe-hint{transform:translateY(-50%)}.swipe-hint.r{transform:translateY(-50%)}}
 
 /* case heroes on laptop screens: the picture inside the plate shrinks with the screen height,
    so the first line of the case title always clears the work/about pill on the first screen.

@@ -139,8 +139,9 @@
   .ask-hey::before{right:20px}
   .ask{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(640px,calc(100dvh - 70px));transform-origin:50% 100%}
 }
-/* home on wide screens: the pill, the chat and the hint keep the right edge of the page column, the same as "sidequests" (chat.js sets .ask-al and --ask-right) */
+/* wide screens: the pill, the chat and the hint keep the right edge of the home page column (max 1600px, 40px padding) on every page, so the pill stands in the same place on home, about and the cases. On home chat.js measures "sidequests" exactly (.ask-al, --ask-right) */
 @media (min-width:761px){
+  .ask-btn,.ask,.ask-hey{right:max(40px,calc((100vw - 1600px) / 2 + 40px))}
   .ask-al .ask-btn,.ask-al .ask,.ask-al .ask-hey{right:var(--ask-right)}
 }
 @media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}

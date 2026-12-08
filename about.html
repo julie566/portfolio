@@ -319,7 +319,11 @@ body{padding-bottom:88px}
     function moved(){return piles.some(function(p){return p.moved();});}
     function vis(){b.classList.toggle('on',on&&!hide);}
     function show(){var was=on;on=moved();if(on&&!was&&fine){bx=mx;by=my;place();}vis();}
-    b.addEventListener('click',function(){piles.forEach(function(p){p.home();});on=false;vis();});
+    // the button goes away after a press, so it must not keep the focus: otherwise the next key press
+    // shows its keyboard ring (the light outline) the next time it appears. A mouse press just lets go;
+    // from the keyboard the focus moves to the first photo, so it is not lost
+    b.addEventListener('click',function(e){piles.forEach(function(p){p.home();});on=false;vis();
+      var c=document.querySelector('.pcard');if(e.detail||!c)b.blur();else c.focus({preventScroll:true});});
     function place(){b.style.transform='translate('+(bx+16).toFixed(1)+'px,'+(by+20).toFixed(1)+'px)';}
     // close to the button: it stops and waits for the press
     function near(){var r=b.getBoundingClientRect();return mx>r.left-28&&mx<r.right+28&&my>r.top-28&&my<r.bottom+28;}
@@ -330,6 +334,14 @@ body{padding-bottom:88px}
         hide=!!document.querySelector('.pcard.lift');vis();if(on&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
     }
     return {piles:piles,show:show};})();
+  // a photo under the contacts column: a dark pill fades in behind the icons (side.css .reach.over)
+  var shade=(function(){var reach=document.querySelector('.reach'),raf=0,cards=document.getElementsByClassName('pcard');
+    function check(){raf=0;if(!reach)return;var r=reach.getBoundingClientRect(),hit=false;
+      for(var i=0;i<cards.length&&!hit;i++){var b=cards[i].getBoundingClientRect();hit=b.right>r.left-6&&b.left<r.right+6&&b.bottom>r.top+150&&b.top<r.bottom-18;}
+      reach.classList.toggle('over',hit);}
+    addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(check);},{passive:true});
+    addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(check);});
+    return function(){if(!raf)raf=requestAnimationFrame(check);};})();
   document.querySelectorAll('.pile').forEach(function(pile){
     var S=[].slice.call(pile.querySelectorAll('.pcard')).map(function(el){
       var cap=el.querySelector('.cap'),img=el.querySelector('img');
@@ -337,7 +349,7 @@ body{padding-bottom:88px}
       return {el:el,inn:el.querySelector('.pc-in'),x:0,y:0,r:0,tilt:0,vx:0,vy:0,fx:.5,fy:.5,moved:false,trick:Math.floor(Math.random()*3),raf:0,d:null,skip:false};});
     // a random order on top of each other
     S.slice().sort(function(){return Math.random()-.5;}).forEach(function(s){s.el.style.zIndex=++Z;});
-    function put(s){s.el.style.transform='translate('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px) rotate('+(s.r+s.tilt).toFixed(2)+'deg)';}
+    function put(s){s.el.style.transform='translate('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px) rotate('+(s.r+s.tilt).toFixed(2)+'deg)';shade();}
     function spot(s){var W=pile.clientWidth,H=pile.clientHeight,w=s.el.offsetWidth,h=s.el.offsetHeight;
       s.x=Math.max(0,W-w)*s.fx;s.y=Math.max(0,H-h)*s.fy;}
     // a loose heap around the middle

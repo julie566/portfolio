@@ -173,32 +173,47 @@
   // voice, as in tiho ("say or type"): the microphone turns into stop, the words land in the line as they are heard,
   // and after the stop (or a pause) the text stays there to fix and send. Nothing is sent by itself
   var mic = box.querySelector('.ask-mic'), note = box.querySelector('.ask-note'), rec = null, noteT = 0;
-  function say(t){ clearTimeout(noteT); note.textContent = t; noteT = setTimeout(function(){ note.textContent = 'AI can be wrong'; }, 5000); }
+  var NOTE = 'AI can be wrong', coarse = matchMedia('(pointer:coarse)');
+  // a short line under the input: it stays for 5 s, then "AI can be wrong" is back
+  function say(t){ clearTimeout(noteT); note.textContent = t; noteT = setTimeout(function(){ noteT = 0; note.textContent = NOTE; }, 5000); }
   function heard(on){
-    form.classList.toggle('rec', on); mic.setAttribute('aria-pressed', on ? 'true' : 'false');
-    mic.setAttribute('aria-label', on ? 'Stop listening' : 'Speak your question'); q.placeholder = on ? 'listening…' : PH;
+    var lb = on ? 'Stop listening' : 'Speak your question';
+    form.classList.toggle('rec', on); mic.setAttribute('aria-pressed', on ? 'true' : 'false'); mic.setAttribute('aria-label', lb); mic.title = lb.toLowerCase();
+    q.placeholder = on ? 'listening…' : PH;
+    // while it listens the line under the input says so, even after the first words have replaced the placeholder
+    if (on) { clearTimeout(noteT); noteT = 0; note.textContent = 'listening, tap stop when you’re done'; } else if (!noteT) note.textContent = NOTE;
   }
   // stop listening; with drop the words still on their way are thrown out (the question was sent, or the chat closed)
-  function hush(drop){ if (!rec) return; try { if (drop) { rec.onresult = null; rec.abort(); } else rec.stop(); } catch (e) {} }
-  if (mic) mic.addEventListener('click', function(){
+  function hush(drop){ if (!rec) return; rec.mine = true; try { if (drop) { rec.onresult = null; rec.abort(); } else rec.stop(); } catch (e) {} }
+  if (mic) { mic.title = 'speak your question'; mic.addEventListener('click', function(){
     if (rec) return hush();
-    var r, was = q.value.trim();
+    var r, was = q.value.trim(), got = false, bad = false;
     try { r = new SR(); } catch (e) { return say('voice input didn’t start'); }
     r.lang = navigator.language || 'en-US'; r.interimResults = true; r.continuous = false;
     r.onresult = function(e){
       var t = ''; for (var i = 0; i < e.results.length; i++) t += e.results[i][0].transcript;
+      if (t.trim()) got = true;
       q.value = ((was ? was + ' ' : '') + t.trim()).slice(0, MAX); go.disabled = busy || !q.value.trim();
     };
     r.onerror = function(e){
-      var c = e && e.error;
+      var c = e && e.error; bad = true;
       if (c === 'not-allowed' || c === 'service-not-allowed') say('the microphone is blocked in the browser');
       else if (c === 'audio-capture') say('no microphone found');
       else if (c === 'network') say('voice input needs a connection');
+      else if (c === 'no-speech') say('didn’t catch that, try again');
+      else bad = false;
     };
-    r.onend = function(){ if (rec === r) rec = null; heard(false); if (box.classList.contains('open')) q.focus(); };
+    r.onend = function(){
+      if (rec === r) rec = null;
+      // it ended by itself with no words and no error to show: say so instead of going quiet
+      if (!got && !bad && !r.mine) say('didn’t catch that, try again');
+      heard(false);
+      // on a phone the keyboard stays down: the words are in the line, the next tap is "send"
+      if (box.classList.contains('open') && !coarse.matches) q.focus();
+    };
     try { r.start(); } catch (e) { return say('voice input didn’t start'); }
-    rec = r; heard(true); if (window.stat) stat('ask AI: voice');
-  });
+    rec = r; heard(true); if (coarse.matches) q.blur(); if (window.stat) stat('ask AI: voice');
+  }); }
 
   // on localhost without the API: a canned reply, streamed word by word, to check the look
   function fake(msgs, onText){

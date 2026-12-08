@@ -121,7 +121,8 @@
 .ask-mic:hover{color:#f3ecdc;background:rgba(243,236,220,.08)}
 .ask-mic:active{scale:.9}
 .ask-mic:focus-visible{outline:2px solid #9db7ff;outline-offset:2px}
-.ask-mic[aria-pressed="true"]{background:#1d3a8f;color:#f3ecdc}
+.ask-mic[aria-pressed="true"]{background:#1d3a8f;color:#f3ecdc;animation:askpulse 1.8s ease-out infinite}
+@keyframes askpulse{0%{box-shadow:0 0 0 0 rgba(58,92,184,.6)}70%,100%{box-shadow:0 0 0 9px rgba(58,92,184,0)}}
 .ask-mic[aria-pressed="true"] .i-mic{display:none}
 .ask-mic[aria-pressed="true"] .i-stop{display:grid}
 /* under the input: the AI can be wrong, and Julie's contacts as small icons */
@@ -157,4 +158,4 @@
   .ask-btn,.ask,.ask-hey{right:max(40px,calc((100vw - 1600px) / 2 + 40px))}
   .ask-al .ask-btn,.ask-al .ask,.ask-al .ask-hey{right:var(--ask-right)}
 }
-@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask form::before,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}
+@media (prefers-reduced-motion:reduce){.ask,.ask.open,.ask-btn,.ask-hey,.ask-hey.on,.ask-ic i,.ask-ic b svg{transition:none}.ask-btn::before,.ask form::before,.ask-mic,.ask::before,.ask-msg,.ask-gen,.ask-bot a,.ask-q,.ask-next button,.ask-card::after,.ask-btn .ask-ic img{animation:none!important}.ask-msg.ask-wait{animation:none;color:#96938c;background:none}}

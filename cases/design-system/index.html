@@ -1112,7 +1112,11 @@ body{padding-bottom:88px}
         if(d.b.el===th&&Math.hypot(e.clientX-d.x0,e.clientY-d.y0)<6&&e.timeStamp-d.t0<400)theme(!dark);wake();};
       st.addEventListener('pointerup',up);st.addEventListener('pointercancel',up);
     }
-    return {play:function(){play(false);},still:function(){play(true);},stop:stop,
+    // the reset button: the pile on screen drops through the floor, and right after it a new one falls from the top,
+    // light first, dark pieces mixing in, then the whole theme turns dark (the same as the auto loop). With reduced motion it just starts over
+    function again(){clearTimeout(auto);clearTimeout(fall);if(dropping)return;
+      if(o.still||!on||!B.length||drag){play(false);return;}drop();}
+    return {play:function(){play(false);},still:function(){play(true);},stop:stop,again:again,
       pause:function(){cancelAnimationFrame(raf);raf=0;clearTimeout(auto);clearTimeout(fall);},
       view:function(v){inView=v;if(v)wake();else{cancelAnimationFrame(raf);raf=0;}},
       theme:function(){touched=true;clearTimeout(auto);theme(!dark);}};
@@ -1122,7 +1126,7 @@ body{padding-bottom:88px}
     var CL=cap.innerHTML,CD='<b>dark theme.</b> the same components. no second copy of any of them';
     var d=dsDrop(h,{drag:true,autoTheme:true,still:reduce,onTheme:function(x){cap.innerHTML=x?CD:CL;}});
     var ready=document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve();
-    ready.then(function(){again.hidden=false;again.addEventListener('click',function(){d.play();});
+    ready.then(function(){again.hidden=false;again.addEventListener('click',function(){d.again();});
       // the hint: Julie's head at the top of the plate while the pile falls (toss.js); it goes after the first grab
       var hd=window.tossHead&&tossHead(h.parentNode,'hey, try catching one'),ht=0;
       if(hd)h.addEventListener('pointerdown',function(){if(h.classList.contains('grabbing'))hd.pulled();});

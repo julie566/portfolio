@@ -72,4 +72,4 @@ html{overscroll-behavior-x:none}
 }
 
 /* a soft shade of the page colour under the work/about pill, so the text scrolling under it fades out instead of running into it */
-body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(96px + env(safe-area-inset-bottom));z-index:54;pointer-events:none;background:linear-gradient(to top,var(--paper,#18191b) 0,color-mix(in srgb,var(--paper,#18191b) 82%,transparent) 38%,transparent)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(106px + env(safe-area-inset-bottom));z-index:54;pointer-events:none;background:linear-gradient(to top,var(--paper,#18191b) 0,color-mix(in srgb,var(--paper,#18191b) 82%,transparent) 38%,transparent)}

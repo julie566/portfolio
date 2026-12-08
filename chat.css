@@ -2,7 +2,7 @@
    Same look as the bottom pill: dark glass, thin border, a navy ring on hover. While the chat is open the pill shows a cross */
 @property --ara{syntax:"<angle>";initial-value:0deg;inherits:false}
 @keyframes askring{to{--ara:360deg}}
-.ask-btn{position:fixed;right:24px;bottom:calc(var(--ask-bottom,14px) + env(safe-area-inset-bottom));z-index:57;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(243,236,220,.14);background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#f3ecdc;font:16px/1 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;cursor:pointer;transition:scale .15s ease-out,box-shadow .35s ease,opacity .2s ease}
+.ask-btn{position:fixed;right:24px;bottom:calc(var(--ask-bottom,24px) + env(safe-area-inset-bottom));z-index:57;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 18px 0 14px;border-radius:999px;border:1px solid rgba(243,236,220,.14);background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#f3ecdc;font:16px/1 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;cursor:pointer;transition:scale .15s ease-out,box-shadow .35s ease,opacity .2s ease}
 .ask-btn::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ara),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease;animation:askring 2.8s linear infinite paused;pointer-events:none}
 .ask-btn:hover::before,.ask-btn:focus-visible::before,.ask-btn[aria-expanded="true"]::before{opacity:1;animation-play-state:running}
 .ask-btn:hover,.ask-btn:focus-visible{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(29,58,143,.5);outline:0}
@@ -24,7 +24,7 @@
 .ask-btn[aria-expanded="true"] .ix{opacity:1;transform:none}
 
 /* the panel */
-.ask{position:fixed;right:24px;bottom:calc(var(--ask-bottom,14px) + 56px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;width:min(396px,calc(100vw - 48px));height:min(600px,calc(100dvh - 140px));border-radius:22px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 18px 44px rgba(0,0,0,.45);color:#f3ecdc;font:15px/1.45 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:100% 100%;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
+.ask{position:fixed;right:24px;bottom:calc(var(--ask-bottom,24px) + 56px + env(safe-area-inset-bottom));z-index:80;display:flex;flex-direction:column;width:min(396px,calc(100vw - 48px));height:min(600px,calc(100dvh - 150px));border-radius:22px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 18px 44px rgba(0,0,0,.45);color:#f3ecdc;font:15px/1.45 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(8px) scale(.98);transform-origin:100% 100%;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1),visibility 0s .25s}
 .ask.open{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .25s cubic-bezier(.2,.8,.2,1)}
 /* waiting for a question: the faint light of the other-case cards (sheen) sweeps across the empty chat every few seconds */
 .ask::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(169,194,255,.06) 44%,rgba(169,194,255,.11) 50%,rgba(169,194,255,.06) 56%,transparent 70%) 100% 0/250% 100% no-repeat;transition:opacity .4s ease}
@@ -122,7 +122,7 @@
 .ask-m.ok::after{content:"copied";position:absolute;bottom:100%;right:0;padding:4px 8px;border-radius:8px;background:#2c2d31;color:#f3ecdc;font-size:12px;white-space:nowrap}
 
 /* the hint: Julie's head pops up over the button once a visit (same look as the case hint in toss.css) */
-.ask-hey{position:fixed;right:24px;bottom:calc(var(--ask-bottom,14px) + 58px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 22px rgba(29,58,143,.45);color:#f3ecdc;font:600 14px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px) scale(.85);transform-origin:calc(100% - 30px) 100%;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s .45s}
+.ask-hey{position:fixed;right:24px;bottom:calc(var(--ask-bottom,24px) + 58px + env(safe-area-inset-bottom));z-index:58;display:flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;background:#222326;border:1px solid rgba(243,236,220,.14);box-shadow:0 10px 26px rgba(0,0,0,.45),0 0 22px rgba(29,58,143,.45);color:#f3ecdc;font:600 14px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;white-space:nowrap;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px) scale(.85);transform-origin:calc(100% - 30px) 100%;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1),visibility 0s .45s}
 .ask-hey.on{opacity:1;visibility:visible;transform:none;transition:opacity .25s ease,transform .45s cubic-bezier(.34,1.56,.64,1)}
 .ask-hey::before{content:"";position:absolute;right:30px;bottom:-6px;width:10px;height:10px;background:#222326;border-right:1px solid rgba(243,236,220,.14);border-bottom:1px solid rgba(243,236,220,.14);transform:rotate(45deg)}
 .ask-hey:hover{color:#9db7ff}
@@ -130,12 +130,12 @@
 
 /* phones: the pill is a round sparkle above the bottom pill, the chat is a sheet from the bottom */
 @media (max-width:760px){
-  .ask-btn{right:10px;bottom:calc(70px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center}
+  .ask-btn{right:10px;bottom:calc(80px + env(safe-area-inset-bottom));width:48px;height:48px;padding:0;justify-content:center}
   .ask-lb{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .ask-ic,.ask-ic>i>svg{width:20px;height:20px}
   .ask-btn:has(.is img){padding:0}
   .ask-ic:has(img),.ask-ic img{width:38px;height:38px}
-  .ask-hey{right:10px;bottom:calc(126px + env(safe-area-inset-bottom));transform-origin:calc(100% - 20px) 100%}
+  .ask-hey{right:10px;bottom:calc(136px + env(safe-area-inset-bottom));transform-origin:calc(100% - 20px) 100%}
   .ask-hey::before{right:20px}
   .ask{left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));width:auto;height:min(640px,calc(100dvh - 70px));transform-origin:50% 100%}
 }

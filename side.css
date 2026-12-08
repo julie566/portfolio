@@ -69,8 +69,18 @@ html{overscroll-behavior-x:none}
    The plate keeps its full width (and its edges); only the picture inside gets narrower */
 @media (min-width:1200px){
   header.wide .plate.pad>.stage{max-width:calc((100vh - 380px) * 1.66);margin-inline:auto}
+  header.wide .plate.pad>.stage.zoom{max-width:calc((100vh - 380px) * var(--ar))}
   header.wide .plate.pad>.dsdoc.drop{height:min(540px,46vw,calc(100vh - 380px));min-height:300px}
 }
 
 /* a soft shade of the page colour under the work/about pill, so the text scrolling under it fades out instead of running into it */
 body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:calc(106px + env(safe-area-inset-bottom));z-index:54;pointer-events:none;background:linear-gradient(to top,var(--paper,#18191b) 0,color-mix(in srgb,var(--paper,#18191b) 82%,transparent) 38%,transparent)}
+
+/* case hero as a close-up: the stage is a window on the screenshot, not the whole screen (no app sidebar in the frame).
+   On the stage: --cx,--cy the window's top left corner and --cw its width, in % of the picture; --ar the window's own proportion.
+   .shot is the whole picture behind the window. The cursor and the grab spots sit inside it, in % of the picture,
+   so the walkthrough steps and the pieces to pull keep the coordinates of the full screenshot.
+   A walkthrough may slide the window up or down (it changes --cy) */
+.stage.zoom{display:block;overflow:hidden;aspect-ratio:var(--ar)}
+.stage.zoom .shot{position:absolute;display:grid;aspect-ratio:5/3;width:calc(10000% / var(--cw));left:calc(var(--cx) / var(--cw) * -100%);top:calc(var(--cy) * 3 * var(--ar) / (var(--cw) * 5) * -100%);transition:top 1.1s cubic-bezier(.5,0,.15,1)}
+@media (prefers-reduced-motion:reduce){.stage.zoom .shot{transition:none}}

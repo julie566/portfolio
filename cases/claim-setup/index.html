@@ -142,6 +142,9 @@ figcaption b{color:var(--ink);font-weight:500}
 .dragstack b:nth-child(2){transform:rotate(7deg) translate(10%,4%)}
 .dragstack em{position:absolute;right:-14%;top:-14%;min-width:38%;padding:0 8%;aspect-ratio:1;display:grid;place-items:center;border-radius:99px;background:#15803d;color:#fff;font:600 11px/1 Arimo,Helvetica,Arial,sans-serif;font-style:normal}
 @keyframes tap{0%{opacity:.45;transform:scale(.2)}100%{opacity:0;transform:scale(1)}}
+/* the hero window (side.css, .stage.zoom): the list of the eight steps and the step itself, from the screen's own top left corner.
+   Nothing is cut in half: the window ends in the empty space to the right of the form and under it */
+#stage{--cx:0;--cy:0;--cw:66.4;--ar:1.577}
 .stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:38px}
 .stage-cap{transition:opacity .25s var(--ease)}
 .stage-cap.swap{opacity:0}
@@ -496,8 +499,8 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 @media (prefers-reduced-motion:reduce){.dock::before{animation:none}.dock:active{scale:none}}
 body{padding-bottom:88px}
 </style>
-<link rel="stylesheet" href="../../side.css">
-<link rel="stylesheet" href="../../toss.css?v=4">
+<link rel="stylesheet" href="../../side.css?v=2">
+<link rel="stylesheet" href="../../toss.css?v=5">
 <link rel="stylesheet" href="../../mail.css">
 </head>
 <body>
@@ -525,13 +528,15 @@ body{padding-bottom:88px}
 <header class="wide">
   <figure>
     <div class="plate pad" data-media>
-      <div class="toss" aria-hidden="true"><span class="tc" style="--bg:#fff;--fg:#1f2023">Step by step</span><span class="tc" style="--bg:#eceeeb;--fg:#5f6360">Quick</span><span class="tc" style="--bg:#f3f4f2;--fg:#5f6360" data-fs="0.5">Close<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span><span class="tc" style="--bg:#fff;--fg:#1f2023;--bd:#e3e5e2;justify-content:flex-start;padding:0 .9em;border-radius:10px" data-fs="0.3">Access: roles <span class="n">1</span><svg viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tc" style="--bg:#fff;--fg:#1f2023;--bd:#e3e5e2;justify-content:flex-start;padding:0 .9em;border-radius:10px" data-fs="0.3">Access: partners <span class="n">0</span><svg viewBox="0 0 24 24" aria-hidden="true" style="margin-left:auto"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="tc" style="--bg:#f3f4f2;--fg:#c0392b" data-fs="0.5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Reset all</span></div>
-      <div class="stage" id="stage">
+      <div class="toss" aria-hidden="true"><span class="tc" style="--bg:#fff;--fg:#1f2023">Step by step</span><span class="tc" style="--bg:#eceeeb;--fg:#5f6360">Quick</span><span class="tc" style="--bg:#157f3d;--fg:#fff;border-radius:9px" data-fs="0.36">Next</span><span class="tc" style="--bg:#fff;--fg:#1f2023;--bd:#e3e5e2;border-radius:9px" data-fs="0.36">Back</span><span class="tc" style="--bg:#fff2d8;--fg:#775c17" data-fs="0.55">3 required left</span><span class="tc" style="--bg:#eaf7ee;--fg:#205e39" data-fs="0.55">All filled</span><span class="tc" style="--bg:#fff2d8;--fg:#775c17" data-fs="0.55">2 required left</span></div>
+      <div class="stage zoom" id="stage">
+        <div class="shot">
         <img class="on" data-state="a" src="img/cw1.jpg" width="2400" height="1440" alt="Creating a claim step by step. On the left, four numbered groups with all eight steps. In the middle, step 1 with four fields; three are required and marked amber, and Next is not active yet.">
         <img data-state="b" src="img/cw2.jpg" width="2400" height="1440" alt="" aria-hidden="true">
         <img data-state="c" src="img/cw3.jpg" width="2400" height="1440" alt="" aria-hidden="true">
-        <span class="grabs" aria-hidden="true"><span class="grab" data-tc="0" data-hint data-say="hey, these tabs aren’t glued lol" style="left:31.4%;top:10.5%;width:7.5%;height:3.6%"></span><span class="grab" data-tc="1" style="left:39.1%;top:10.5%;width:4.3%;height:3.6%"></span><span class="grab" data-tc="2" style="left:94.5%;top:2.3%;width:3.9%;height:2.4%"></span><span class="grab" data-tc="3" style="left:79.1%;top:8.0%;width:19.4%;height:5.5%"></span><span class="grab" data-tc="4" style="left:79.1%;top:14.8%;width:19.4%;height:5.5%"></span><span class="grab" data-tc="5" style="left:1.4%;top:94.5%;width:5.8%;height:2.6%"></span></span>
+        <span class="grabs" aria-hidden="true"><span class="grab" data-tc="0" data-hint data-say="hey, these tabs aren’t glued lol" style="left:31.4%;top:10.5%;width:7.5%;height:3.6%"></span><span class="grab" data-tc="1" style="left:39.1%;top:10.5%;width:4.3%;height:3.6%"></span><span class="grab" data-tc="2" data-state="b" style="left:31.29%;top:62.01%;width:32.42%;height:4.72%"></span><span class="grab" data-tc="3" data-state="c" style="left:31.33%;top:62.22%;width:15.9%;height:4.72%"></span><span class="grab" data-tc="4" data-state="a" style="left:31.29%;top:25.6%;width:5.92%;height:2.25%"></span><span class="grab" data-tc="5" data-state="b" style="left:31.29%;top:25.6%;width:3.92%;height:2.25%"></span><span class="grab" data-tc="6" data-state="c" style="left:31.29%;top:25.6%;width:5.92%;height:2.25%"></span></span>
         <span class="cursor" id="cursor" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><path d="M4 2l15 9.6-6.7 1.3-3.2 6.5z" fill="#111827" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg></span>
+        </div>
       </div>
     </div>
     <figcaption class="stage-bar">
@@ -778,7 +783,7 @@ body{padding-bottom:88px}
 })();
 </script>
 <nav class="dock" aria-label="Main"><a href="../../">works</a><a class="on" href="#" aria-current="page" title="back to the top">claim setup</a><a href="../../about/">about</a></nav>
-<script src="../../toss.js?v=4"></script>
+<script src="../../toss.js?v=5"></script>
 <script src="../../side.js"></script>
 <script src="../../mail.js"></script>
 <link rel="stylesheet" href="../../chat.css">

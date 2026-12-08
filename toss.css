@@ -5,7 +5,10 @@
 .grab{position:absolute;z-index:4;border-radius:7px;cursor:grab;touch-action:none;transition:box-shadow .25s ease}
 .grab::before{content:"";position:absolute;inset:-6px}
 .grab:hover{box-shadow:0 0 0 2px rgba(157,183,255,.95),0 0 18px rgba(29,58,143,.55)}
-.grab.out,.grab[hidden]{display:none}
+.grab.out{display:none}
+/* a spot that belongs to another step of the walkthrough stays in place, unseen: if it left the page and came back,
+   its glow would start again on every step and the pieces would keep blinking */
+.grab[hidden]{display:block;visibility:hidden;pointer-events:none}
 /* once, when the hint shows: every spot glows, so it is clear what can be pulled */
 .call .grab:not(.out){animation:grabcall 1.6s ease-in-out 2}
 @keyframes grabcall{0%,100%{box-shadow:0 0 0 0 rgba(157,183,255,0)}50%{box-shadow:0 0 0 2px rgba(157,183,255,.9),0 0 18px rgba(29,58,143,.6)}}

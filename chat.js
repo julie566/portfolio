@@ -35,12 +35,12 @@
   var face = ava ? '<img alt="" src="' + ava + '">' : '';
   // the cases the answers can point at (titles and lines as on the home rail)
   var CASES = {
-    'calculation-results': ['calculation results', 'experts couldn’t explain their own totals.', 'B2B, shipped', 'img/og/calculation-results.jpg'],
-    'photos-and-ai': ['photos and AI', 'each photo is tied to a car part, and AI makes the first guess.', 'B2B, shipped', 'img/og/photos-and-ai.jpg'],
-    'claim-setup': ['claim setup', 'one long sheet of inputs became eight short steps.', 'B2B, shipped', 'img/og/claim-setup.jpg'],
-    'design-system': ['design system', 'from a small UI kit to a system in code.', '2024 to 2026', ''],
-    'tiho': ['tiho', 'one bold guess, tested, half wrong.', 'web prototype, in testing, 2026', 'img/og/tiho.jpg'],
-    'study-groups': ['study groups', 'the tool that replaced one Excel file.', 'edtech platform, shipped, 2023 to 2024', 'img/og/study-groups.jpg']
+    'calculation-results': ['calculation results', 'experts couldn’t explain their own totals', 'B2B, shipped', 'img/og/calculation-results.jpg'],
+    'photos-and-ai': ['photos and AI', 'each photo is tied to a car part, and AI makes the first guess', 'B2B, shipped', 'img/og/photos-and-ai.jpg'],
+    'claim-setup': ['claim setup', 'one long sheet of inputs became eight short steps', 'B2B, shipped', 'img/og/claim-setup.jpg'],
+    'design-system': ['design system', 'from a small UI kit to a system in code', '2024 to 2026', ''],
+    'tiho': ['tiho', 'one bold guess, tested, half wrong', 'web prototype, in testing, 2026', 'img/og/tiho.jpg'],
+    'study-groups': ['study groups', 'the tool that replaced one Excel file', 'edtech platform, shipped, 2023 to 2024', 'img/og/study-groups.jpg']
   };
   var CASE_RE = /julieworks\.com\/cases\/([a-z-]+)/;
   // ways to reach Julie herself: only the names, never the username or the number

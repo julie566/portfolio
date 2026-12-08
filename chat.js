@@ -64,9 +64,9 @@
   box.innerHTML = '<div class="ask-head"><span class="ask-ava">' + (face || I.spark) + '</span><div><h2>ask AI</h2></div>'
     + '<button class="ask-x" type="button" aria-label="Close the chat">' + I.x + '</button></div>'
     + '<div class="ask-log" aria-live="polite"></div>'
-    + '<form autocomplete="off"><label for="askq" class="ask-sr">Your question</label>'
+    + '<form autocomplete="off"><label for="askq" class="ask-sr">Your message</label>'
     + '<input id="askq" maxlength="' + MAX + '" placeholder="' + PH + '">'
-    + (SR ? '<button class="ask-mic" type="button" aria-label="Speak your question" aria-pressed="false"><span class="i-mic">' + I.mic + '</span><span class="i-stop">' + I.stop + '</span></button>' : '')
+    + (SR ? '<button class="ask-mic" type="button" aria-label="Say it out loud" aria-pressed="false"><span class="i-mic">' + I.mic + '</span><span class="i-stop">' + I.stop + '</span></button>' : '')
     + '<button class="ask-go" type="submit" aria-label="Send" disabled>' + I.up + '</button></form>'
     + '<div class="ask-foot"><span class="ask-note" role="status">AI can be wrong</span><span class="ask-mini">' + ways('ask-m') + '</span></div>';
   document.body.appendChild(box); document.body.appendChild(btn);
@@ -177,7 +177,7 @@
   // a short line under the input: it stays for 5 s, then "AI can be wrong" is back
   function say(t){ clearTimeout(noteT); note.textContent = t; noteT = setTimeout(function(){ noteT = 0; note.textContent = NOTE; }, 5000); }
   function heard(on){
-    var lb = on ? 'Stop listening' : 'Speak your question';
+    var lb = on ? 'Stop listening' : 'Say it out loud';
     form.classList.toggle('rec', on); mic.setAttribute('aria-pressed', on ? 'true' : 'false'); mic.setAttribute('aria-label', lb); mic.title = lb.toLowerCase();
     q.placeholder = on ? 'listening…' : PH;
     // while it listens the line under the input says so, even after the first words have replaced the placeholder
@@ -185,7 +185,7 @@
   }
   // stop listening; with drop the words still on their way are thrown out (the question was sent, or the chat closed)
   function hush(drop){ if (!rec) return; rec.mine = true; try { if (drop) { rec.onresult = null; rec.abort(); } else rec.stop(); } catch (e) {} }
-  if (mic) { mic.title = 'speak your question'; mic.addEventListener('click', function(){
+  if (mic) { mic.title = 'say it out loud'; mic.addEventListener('click', function(){
     if (rec) return hush();
     var r, was = q.value.trim(), got = false, bad = false;
     try { r = new SR(); } catch (e) { return say('voice input didn’t start'); }

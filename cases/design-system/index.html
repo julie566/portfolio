@@ -328,7 +328,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .related a{display:grid;gap:6px;background:var(--tint);border-radius:18px;padding:clamp(20px,3vw,28px);text-decoration:none;transition:transform .3s var(--ease),background-color .3s var(--ease)}
 .related a:hover{transform:translateY(-3px)}
 .related b{font-family:var(--font-display);font-size:clamp(20px,2.6vw,26px);line-height:1.15;letter-spacing:-.02em;color:var(--ink)}
-.related span{font-size:15px;color:var(--muted)}
+.related span{font-size:15px;color:var(--muted);text-wrap:balance}
 /* other cases: a faint light sweeps across the card on hover, a press dims it for a moment */
 .related a{position:relative;overflow:hidden;isolation:isolate;transition:transform .3s var(--ease),background-color .3s var(--ease),scale .12s ease-out}
 .related a::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(105deg,transparent 30%,rgba(169,194,255,.06) 44%,rgba(169,194,255,.11) 50%,rgba(169,194,255,.06) 56%,transparent 70%) 100% 0/250% 100% no-repeat}

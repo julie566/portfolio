@@ -158,7 +158,8 @@ figcaption b{color:var(--ink);font-weight:500}
 
 .outcome{margin-top:40px;background:var(--block);color:var(--on-block);border-radius:18px;padding:clamp(22px,4vw,32px);display:grid;gap:20px}
 .outcome h2{color:var(--on-block-muted);font-size:15px;letter-spacing:0;font-weight:500}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.kpi-src{margin-top:-8px;font-size:14px;line-height:1.45;color:var(--on-block-muted)}
 .kpi{display:grid;gap:6px;align-content:start}
 .kpi .v{font-family:var(--font-display);font-weight:700;font-size:clamp(28px,3.8vw,40px);line-height:1;letter-spacing:-.03em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
 .kpi .v s{font-size:.45em;font-weight:500;color:var(--on-block-muted);letter-spacing:0}
@@ -309,7 +310,8 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
   .topbar{padding:14px 20px 0}
   section{scroll-margin-top:64px}
   .content{padding:20px 20px 0}
-  .kpis,.facts,.pair,.princ.two{grid-template-columns:1fr}
+  .facts,.pair,.princ.two{grid-template-columns:1fr}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
   .steps li{grid-template-columns:34px 1fr}
   .demo-row{grid-template-columns:repeat(3,minmax(0,1fr))}
   .demo-name,.demo-head em{grid-column:1/-1}
@@ -559,7 +561,9 @@ body{padding-bottom:88px}
         <div class="kpi"><div class="v num">−34%</div><p>time to set up a claim</p></div>
         <div class="kpi"><div class="v num">−28%</div><p>data-entry errors</p></div>
         <div class="kpi"><div class="v num">8</div><p>short steps instead of one sheet</p></div>
+        <div class="kpi"><div class="v num">+31%</div><p>internal satisfaction</p></div>
       </div>
+      <p class="kpi-src">time and errors: team estimates after release. before release: two rounds of usability testing with 39 internal users</p>
     </aside>
   </div>
 
@@ -659,7 +663,7 @@ body{padding-bottom:88px}
   <section id="results" class="wrap sec">
     <p class="label">results</p>
     <h2 data-reveal>faster setup, fewer mistakes</h2>
-    <p data-reveal>After release the team estimated that setting up a claim took about a third less time, and that data-entry errors fell by about 28%.</p>
+    <p data-reveal>Before release I ran two rounds of usability testing with 39 internal users. After release the team estimated that setting up a claim took about a third less time, and that data-entry errors fell by about 28%. Internal satisfaction rose by 31%.</p>
   </section>
 
   <section id="next" class="wrap sec">
@@ -679,7 +683,7 @@ body{padding-bottom:88px}
   </div>
 
   <footer class="wrap next">
-    <span>julie s, AI-native product designer</span>
+    <span>julie s, product designer</span>
     <nav aria-label="Footer">
       <a class="ulink" href="#h1">back to top</a>
     </nav>

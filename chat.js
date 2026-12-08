@@ -14,7 +14,7 @@
   var DOC = 'https://docs.google.com/document/d/1XQBUlzGaVJoLqaDPMNDi5YRLbVcBTO3PGSygXFEmrWY/edit?usp=sharing';
   var CHIPS = ['what does julie design?', 'how does she use AI in her work?', 'tell me about the design system', 'is she open to new roles?', 'what is tiho?', 'how do I reach her?'];
   var WAIT = ['reading her cases…', 'checking the cv…', 'putting it into words…'];
-  var HELLO = 'hey, I’m julie’s AI. I read her cases, her about page and her cv, so ask me anything about her work';
+  var HELLO = 'hey, I’m julie’s AI. I binge-read her cases, her about page and her cv, so ask me literally anything about her work';
   var svg = function(d, fill){ return '<svg viewBox="0 0 24 24" ' + (fill ? 'fill="currentColor"' : 'fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"') + ' aria-hidden="true">' + d + '</svg>'; };
   var I = {
     spark: svg('<path d="M12 2.5c.5 4.6 2.9 7 7.5 7.5-4.6.5-7 2.9-7.5 7.5-.5-4.6-2.9-7-7.5-7.5 4.6-.5 7-2.9 7.5-7.5z"/><path d="M19 15.5c.2 1.8 1.1 2.7 2.9 2.9-1.8.2-2.7 1.1-2.9 2.9-.2-1.8-1.1-2.7-2.9-2.9 1.8-.2 2.7-1.1 2.9-2.9z"/>', 1),

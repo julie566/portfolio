@@ -34,7 +34,7 @@
   // swipe right goes home, swipe left opens the next case (same order as the rail on home)
   var order=['calculation-results','photos-and-ai','claim-setup','design-system','tiho','study-groups'];
   var m=location.pathname.match(/\/cases\/([^\/]+)\//),here=m?m[1]:null;
-  var up=here?'../../':'./';
+  var up=here?'../../':/\/about\/$/.test(location.pathname)?'../':'./';
   var home=up,next=here?up+'cases/'+order[(order.indexOf(here)+1)%order.length]+'/':null;
   var gone=false;
   function go(dir){if(gone)return;var url=dir>0?next:home;if(!url)return;gone=true;hint(dir,1);location.href=url;}

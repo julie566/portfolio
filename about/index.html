@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#18191b">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>about, julie s</title>
+<meta name="description" content="I’m a product designer in Tbilisi. I design tools for people who work under pressure.">
+<link rel="icon" type="image/png" href="../favicon.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="julie s">
+<meta property="og:title" content="about, julie s">
+<meta property="og:description" content="I’m a product designer in Tbilisi. I design tools for people who work under pressure.">
+<meta property="og:url" content="https://julieworks.com/about/">
+<meta property="og:image" content="https://julieworks.com/img/og/home.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--tint:#eee8da;--paper:#f7f3ea;--ink:#0b1f4b;--muted:#4f5a78;--plate:#0b1f4b;--on-plate:#f7f3ea;--line:rgba(11,31,75,.14);--dot:#0b1f4b;--frame:#fffdf8;
+  --sans:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;--ease:cubic-bezier(.2,.8,.2,1)}
+:root[data-theme="dark"]{--text:#d3cfc6;--faint:#96938c;--signal:#9db7ff;--tint:#222326;--paper:#18191b;--ink:#f1ede4;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--tint:#222326;--paper:#18191b;--ink:#f3ecdc;--muted:#b2b3b7;--plate:#f3ecdc;--on-plate:#18191b;--line:rgba(243,236,220,.18);--dot:#f3ecdc;--frame:#2a2b2e}}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font:17px/1.55 var(--sans);-webkit-font-smoothing:antialiased;scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:4px}
+.page{max-width:1240px;margin:0 auto;padding:36px 28px 64px 220px;position:relative}
+
+
+/* section nav */
+.side{position:fixed;top:0;left:max(16px,calc((100vw - min(1040px,100vw - 440px)) / 2 - 196px));width:176px;padding:min(200px,24vh) 0 24px 24px;display:flex;flex-direction:column;align-items:flex-start;gap:12px;z-index:4}
+.side a{font-size:15px;line-height:1;color:var(--faint);text-decoration:none;transition:color .2s var(--ease)}
+.side a:hover,.side a.on{color:var(--signal)}
+:focus-visible{outline:2px solid var(--signal)}
+
+section{padding-top:56px}
+/* section names are quiet labels; the text carries the page */
+h2{font:400 15px/1.3 var(--sans);color:var(--muted);letter-spacing:0;margin:0 0 18px}
+/* prose with numbered lists inside the sentence */
+.prose{max-width:620px}
+.prose p{font-size:18px;line-height:1.55;color:var(--text);margin:0 0 20px;text-wrap:pretty}
+/* links about me: the line slips out to the right and comes back from the left in blue, a press squeezes the word */
+.prose a{--uy:100%;text-decoration:none;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 var(--uy)/100% 1px no-repeat;transition:color .2s ease,scale .12s ease-out;display:inline-block;line-height:1.25}
+.prose a:hover,.prose a:focus-visible{color:#9db7ff;animation:uwipe .5s cubic-bezier(.2,.8,.2,1) both}
+.prose a:active{scale:.94}
+/* rock on: a small horns hand after "Rock forever", it rocks on hover */
+.horns{display:inline-block;width:1.15em;height:1.15em;vertical-align:-.2em;color:#9db7ff;transform-origin:50% 90%}
+p:hover>.horns{animation:horns .8s ease-in-out 2}
+@keyframes horns{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg)}75%{transform:rotate(12deg)}}
+@media (prefers-reduced-motion:reduce){p:hover>.horns{animation:none}}
+@keyframes uwipe{0%{background-size:100% 1px;background-position:100% var(--uy)}45%{background-size:0 1px;background-position:100% var(--uy)}46%{background-size:0 1px;background-position:0 var(--uy)}100%{background-size:100% 2px;background-position:0 var(--uy)}}
+@media (prefers-reduced-motion:reduce){.prose a{animation:none!important;transition:none}}
+.prose .pp{display:block;width:64px;height:64px;border-radius:50%;margin:0 0 18px}
+.prose p.follow{font-size:15px;color:var(--muted)}
+.n{color:var(--muted);font-variant-numeric:tabular-nums}
+.yr{color:var(--muted);font-size:15px;white-space:nowrap;margin-left:4px}
+
+/* photo placeholders: fixed ratio, nothing stretches */
+.ph{position:relative;display:block;width:100%;background:var(--tint);border-radius:6px;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.ph .ghost{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:8px;color:var(--muted);font-size:14px;text-align:center;padding:12px}
+.r45{aspect-ratio:4/5;--ar:.8}.r54{aspect-ratio:5/4;--ar:1.25}.r43{aspect-ratio:4/3;--ar:1.333}.r11{aspect-ratio:1;--ar:1}
+.r34{aspect-ratio:3/4;--ar:.75}.r23{aspect-ratio:2/3;--ar:.667}.r916{aspect-ratio:9/16;--ar:.5625}.r169{aspect-ratio:16/9;--ar:1.778}
+
+/* hi */
+#hi{padding-top:0}
+#hi h1{font:700 clamp(30px,4.6vw,52px)/1.05 var(--sans);letter-spacing:-.035em;color:var(--ink);margin:0 0 28px}
+
+/* text beside a pile of photos; in outside work the pile sits on the left */
+.duo{display:grid;grid-template-columns:minmax(0,620px) minmax(240px,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.duo.flip{grid-template-columns:minmax(240px,1fr) minmax(0,620px)}
+.duo.flip .pile{order:-1}
+.duo+.duo{margin-top:48px}
+
+/* a pile of photos: they spread out when you reach them, a tap does a little trick, a drag moves one anywhere, a flick throws it */
+.pile{position:relative;height:var(--ph,420px);z-index:1}
+/* a named pile: the name sits level with the section name beside it */
+.pile[data-name]{margin-top:38px}
+.pile[data-name]::before{content:attr(data-name);position:absolute;left:0;top:-38px;font-size:15px;line-height:1.3;color:var(--muted)}
+.pcard{all:unset;position:absolute;left:0;top:0;width:var(--cwd,160px);cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;will-change:transform}
+.pcard.free{transition:transform .55s var(--ease),opacity .3s ease}
+.pcard.lift{cursor:grabbing}
+/* collect photos: a small pill like the bottom one; with a mouse it rides next to the cursor and stops to be pressed */
+.collect{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));z-index:95;display:inline-flex;padding:4px;border-radius:999px;border:1px solid rgba(243,236,220,.14);background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 8px 24px rgba(0,0,0,.35);color:#f3ecdc;font:16px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;cursor:pointer;translate:-50% 0;opacity:0;scale:.9;pointer-events:none;transition:opacity .2s ease,scale .25s cubic-bezier(.2,.8,.2,1),box-shadow .35s ease}
+.collect span{display:block;padding:10px 18px;border-radius:999px;background:#18191b;font-weight:700;white-space:nowrap}
+.collect::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.collect:hover::before,.collect:focus-visible::before{opacity:.9;animation-play-state:running}
+.collect:hover,.collect:focus-visible{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(29,58,143,.5)}
+.collect:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
+.collect.on{opacity:1;scale:1;pointer-events:auto}
+.collect.follow{left:0;top:0;bottom:auto;translate:none}
+.collect.on:active{scale:.97}
+.collect:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.collect{transition:none}.collect::before{animation:none}}
+.pc-in{display:block;background:var(--frame);padding:8px 8px 0;border-radius:8px;box-shadow:0 10px 26px rgba(0,0,0,.3);transition:scale .2s var(--ease),box-shadow .25s ease}
+.pcard:hover .pc-in{scale:1.03}
+.pcard.lift .pc-in{scale:1.07;box-shadow:0 26px 54px rgba(0,0,0,.45)}
+.pcard:focus-visible{outline:0}
+.pcard:focus-visible .pc-in{outline:2px solid var(--signal);outline-offset:3px}
+.pc-in .ph{border-radius:4px}
+.pc-in img{pointer-events:none;-webkit-user-drag:none}
+.pc-in .cap{display:block;min-height:30px;padding:7px 2px 9px;font-size:13px;line-height:1.3;color:var(--muted)}
+/* a photo that is already a polaroid goes in without a second frame */
+.pcard.bare .pc-in{padding:0;background:none;border-radius:3px}
+.pcard.bare .ph{border-radius:3px}
+/* a landscape photo gets a wider card, so it is not tiny next to the tall ones */
+.pcard.wide{width:calc(var(--cwd,160px) * 1.5)}
+
+
+/* footer, the same as on the case pages */
+footer{margin-top:clamp(48px,7vw,80px);border-top:1px solid var(--line);padding:26px 0 60px;display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--muted)}
+footer nav{display:flex;gap:20px;flex-wrap:wrap}
+/* every small link (footer, case links) works like the links on home: underlined, the line redraws in blue on hover, a press squeezes the word */
+.ulink{--uy:100%;display:inline-block;line-height:1.25;text-decoration:none;color:var(--ink);background:linear-gradient(currentColor,currentColor) 0 var(--uy)/100% 1px no-repeat;transition:color .2s ease,scale .12s ease-out}
+.ulink:hover,.ulink:focus-visible{color:#9db7ff;animation:uwipe .5s cubic-bezier(.2,.8,.2,1) both}
+.ulink:active{scale:.94}
+@media (prefers-reduced-motion:reduce){.ulink{animation:none!important;transition:none}}
+button.ulink{appearance:none;border:0;padding:0;font:inherit;cursor:pointer}
+
+
+
+@media (max-width:1199px){
+  .page{padding:0 28px 64px}
+  .side{position:sticky;top:0;left:auto;width:auto;z-index:5;flex-direction:row;gap:20px;overflow-x:auto;white-space:nowrap;scrollbar-width:none;background:var(--paper);margin:0 -28px;padding:12px 28px;border-bottom:1px solid var(--line)}
+  .side::-webkit-scrollbar{display:none}
+  #hi{padding-top:40px}
+  section{padding-top:48px}
+}
+/* not enough room side by side: the text first, the pile under it */
+@media (max-width:860px){
+  .duo,.duo.flip{grid-template-columns:minmax(0,1fr);gap:20px}
+  .duo.flip .pile{order:0}
+  .pile{height:var(--phm,360px)}
+  .pcard{width:136px}
+  .pcard.wide{width:200px}
+}
+@media (max-width:640px){
+  .page{padding:0 20px 48px}.side{margin:0 -20px;padding:12px 20px}
+  .prose p{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+/* centred page, section list in the left margin */
+@media (min-width:1200px){.page{max-width:none;width:min(1040px,calc(100vw - 440px));padding:76px 0 64px}}
+</style>
+<style>
+/* work and about, always at the bottom */
+.dock{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:55;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(34,35,38,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(243,236,220,.14);box-shadow:0 8px 24px rgba(0,0,0,.35);font:16px/1.2 "Helvetica Neue",Helvetica,Arimo,Arial,sans-serif}
+.dock a{display:block;padding:10px 18px;border-radius:999px;color:#b2b3b7;text-decoration:none}
+.dock a:hover{color:#f3ecdc}
+.dock a.on{background:#18191b;color:#f3ecdc;font-weight:700}
+.dock a:focus-visible{outline:3px solid #f3ecdc;outline-offset:2px}
+/* a thin ring in deep blues runs round the pill on hover and press */
+@property --ra{syntax:"<angle>";inherits:false;initial-value:0deg}
+.dock::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--ra),#081238,#12245f,#1d3a8f,#3a5cb8,#16296b,#081238);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .35s ease,filter .2s;animation:ring 2.8s linear infinite paused;pointer-events:none}
+.dock:hover::before,.dock:focus-within::before{opacity:.9;animation-play-state:running}
+.dock:active::before{opacity:1;filter:brightness(1.3) drop-shadow(0 0 5px rgba(77,124,255,.7))}
+.dock{transition:scale .15s ease-out,box-shadow .35s ease}.dock:active{scale:.97}
+.dock:hover,.dock:focus-within{box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 26px rgba(29,58,143,.5)}
+@keyframes ring{to{--ra:360deg}}
+@media (prefers-reduced-motion:reduce){.dock::before{animation:none}.dock:active{scale:none}}
+body{padding-bottom:88px}
+</style>
+<link rel="stylesheet" href="../side.css">
+<link rel="stylesheet" href="../mail.css">
+</head>
+<body>
+<aside class="reach" aria-label="Contacts">
+  <div class="reach-me"><span class="reach-ava"><img src="../img/me.jpg" alt="" onerror="this.replaceWith('js')"></span><b>julie s</b></div>
+  <ul><li><a href="mailto:yuliyasuxui@gmail.com" data-mail><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="m4 7 8 6 8-6"/></svg><span>email</span></a></li><li><a href="https://www.linkedin.com/in/yuliya-s-uxui" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><path d="M8 10.5V16M8 8v.01M11.5 16v-5.5M11.5 13a2.5 2.5 0 0 1 5 0v3"/></svg><span>linkedin</span></a></li><li><a href="../resume.pdf" target="_blank" rel="noopener" data-cv="https://docs.google.com/document/d/1XQBUlzGaVJoLqaDPMNDi5YRLbVcBTO3PGSygXFEmrWY/edit?usp=sharing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4M9 12h6M9 15.5h6"/></svg><span>cv</span></a></li><li><a href="https://t.me/deinade" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 4 3 11l6 2.2M21 4l-3 16-6.5-5.3M21 4 9 13.2v5.3l2.5-3.8"/></svg><span>telegram</span></a></li><li><a href="https://wa.me/995599002336" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4A8 8 0 1 1 8.4 19z"/><path d="M9.3 8.6c0 3.4 2.7 6.1 6.1 6.1l.9-1.6-2-1-1 .8a4 4 0 0 1-2.2-2.2l.8-1-1-2z"/></svg><span>whatsapp</span></a></li><li><a href="https://github.com/julie566" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.8-2.3c2.7-.3 5.6-1.4 5.6-6a4.7 4.7 0 0 0-1.3-3.3 4.4 4.4 0 0 0-.1-3.3s-1-.3-3.4 1.3a11.6 11.6 0 0 0-6 0C6.6 2.3 5.6 2.6 5.6 2.6a4.4 4.4 0 0 0-.1 3.3 4.7 4.7 0 0 0-1.3 3.3c0 4.6 2.9 5.7 5.6 6a3 3 0 0 0-.8 2.3V21"/></svg><span>github</span></a></li></ul>
+</aside>
+<div class="page">
+
+  <nav class="side" aria-label="On this page">
+    <a href="#hi" class="on">hi</a>
+    <a href="#work">work</a>
+    <a href="#community">community</a>
+    <a href="#outside">outside work</a>
+  </nav>
+
+  <main>
+    <section id="hi" aria-labelledby="hih">
+      <div class="duo">
+        <div class="prose">
+          <h1 id="hih">hi, I’m Julie</h1>
+          <p>I’m a product designer in Tbilisi. I design tools for people who work under pressure: <span class="n">(1)</span> experts who work with money, <span class="n">(2)</span> coordinators lost in spreadsheets, and <span class="n">(3)</span> people living with a chronic condition.</p>
+          <p>I’ve been in product design for 5+ years. I moved to Tbilisi from the US.</p>
+          <p>How I work: <span class="n">(1)</span> I own design from the first question to the shipped screen, <span class="n">(2)</span> I check it with the people who use it, <span class="n">(3)</span> I prototype in code, and <span class="n">(4)</span> I care about accessibility.</p>
+        </div>
+        <div class="pile" role="group" aria-label="Photos of me" style="--ph:420px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/me_bridge_winter.jpg" alt="Julie in headphones on the Brooklyn Bridge in winter" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/me_garden.jpg" alt="Julie in a white jumpsuit next to a grass bison" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/me_subway.jpg" alt="Julie on a subway platform" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/me_mirror.jpg" alt="Julie in a round mirror that says everything will be taken away" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/me_polaroid.jpg" alt="A polaroid of Julie: moments to remember" loading="lazy"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/me_gate.jpg" alt="Julie in a mirror at an airport gate" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/me_bridge_summer.jpg" alt="Julie in sunglasses on the Brooklyn Bridge in summer" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r916"><img src="../img/me_haircut.jpg" alt="Julie with a new haircut, by Kira" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r23"><img src="../img/me_event.jpg" alt="Julie listening at an event" loading="lazy"></span><span class="cap"></span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" aria-labelledby="wkh">
+      <h2 id="wkh">work</h2>
+      <div class="prose">
+        <p>Now I design a B2B SaaS platform that 350+ companies use. I own its design end to end, from <a href="../cases/calculation-results/">calculation results</a> to the <a href="../cases/design-system/">design system</a>. <span class="yr">2024 to now</span></p>
+        <p>On the side, I build <a href="../cases/tiho/">tiho</a>, a web prototype of a calm tracker for people with a chronic condition. It is in testing. <span class="yr">2026</span></p>
+        <p>Before that, I <span class="n">(1)</span> designed a dashboard for coordinators at <a href="../cases/study-groups/">Samantha Smith’s Group</a>, an edtech platform, and built it in Tooljet, a no-code tool <span class="yr">2023 to 2024</span>, and <span class="n">(2)</span> did contract work on apps and sites in education, health and e‑commerce, with founders and small dev teams <span class="yr">2021 to 2023</span>.</p>
+      </div>
+    </section>
+
+    <section id="community" aria-labelledby="cmh">
+      <h2 id="cmh">community</h2>
+      <div class="duo">
+        <div class="prose">
+          <img class="pp" src="../img/pp.jpg" width="240" height="240" alt="Pixel Panic logo">
+          <p>I co-founded <a href="https://www.instagram.com/pixelpanic.ge/" target="_blank" rel="noopener">Pixel Panic</a>, a community for designers in Georgia. As one of three co-founders, I <span class="n">(1)</span> run the brand and design the posters for our events in Tbilisi and online, <span class="n">(2)</span> make the content, and <span class="n">(3)</span> find the speakers.</p>
+          <p>So far we have had <span class="n">(1)</span> a design systems meetup, <span class="n">(2)</span> an AI tools talk with Q&amp;A, <span class="n">(3)</span> IT venting nights, and <span class="n">(4)</span> an accessibility design sprint. There are videos from the sprint and more on our <a href="https://www.youtube.com/@PixelPanic_ge" target="_blank" rel="noopener">YouTube channel</a>.</p>
+          <p class="follow">Pixel Panic on <a href="https://t.me/pixelpanicdesign" target="_blank" rel="noopener">Telegram</a>, <a href="https://www.instagram.com/pixelpanic.ge/" target="_blank" rel="noopener">Instagram</a>, <a href="https://www.threads.com/@pixelpanic.ge" target="_blank" rel="noopener">Threads</a>, <a href="https://www.linkedin.com/company/pixel-panic/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://www.youtube.com/@PixelPanic_ge" target="_blank" rel="noopener">YouTube</a></p>
+        </div>
+        <div class="pile" role="group" aria-label="Pixel Panic events" style="--ph:440px;--phm:400px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_product.jpg" alt="Meetup poster: product without design, 22.11, Tbilisi" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_career.jpg" alt="Speaker card: Elena Tregubova, career consultant" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_whiteboard.jpg" alt="Poster: how to pass a whiteboard interview and defend your solution, online" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/pp_halloween_recap.jpg" alt="Halloween movie night recap" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_recap_2510.jpg" alt="Meetup recap, 25/10: people at a long table watching a talk" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_stickers.jpg" alt="Poster: Halloween sticker design night, 18.10, UHAB" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_cinema_wine.jpg" alt="Cinema and wine night recap: a group selfie under pink light" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_sleepy_hollow.jpg" alt="Poster: Halloween movie night, Sleepy Hollow, 30.10" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_oxman.jpg" alt="Poster: nature as material, a film night about Neri Oxman, 15.11" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_wtf.jpg" alt="Poster: WTF is design? An online talk, 27.11" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_helvetica.jpg" alt="Poster: Helvetica, wine and board games, 6.12" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_brief.jpg" alt="Poster: a workshop with marketer Yulia Afonina, 6 December" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_film_night.jpg" alt="Film night at UHAB, 10/10/26" loading="lazy"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_fireworks.jpg" alt="After a meetup: a group selfie and fireworks" loading="lazy"></span></span></button>
+          <button class="pcard wide" type="button"><span class="pc-in"><span class="ph r169"><img src="../img/pp_dinner.jpg" alt="Pixel Panic dinner at a long table" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/pp_circle.jpg" alt="Group selfie from above" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard wide" type="button"><span class="pc-in"><span class="ph r43"><img src="../img/pp_street.jpg" alt="Group selfie on the street after a meetup" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/pp_group_bw.jpg" alt="Group photo after a meetup, black and white, through a fisheye lens" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_bauhaus.jpg" alt="Poster: Bauhaus World, a documentary film night with a talk by graphic and brand designer Mark Udovichenko, 6 November, UHAB" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r23"><img src="../img/pp_audience.jpg" alt="The audience at a meetup: people sitting and standing under a projector" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/pp_kontorka.jpg" alt="Poster: an interactive talk on why designers get paid so differently, who gets hired and where AI fits in, 25.10, sami residence" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/pp_talk_fisheye.jpg" alt="A talk at a long table, through a fisheye lens" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/pp_table.jpg" alt="A meetup around a table in a room with a tall window" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/pp_git.jpg" alt="A talk about Git in a dark room, the slide on the screen" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard bare" type="button"><span class="pc-in"><span class="ph r23"><img src="../img/pp_bauhaus_recap.jpg" alt="Bauhaus recap, 08/11/26: an instant photo of three people" loading="lazy"></span></span></button>
+        </div>
+      </div>
+      <div class="duo">
+        <div class="prose">
+          <p>I organised the accessibility sprint end to end, from the idea to finding the mentors. In tech, accessibility usually comes up as a checklist at the very end. I wanted it to be the starting point, so I <span class="n">(1)</span> chose the brief: the core flow of a symptom-tracking app for people with multiple sclerosis, small enough to go deep in two weeks, and <span class="n">(2)</span> decided on no rankings, so people felt safe trying accessibility for the first time.</p>
+          <p>65 designers signed up and 23 reached the final. Five mentors and speakers looked at every project. <a href="https://www.linkedin.com/posts/yuliya-s-uxui_accessibility-a11y-productdesign-activity-7528513039302782977-SnV9/" target="_blank" rel="noopener">I wrote about it on LinkedIn</a>.</p>
+        </div>
+        <div class="pile" role="group" aria-label="The accessibility sprint" style="--ph:400px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/sp_lec1.jpg" alt="" loading="lazy"></span><span class="cap">six ideas about inclusion, from a lecture</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/sp_lec2.jpg" alt="" loading="lazy"></span><span class="cap">WCAG in practice, from a lecture</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/sp_check.jpg" alt="" loading="lazy"></span><span class="cap">what mentors told the teams at the checkpoint</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/sp_choice.jpg" alt="" loading="lazy"></span><span class="cap">a participant’s card with the mentors’ choice mark</span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r45"><img src="../img/sp_done.jpg" alt="" loading="lazy"></span><span class="cap">sprint done</span></span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="outside" aria-labelledby="odh">
+      <div class="duo flip">
+        <div class="prose">
+          <h2 id="odh">outside work</h2>
+          <p>I <span class="n">(1)</span> take street photos, <span class="n">(2)</span> look for the sport that suits me best, <span class="n">(3)</span> go to museums, the dustier the better, <span class="n">(4)</span> learn French and a little Italian, and get my German back, and <span class="n">(5)</span> listen to classic rock. <a href="https://www.spotify.com/wrapped-share/999fc0d8b6014fc1871dc5b650cebff6?si=ZsDa1X7GRZe4WtzfBJiKNQ&amp;utm_source=copy-link&amp;destination=datastories&amp;feature=wrapped&amp;lang=en" target="_blank" rel="noopener">Spotify says</a> I have the music taste of my dad. Rock forever. <svg class="horns" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="rock on"><path d="M8 12.5V4.6a1.4 1.4 0 0 1 2.8 0V11"/><path d="M16.2 11V6.4a1.4 1.4 0 0 1 2.8 0v7.8"/><path d="M10.8 11.2a1.35 1.35 0 0 1 2.7 0v.6M13.5 11.2a1.35 1.35 0 0 1 2.7 0v.8"/><path d="M8 12.5 6.3 11a1.4 1.4 0 0 0-2 2l3.3 4.2c1.3 1.9 3 3 5.3 3h1.2c3 0 5.2-2.4 5.2-5.4v-.6"/><path d="M8.4 15.2c1.5-.6 3.2-.8 4.6-.4"/></svg></p>
+        </div>
+        <div class="pile" role="group" aria-label="What I see" data-name="what i see" style="--ph:440px;--phm:400px;--cwd:150px">
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_towers_snow.jpg" alt="Snowy trees under the tall towers by Central Park" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_snowman.jpg" alt="A tiny snowman on a park bench" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_mansion_snow.jpg" alt="A stone mansion behind snowy branches" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_flowers.jpg" alt="Flowers behind a shop window at night" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_gelato.jpg" alt="A gelato shop window with hanging cones" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_times_square.jpg" alt="Times Square at night" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_bridge_cables.jpg" alt="Brooklyn Bridge cables against a blue sky" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_flag_tree.jpg" alt="Looking up at a flag and a pine tree between towers" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_ferry.jpg" alt="On the orange deck of the Staten Island Ferry" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r34"><img src="../img/wis_empire.jpg" alt="The Empire State Building above an old brick tower" loading="lazy"></span><span class="cap"></span></span></button>
+          <button class="pcard" type="button"><span class="pc-in"><span class="ph r23"><img src="../img/wis_storm_house.jpg" alt="Lightning over a house with a shadow in the window" loading="lazy"></span><span class="cap"></span></span></button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>julie s</span>
+    <nav aria-label="Footer">
+      <a class="ulink" href="#hih">back to top</a>
+    </nav>
+  </footer>
+</div>
+
+
+<script>
+(function(){
+  var root=document.documentElement;
+
+  // section nav follows the scroll
+  var links=[].slice.call(document.querySelectorAll('.side a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  function spy(){var y=innerHeight*.35,on=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<y)on=i;});
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)on=secs.length-1;
+    links.forEach(function(a,i){a.classList.toggle('on',i===on);if(i===on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+  addEventListener('scroll',spy,{passive:true});spy();
+
+  // photo piles: the photos spread out when you reach them; a tap does a little trick,
+  // a drag moves one anywhere on the page, a flick throws it
+  var still=matchMedia('(prefers-reduced-motion:reduce)').matches,Z=10,PZ=2;
+  function rnd(a,b){return a+Math.random()*(b-a);}
+  var TRICKS=[
+    {k:[{transform:'translateY(0) rotate(0)'},{transform:'translateY(-26px) rotate(-4deg)',offset:.35},{transform:'translateY(0) rotate(0)',offset:.68},{transform:'translateY(-7px)',offset:.84},{transform:'translateY(0)'}],o:{duration:620,easing:'ease-out'}},
+    {k:[{transform:'rotate(0)'},{transform:'rotate(-8deg)'},{transform:'rotate(7deg)'},{transform:'rotate(-5deg)'},{transform:'rotate(3deg)'},{transform:'rotate(0)'}],o:{duration:540,easing:'ease-in-out'}},
+    {k:[{transform:'rotate(0) scale(1)'},{transform:'rotate(180deg) scale(.86)'},{transform:'rotate(360deg) scale(1)'}],o:{duration:720,easing:'cubic-bezier(.4,0,.2,1)'}}];
+  // collect photos: a real button that shows up once a photo has been thrown out of its pile. With a mouse it
+  // rides next to the cursor and stops when the cursor comes close, so it can be pressed; on a touch screen
+  // it waits above the pill at the bottom. A press sends every photo home, then the button goes away
+  var collector=(function(){var b=document.createElement('button'),on=false,hide=false,mx=0,my=0,bx=-200,by=-200,raf=0,piles=[],
+      fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    b.type='button';b.className='collect'+(fine?' follow':'');b.innerHTML='<span>collect photos</span>';
+    document.body.appendChild(b);
+    function moved(){return piles.some(function(p){return p.moved();});}
+    function vis(){b.classList.toggle('on',on&&!hide);}
+    function show(){var was=on;on=moved();if(on&&!was&&fine){bx=mx;by=my;place();}vis();}
+    // the button goes away after a press, so it must not keep the focus: otherwise the next key press
+    // shows its keyboard ring (the light outline) the next time it appears. A mouse press just lets go;
+    // from the keyboard the focus moves to the first photo, so it is not lost
+    b.addEventListener('click',function(e){piles.forEach(function(p){p.home();});on=false;vis();
+      var c=document.querySelector('.pcard');if(e.detail||!c)b.blur();else c.focus({preventScroll:true});});
+    function place(){b.style.transform='translate('+(bx+16).toFixed(1)+'px,'+(by+20).toFixed(1)+'px)';}
+    // close to the button: it stops and waits for the press
+    function near(){var r=b.getBoundingClientRect();return mx>r.left-28&&mx<r.right+28&&my>r.top-28&&my<r.bottom+28;}
+    function tick(){raf=0;if(near())return;bx+=(mx-bx)*.2;by+=(my-by)*.2;place();if(Math.abs(mx-bx)+Math.abs(my-by)>.5)raf=requestAnimationFrame(tick);}
+    if(fine){
+      addEventListener('pointermove',function(e){if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;
+        // out of the way while a photo is in hand
+        hide=!!document.querySelector('.pcard.lift');vis();if(on&&!raf)raf=requestAnimationFrame(tick);},{passive:true});
+    }
+    return {piles:piles,show:show};})();
+  // a photo under the contacts column: a dark pill fades in behind the icons (side.css .reach.over)
+  var shade=(function(){var reach=document.querySelector('.reach'),raf=0,cards=document.getElementsByClassName('pcard');
+    function check(){raf=0;if(!reach)return;var r=reach.getBoundingClientRect(),hit=false;
+      for(var i=0;i<cards.length&&!hit;i++){var b=cards[i].getBoundingClientRect();hit=b.right>r.left-6&&b.left<r.right+6&&b.bottom>r.top+150&&b.top<r.bottom-18;}
+      reach.classList.toggle('over',hit);}
+    addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(check);},{passive:true});
+    addEventListener('resize',function(){if(!raf)raf=requestAnimationFrame(check);});
+    return function(){if(!raf)raf=requestAnimationFrame(check);};})();
+  document.querySelectorAll('.pile').forEach(function(pile){
+    var S=[].slice.call(pile.querySelectorAll('.pcard')).map(function(el){
+      var cap=el.querySelector('.cap'),img=el.querySelector('img');
+      el.setAttribute('aria-label',(cap&&cap.textContent)||(img&&img.alt)||'photo');
+      return {el:el,inn:el.querySelector('.pc-in'),x:0,y:0,r:0,tilt:0,vx:0,vy:0,fx:.5,fy:.5,moved:false,trick:Math.floor(Math.random()*3),raf:0,d:null,skip:false};});
+    // a random order on top of each other
+    S.slice().sort(function(){return Math.random()-.5;}).forEach(function(s){s.el.style.zIndex=++Z;});
+    function put(s){s.el.style.transform='translate('+s.x.toFixed(1)+'px,'+s.y.toFixed(1)+'px) rotate('+(s.r+s.tilt).toFixed(2)+'deg)';shade();}
+    function spot(s){var W=pile.clientWidth,H=pile.clientHeight,w=s.el.offsetWidth,h=s.el.offsetHeight;
+      s.x=Math.max(0,W-w)*s.fx;s.y=Math.max(0,H-h)*s.fy;}
+    // a loose heap around the middle
+    S.forEach(function(s){s.fx=rnd(.04,.96);s.fy=rnd(.08,.92);s.r=rnd(-14,14);});
+    // keep a card on the page: inside the window sideways, between the top and the bottom of the page
+    function clamp(s,docH){var pr=pile.getBoundingClientRect(),vw=document.documentElement.clientWidth,w=s.el.offsetWidth,h=s.el.offsetHeight,top=pr.top+scrollY,hit=0;
+      var x0=-pr.left+6,x1=vw-pr.left-w-6,y0=-top+6,y1=(docH||document.documentElement.scrollHeight)-top-h-6;
+      if(s.x<x0){s.x=x0;hit|=1;}else if(s.x>x1){s.x=x1;hit|=1;}
+      if(s.y<y0){s.y=y0;hit|=2;}else if(s.y>y1){s.y=y1;hit|=2;}
+      return hit;}
+    // a thrown card slides on, slows down and bounces off the edges with a little squash
+    function glide(s){var last=null;cancelAnimationFrame(s.raf);
+      (function f(t){if(last===null){last=t;s.raf=requestAnimationFrame(f);return;}
+        var dt=Math.min(.05,(t-last)/1000);last=t;
+        s.x+=s.vx*dt;s.y+=s.vy*dt;var k=Math.pow(.09,dt);s.vx*=k;s.vy*=k;s.tilt*=Math.pow(.05,dt);
+        var hit=clamp(s,s.docH),sp=Math.hypot(s.vx,s.vy);if(hit&1){s.vx*=-.82;s.tilt+=s.vy>0?-7:7;}if(hit&2){s.vy*=-.82;s.tilt+=s.vx>0?7:-7;}
+        if(hit&&sp>260&&s.inn.animate)s.inn.animate([{transform:'scale(1)'},{transform:hit&1?'scale(.9,1.07)':'scale(1.07,.9)'},{transform:'scale(1)'}],{duration:240,easing:'ease-out'});
+        s.tilt=Math.max(-24,Math.min(24,s.tilt));put(s);
+        if(Math.hypot(s.vx,s.vy)>14||Math.abs(s.tilt)>.3)s.raf=requestAnimationFrame(f);
+        else{s.tilt=0;s.el.classList.add('free');put(s);}})(performance.now());}
+    function trick(s){s.el.style.zIndex=++Z;pile.style.zIndex=++PZ;
+      if(still)return;
+      var tr=TRICKS[s.trick++%TRICKS.length];if(s.inn.animate)s.inn.animate(tr.k,tr.o);
+      s.el.classList.add('free');s.r=rnd(-13,13);put(s);}
+    S.forEach(function(s){var el=s.el;
+      el.addEventListener('pointerdown',function(e){if(e.button>0)return;e.preventDefault();
+        cancelAnimationFrame(s.raf);try{el.setPointerCapture(e.pointerId);}catch(x){}
+        el.classList.remove('free');el.classList.add('lift');el.style.zIndex=++Z;pile.style.zIndex=++PZ;
+        var pr=pile.getBoundingClientRect();s.vx=s.vy=0;s.docH=document.documentElement.scrollHeight;
+        s.d={id:e.pointerId,ox:e.clientX-pr.left-s.x,oy:e.clientY-pr.top-s.y,sx:e.clientX,sy:e.clientY,t0:e.timeStamp,lt:e.timeStamp,lx:e.clientX,ly:e.clientY,far:false};});
+      el.addEventListener('pointermove',function(e){var d=s.d;if(!d||e.pointerId!==d.id)return;
+        var pr=pile.getBoundingClientRect(),dt=Math.max(8,e.timeStamp-d.lt)/1000;
+        s.vx=.6*s.vx+.4*(e.clientX-d.lx)/dt;s.vy=.6*s.vy+.4*(e.clientY-d.ly)/dt;d.lt=e.timeStamp;d.lx=e.clientX;d.ly=e.clientY;
+        if(!d.far&&Math.hypot(e.clientX-d.sx,e.clientY-d.sy)>6)d.far=true;
+        if(!d.far)return;s.moved=true;
+        s.x=e.clientX-pr.left-d.ox;s.y=e.clientY-pr.top-d.oy;clamp(s,s.docH);
+        s.tilt=Math.max(-14,Math.min(14,s.vx*.012));put(s);});
+      function up(e){var d=s.d;if(!d||e.pointerId!==d.id)return;s.d=null;el.classList.remove('lift');
+        s.skip=d.far;
+        if(!d.far){el.classList.add('free');return;}
+        if(e.timeStamp-d.lt>90||still){s.vx=s.vy=0;}
+        var sp=Math.hypot(s.vx,s.vy);if(sp>4000){s.vx*=4000/sp;s.vy*=4000/sp;}
+        glide(s);collector.show();}
+      el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+      // a tap: the trick; after a drag the click that follows is ignored
+      el.addEventListener('click',function(){if(s.skip){s.skip=false;return;}trick(s);});
+    });
+    // the collect button brings every thrown card back to its own pile
+    collector.piles.push({moved:function(){return S.some(function(s){return s.moved;});},
+      home:function(){var i=0;S.forEach(function(s){if(!s.moved)return;cancelAnimationFrame(s.raf);s.moved=false;s.tilt=0;s.el.classList.add('free');
+        setTimeout(function(){spot(s);s.r=rnd(-14,14);put(s);},(i++)*70);});}});
+    // first: all in one stack in the middle, then they spread out once the pile is on screen
+    function place(){S.forEach(function(s){if(!s.moved)spot(s);else clamp(s);put(s);});}
+    if(still||!('IntersectionObserver' in window)){place();return;}
+    S.forEach(function(s){var W=pile.clientWidth,H=pile.clientHeight;s.x=(W-s.el.offsetWidth)/2;s.y=(H-s.el.offsetHeight)/2;var r=s.r;s.r=rnd(-3,3);put(s);s.r=r;s.el.style.opacity=0;});
+    var io=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;io.disconnect();
+      S.forEach(function(s,i){s.el.classList.add('free');s.el.style.opacity=1;
+        setTimeout(function(){if(s.moved)return;spot(s);put(s);},220+i*90);});},{threshold:.25});
+    io.observe(pile);
+    addEventListener('resize',function(){S.forEach(function(s){if(!s.moved&&s.el.classList.contains('free'))spot(s);else if(s.moved)clamp(s);put(s);});});
+  });
+
+})();
+</script>
+<nav class="dock" aria-label="Main"><a href="../">works</a><a class="on" href="./" aria-current="page">about</a></nav>
+<script src="../side.js"></script>
+<script src="../mail.js"></script>
+<link rel="stylesheet" href="../chat.css">
+<script src="../chat.js"></script>
+<script src="../stats.js"></script>
+</body>
+</html>

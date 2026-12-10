@@ -25,17 +25,17 @@
         cx=r.left-pr.left+r.width/2;y=r.bottom-pr.top+12;
         // below the piece if it fits; above it if not, and always above the tiho mascot, so the input line stays clear
         if(hole||y+mh>pr.height-8){y=r.top-pr.top-12-mh;up=true;}
-        x=Math.max(8,Math.min(pr.width-mw-8,cx-24));}
+        x=Math.max(8,Math.min(pr.width-mw-8,cx-30));}
       // the tiho mascot: next to it, in the gap between the card and the input (to the right, or to the left on a narrow plate)
       var side=false,lft=false;if(g&&g.closest('.tg-hole')){var hr=g.closest('.tg-hole').getBoundingClientRect(),sx=hr.right-pr.left+8;if(sx+mw<=pr.width-8)side=true;else{sx=hr.left-pr.left-8-mw;if(sx>=2)side=lft=true;}
         if(side){x=sx;y=hr.top-pr.top+hr.height*.42-mh/2;up=false;}}
       me.classList.toggle('beside',side);me.classList.toggle('lft',lft);
       me.style.left=x+'px';me.style.top=Math.max(8,y)+'px';me.classList.toggle('up',up);me.classList.toggle('free',!g);
-      me.style.setProperty('--tx',Math.max(14,Math.min(mw-14,cx-x))+'px');return true;}
+      me.style.setProperty('--tx',Math.max(27,Math.min(mw-27,cx-x))+'px');return true;}
     function head(on){
       if(on&&tossed)return;
       if(on&&!me){me=document.createElement('div');me.className='toss-me';me.setAttribute('aria-hidden','true');
-        me.innerHTML='<span></span>';plate.appendChild(me);void me.offsetWidth;}
+        me.innerHTML='<i></i><i></i><span></span>';plate.appendChild(me);void me.offsetWidth;}
       if(!me)return;clearTimeout(hideT);
       if(on&&place()){me.classList.add('on');plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');
         hideT=setTimeout(function(){me.classList.remove('on');},7000);}

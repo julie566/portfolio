@@ -35,6 +35,12 @@
 .toss-me.on{opacity:1;transform:none}
 .toss-me::before{content:"";position:absolute;left:var(--tx,24px);top:-6px;width:10px;height:10px;margin-left:-5px;background:#222326;border-left:1px solid rgba(243,236,220,.14);border-top:1px solid rgba(243,236,220,.14);transform:rotate(45deg)}
 .toss-me.up::before{top:auto;bottom:-6px;transform:rotate(225deg)}
+.toss-me.side{transform-origin:0 50%;transform:translateX(-8px) scale(.85)}
+.toss-me.side.on{transform:none}
+.toss-me.side::before{left:-1px;top:50%;margin:-5px 0 0 -5px;transform:rotate(-45deg)}
+.toss-me.side.l{transform-origin:100% 50%;transform:translateX(8px) scale(.85)}
+.toss-me.side.l.on{transform:none}
+.toss-me.side.l::before{left:auto;right:-6px;margin:-5px 0 0;transform:rotate(135deg)}
 .toss-me img{flex:none;display:block;width:30px;height:30px;aspect-ratio:1;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1.5px #3a5cb8}
 .toss-me.on img{animation:tossnod 1.2s ease-in-out .35s 2}
 @keyframes tossnod{0%,100%{transform:rotate(0)}30%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}}

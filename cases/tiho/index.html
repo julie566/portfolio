@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#18191b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiho: case study</title>
-<meta name="description" content="tiho is my app for people with multiple sclerosis. I built it for the days when even a form is too much. Five versions, two testers, and what I changed after each.">
+<meta name="description" content="Built tiho for people with multiple sclerosis. Five versions, two testers, and what I changed after each.">
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="julie s">
 <meta property="og:title" content="Tiho: case study">
-<meta property="og:description" content="tiho is my app for people with multiple sclerosis. I built it for the days when even a form is too much. Five versions, two testers, and what I changed after each.">
+<meta property="og:description" content="Built tiho for people with multiple sclerosis. Five versions, two testers, and what I changed after each.">
 <meta property="og:url" content="https://julieworks.com/cases/tiho/">
 <meta property="og:image" content="https://julieworks.com/img/og/tiho.jpg">
 <meta property="og:image:width" content="1200">
@@ -484,7 +484,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .pile .card.wide-card{width:290px}
 .pile .card img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
 .pile .card:hover{transform:rotate(var(--r)) scale(1.03)}
-.pile .card.drag{cursor:grabbing;transform:rotate(0) scale(1.06);box-shadow:0 22px 44px rgba(11,31,75,.30);transition:none}
+.pile .card.drag{cursor:grabbing;transform:rotate(var(--tilt,0deg)) scale(1.06);box-shadow:0 22px 44px rgba(11,31,75,.30);transition:transform .16s ease-out,box-shadow .2s var(--ease);animation:pilegrab .32s cubic-bezier(.34,1.56,.64,1)}
 .pile .card:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 
 .flow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:start;margin-top:40px}
@@ -572,57 +572,96 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .ph.live img:first-child{transition:opacity .4s var(--ease)}
 .ph.live.buzz{animation:buzz .28s linear}
 @media (max-width:760px){.phones-row.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pile .card{width:150px}.thread{padding-left:28px}.knot::before{left:-28px}}
-@media (prefers-reduced-motion:reduce){.pile .card{transition:none}}
+/* a light bounce: a small pop when a card is picked up, it leans the way it is pulled, and it lands with a soft squash */
+.pile .card.drop{animation:piledrop .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes pilegrab{0%{scale:1}55%{scale:1.045}100%{scale:1}}
+@keyframes piledrop{0%{scale:1}38%{scale:.955}70%{scale:1.014}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.pile .card{transition:none}.pile .card.drag,.pile .card.drop{animation:none}}
 /* tiho hero: the input line as in the app, and the voice screen above it */
-.tg{--a-ink:#1f2023;--a-mute:#74746f;--a-soft:#f1f0ec;--a-ai:#e9e7fb;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:.9em;width:26em;max-width:100%;margin:0 auto;padding:1.6em 0 .4em;min-height:15em;font-family:"Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;line-height:1.35;text-align:left}
-.tg-card{position:relative;z-index:1;background:#fff;color:var(--a-ink);border-radius:1.4em;padding:1.1em 1.25em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);transition:opacity .35s ease,transform .35s ease}
+@font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:400;src:url("../../fonts/onest-latin-400.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:600;src:url("../../fonts/onest-latin-600.woff2") format("woff2")}
+@font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:700;src:url("../../fonts/onest-latin-700.woff2") format("woff2")}
+.tg{--a-ink:#1f1f24;--a-ink2:#4c4c55;--a-mute:#6b6b73;--a-soft:#ededea;--a-line:#77777f;--a-ok:#2f7d4f;--a-okbg:#e4efe7;--a-okfg:#145c36;position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:.9em;width:26em;max-width:100%;margin:0 auto;padding:1.2em 0 .4em;min-height:23em;font-family:"Onest","Helvetica Neue",Helvetica,Arimo,Arial,sans-serif;line-height:1.35;text-align:left;color:var(--a-ink)}
+:where(.tg) p{margin:0}
+.tg-card{position:relative;z-index:1;background:#fff;color:var(--a-ink);border-radius:1.75em;padding:1.2em 1.25em 1.3em;box-shadow:0 .1em .15em rgba(0,0,0,.05),0 .6em 1.9em rgba(0,0,0,.18);transition:opacity .32s ease,transform .36s cubic-bezier(.2,.8,.2,1)}
 .tg-card.out{opacity:0;transform:translateY(.6em) scale(.98)}
-.tg-k{margin:0;font-size:.8em;color:var(--a-mute)}
-.tg-t{margin:.15em 0 0;font-size:1.35em;font-weight:600;line-height:1.2}
-.tg-s{margin:.25em 0 0;font-size:.92em;color:#3c3d41}
+.tg-v{display:none}
+.tg-card[data-v=q] .tg-q,.tg-card[data-v=day] .tg-day{display:block}
+/* a question of the check-in: one question, answers as large pills */
+.tg-qt{font-size:1.5em;font-weight:700;line-height:1.15;letter-spacing:-.01em}
+.tg-opts{display:flex;flex-wrap:wrap;gap:.5em;margin-top:.8em}
+.tg-o{position:relative;display:inline-flex;align-items:center;gap:.45em;height:2.75em;padding:0 1.05em;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 1px var(--a-line),0 .15em .5em rgba(28,28,41,.06);font-weight:600;white-space:nowrap;transition:background-color .12s ease,color .12s ease,transform .12s ease}
+.tg-o.sel{background:var(--a-ink);color:#fff;box-shadow:none}
+.tg-o.tap,.tg-take.tap{transform:scale(.96)}
+.tg-o.tap::before,.tg-take.tap::before{content:"";position:absolute;inset:0;border-radius:inherit;animation:tgtap .55s ease-out}
+/* the day card: how the day went, one symptom, one medication */
+.tg-k{font-size:.88em;color:var(--a-mute)}
+.tg-t{margin-top:.05em;font-size:1.9em;font-weight:700;line-height:1.15;letter-spacing:-.015em}
+.tg-row{display:flex;align-items:center;gap:.8em;margin-top:.75em}
+.tg-row>span:first-child{flex:1;min-width:0}
+.tg-row>b{font-weight:600;font-size:.9em;min-width:3.4em;text-align:right}
+.tg-m{display:flex;gap:.25em}
+.tg-m i{display:block;width:1.45em;height:.36em;border-radius:99px;background:#e4e4e0}
+.tg-m i.f{background:var(--a-ink)}
+.tg-med{margin-top:.85em;padding-top:.85em;border-top:1px solid #e9e9e5}
+.tg-med b{display:block;font-weight:600}
+.tg-med small{display:block;font-size:.88em;color:var(--a-mute)}
+.tg-take{position:relative;flex:none;display:inline-flex;align-items:center;gap:.4em;height:2.75em;padding:0 1.15em;border-radius:999px;background:var(--a-soft);font-weight:600;transition:background-color .2s ease,color .2s ease,transform .12s ease}
+.tg-take .tg-ck{display:none;width:1.05em;height:1.05em}
+.tg-take .dn{display:none}
+.tg-take.done{background:var(--a-okbg);color:var(--a-okfg)}
+.tg-take.done .tg-ck{display:block}.tg-take.done .dn{display:inline}.tg-take.done .td{display:none}
+/* the note after saving, as in the app: a green tick, what was saved, undo */
+.tg-note{position:absolute;left:.6em;right:.6em;bottom:-.8em;z-index:2;display:flex;align-items:center;gap:.75em;padding:.75em;border-radius:1.4em;background:#fff;box-shadow:0 .12em .5em rgba(28,28,41,.1),0 -.5em 1.75em rgba(28,28,41,.1),0 1.25em 3em rgba(28,28,41,.22);opacity:0;transform:translateY(.8em);transition:opacity .24s ease,transform .3s cubic-bezier(.2,.8,.2,1)}
+.tg-note.on{opacity:1;transform:none}
+.tg-ok{flex:none;width:2.6em;height:2.6em;border-radius:50%;background:var(--a-ok);color:#fff;display:grid;place-items:center}
+.tg-ok .tg-ck{width:1.25em;height:1.25em}
+.tg-nt{flex:1;min-width:0;display:flex;flex-direction:column;font-size:.94em;color:var(--a-ink2)}
+.tg-nt b{font-size:1.06em;font-weight:600;color:var(--a-ink)}
+.tg-undo{flex:none;display:inline-flex;align-items:center;height:2.6em;padding:0 1.1em;border-radius:999px;background:var(--a-soft);font-weight:600}
 .tg-wrap{position:relative;margin-top:2.4em}
-.tg-ring{position:absolute;inset:-.2em;border-radius:999px;background:conic-gradient(from var(--tga,0deg),transparent 0 62%,rgba(39,72,201,.55) 78%,rgba(226,152,112,.75) 90%,transparent 100%);filter:blur(5px);animation:tgspin 5s linear infinite;opacity:.9}
+.tg-ring{position:absolute;inset:-.2em;border-radius:2.1em;background:conic-gradient(from var(--tga,0deg),transparent 0 62%,rgba(39,72,201,.55) 78%,rgba(226,152,112,.75) 90%,transparent 100%);filter:blur(5px);animation:tgspin 5s linear infinite;opacity:.9}
 @property --tga{syntax:"<angle>";inherits:false;initial-value:0deg}
 @keyframes tgspin{to{--tga:360deg}}
 .tg-hole{position:absolute;right:3.5em;bottom:1.875em;width:5.75em;height:6.5em;overflow:hidden;pointer-events:none}
 .tg-masc{position:absolute;left:.5em;bottom:.5em;width:4.75em;height:4.75em;animation:tgpeek 7s cubic-bezier(.2,.8,.2,1) infinite;transform-origin:50% 100%}
 @keyframes tgpeek{0%,12%{transform:translateY(5.6em)}22%,70%{transform:translateY(0) rotate(-4deg)}30%{transform:translateY(-.25em) rotate(3deg)}82%,100%{transform:translateY(5.6em)}}
-.tg-line{position:relative;display:flex;align-items:center;gap:.6em;height:3.75em;padding:0 .4em;border-radius:999px;background:#fff;box-shadow:inset 0 0 0 .14em var(--a-ink);color:var(--a-ink)}
+.tg-line{position:relative;display:flex;align-items:flex-end;gap:.6em;min-height:3.75em;padding:.425em .4em;border-radius:1.875em;background:#fff;box-shadow:inset 0 0 0 .1em var(--a-ink);color:var(--a-ink)}
 .tg-cam{flex:none;width:2.9em;height:2.9em;border-radius:50%;background:var(--a-soft);display:grid;place-items:center}
-.tg-cam svg,.tg-act svg{width:1.2em;height:1.2em}
-.tg-field{flex:1;min-width:0;display:flex;align-items:center;font-size:1.06em;white-space:nowrap;overflow:hidden}
+.tg-cam svg,.tg-act>svg{width:1.2em;height:1.2em}
+.tg-field{flex:1;min-width:0;align-self:center;display:flex;align-items:center;font-size:1.06em;white-space:nowrap;overflow:hidden}
 .tg-ph{color:var(--a-mute)}
+.tg-field.typing{display:block;white-space:normal;padding:.2em 0;line-height:1.3}
 .tg-field.typing .tg-ph{display:none}
 .tg-caret{display:none;flex:none;width:2px;height:1.3em;margin-left:1px;background:var(--a-ink);animation:tgblink 1s steps(1) infinite}
-.tg-field.typing .tg-caret{display:block}
 @keyframes tgblink{50%{opacity:0}}
-.tg-act{flex:none;position:relative;height:2.9em;min-width:2.9em;padding:0;border-radius:999px;background:var(--a-ink);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1em;transition:padding .3s ease}
-.tg-act b{display:none;font-weight:700}
+.tg-act{flex:none;position:relative;height:2.9em;min-width:2.9em;padding:0;border-radius:999px;background:var(--a-ink);color:#fff;display:grid;place-items:center;font-weight:600;font-size:1em;transition:padding .3s ease}
+.tg-act b{display:none;font-weight:600}
 .tg-act.save{padding:0 1.1em}
 .tg-act.save b:not(.st){display:block}
-.tg-act.save svg{display:none}
+.tg-act.save>svg{display:none}
 .tg-act.tap::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:tgtap .55s ease-out}
 @keyframes tgtap{from{box-shadow:0 0 0 0 rgba(39,72,201,.6)}to{box-shadow:0 0 0 .9em rgba(39,72,201,0)}}
-/* voice: the line stays on screen, the mic turns into stop, the voice fills everything above the line */
-.tg-voice{position:absolute;left:-.7em;right:-.7em;top:-.7em;bottom:4.65em;z-index:3;display:flex;flex-direction:column;background:#fff;color:var(--a-ink);border-radius:1.6em;padding:.9em 1.1em 1em;box-shadow:0 .6em 1.9em rgba(0,0,0,.16);opacity:0;transform:scale(.97);transform-origin:50% 100%;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+/* voice: the input stays on screen, the mic turns into stop, the voice screen fills everything above it */
+.tg-voice{position:absolute;left:0;right:0;top:0;bottom:4.65em;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2em;background:linear-gradient(#e7e3fb,#f6f6f4 68%);color:var(--a-ink);border-radius:1.75em;padding:1.2em 1.2em 1.1em;box-shadow:0 .6em 1.9em rgba(0,0,0,.18);opacity:0;transform:scale(.97);transform-origin:50% 100%;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.2,1);pointer-events:none;text-align:center}
 .tg.listen .tg-voice{opacity:1;transform:none}
 .tg-masc{transition:opacity .3s ease}.tg.listen .tg-masc{opacity:0}
-.tg-vh{display:flex;align-items:center;gap:.6em}
-.tg-vh b{font-size:1.1em;font-weight:600}
-.tg-time{display:flex;align-items:center;gap:.35em;font-size:.82em;color:var(--a-mute);font-variant-numeric:tabular-nums}
-.tg-time::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#d9a68c;animation:tgblink 1s steps(1) infinite}
-.tg-bars{display:flex;align-items:center;justify-content:center;gap:.42em;height:3.6em;margin:auto 0}
-.tg-bars i{display:block;width:.38em;height:100%;border-radius:.2em;background:var(--a-ink);transform:scaleY(.3);animation:tgbar .8s ease-in-out infinite alternate}
-.tg-bars i:nth-child(2){animation-delay:-.2s}.tg-bars i:nth-child(3){animation-delay:-.5s}.tg-bars i:nth-child(4){animation-delay:-.1s}.tg-bars i:nth-child(5){animation-delay:-.65s}.tg-bars i:nth-child(6){animation-delay:-.35s}.tg-bars i:nth-child(7){animation-delay:-.55s}.tg-bars i:nth-child(8){animation-delay:-.25s}.tg-bars i:nth-child(9){animation-delay:-.7s}.tg-bars i:nth-child(10){animation-delay:-.05s}.tg-bars i:nth-child(11){animation-delay:-.45s}
+.tg-vt{font-size:1.5em;font-weight:700;line-height:1.15}
+.tg-time{font-size:1em;color:var(--a-ink2);font-variant-numeric:tabular-nums}
+.tg-bars{display:flex;align-items:center;justify-content:center;gap:.3em;height:4.4em;margin:.9em 0 1em}
+.tg-bars i{display:block;width:.2em;height:100%;border-radius:.2em;background:var(--a-ink);transform:scaleY(.3);animation:tgbar .8s ease-in-out infinite alternate}
+.tg-bars i:nth-child(2){animation-delay:-.2s}.tg-bars i:nth-child(3){animation-delay:-.5s}.tg-bars i:nth-child(4){animation-delay:-.1s}.tg-bars i:nth-child(5){animation-delay:-.65s}.tg-bars i:nth-child(6){animation-delay:-.35s}.tg-bars i:nth-child(7){animation-delay:-.55s}.tg-bars i:nth-child(8){animation-delay:-.25s}.tg-bars i:nth-child(9){animation-delay:-.7s}.tg-bars i:nth-child(10){animation-delay:-.05s}.tg-bars i:nth-child(11){animation-delay:-.45s}.tg-bars i:nth-child(12){animation-delay:-.3s}.tg-bars i:nth-child(13){animation-delay:-.6s}.tg-bars i:nth-child(14){animation-delay:-.15s}.tg-bars i:nth-child(15){animation-delay:-.5s}.tg-bars i:nth-child(16){animation-delay:-.75s}.tg-bars i:nth-child(17){animation-delay:-.4s}
 @keyframes tgbar{to{transform:scaleY(1)}}
-.tg-ai{display:flex;gap:.5em;padding:.5em .8em;border-radius:.8em;background:var(--a-ai);font-size:.8em}
-.tg-rec{display:none;color:var(--a-mute)}
-.tg.listen .tg-ph{display:none}.tg.listen .tg-rec{display:inline}
-.tg-act .st{display:none;align-items:center;gap:.45em;font-weight:700}
+.tg-ai{font-size:.82em;color:var(--a-ink2)}
+.tg-rec{display:none;align-items:center;gap:.5em;color:var(--a-ink2)}
+.tg-rec::before{content:"";width:.55em;height:.55em;border-radius:50%;background:#d9a68c;animation:tgblink 1s steps(1) infinite}
+.tg.listen .tg-ph{display:none}.tg.listen .tg-rec{display:inline-flex}
+.tg-act .st{display:none;align-items:center;gap:.45em;font-weight:600}
 .tg-act .st::before{content:"";width:.7em;height:.7em;border-radius:.15em;background:currentColor}
-.tg-act.stop{padding:0 1.1em}.tg-act.stop .st{display:flex}.tg-act.stop svg{display:none}
-@media (prefers-reduced-motion:reduce){.tg-ring,.tg-masc,.tg-caret,.tg-bars i,.tg-time::before{animation:none}.tg-card,.tg-voice{transition:none}}
-.plate .tg{font-size:16px}
+.tg-act.stop{padding:0 1.1em}.tg-act.stop .st{display:flex}.tg-act.stop>svg{display:none}
+@media (prefers-reduced-motion:reduce){.tg-ring,.tg-masc,.tg-caret,.tg-bars i,.tg-rec::before{animation:none}.tg-card,.tg-voice,.tg-o,.tg-take,.tg-note{transition:none}}
+.title .lead{margin:20px 0 0;max-width:34em;font-size:clamp(18px,1.7vw,22px);line-height:1.4;color:var(--ink)}
+.plate .tg{font-size:min(16px,max(12px,calc((100vh - 330px) / 27)))}
 @media (max-width:520px){.plate .tg{font-size:13px}}
 </style>
 <style>
@@ -663,7 +702,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 body{padding-bottom:88px}
 </style>
 <link rel="stylesheet" href="../../side.css">
-<link rel="stylesheet" href="../../toss.css?v=5">
+<link rel="stylesheet" href="../../toss.css?v=6">
 <link rel="stylesheet" href="../../mail.css">
 </head>
 <body>
@@ -691,17 +730,17 @@ body{padding-bottom:88px}
     <div class="plate pad" data-media>
       <div class="toss" aria-hidden="true"><span class="tc m"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb2" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb2)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg></span></div>
       <div class="tg" aria-hidden="true">
-        <div class="tg-card"><p class="tg-k">saved</p><p class="tg-t">numb fingers, strong</p><p class="tg-s">today, after a hot shower</p></div>
+        <div class="tg-card" data-v="q"><div class="tg-v tg-q"><p class="tg-qt">how are you today?</p><div class="tg-opts"><span class="tg-o">very hard</span><span class="tg-o">worse than usual</span><span class="tg-o">as usual</span><span class="tg-o">better than usual</span><span class="tg-o">good</span></div></div><div class="tg-v tg-day"><p class="tg-k">today</p><p class="tg-t">as usual</p><p class="tg-row"><span>fatigue</span><i class="tg-m"><i class="f"></i><i class="f"></i><i class="f"></i></i><b>strong</b></p><p class="tg-row tg-med"><span><b>vitamin D</b><small>every day</small></span><span class="tg-take"><svg class="tg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="td">take</span><span class="dn">taken</span></span></p></div><div class="tg-note"><span class="tg-ok"><svg class="tg-ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><span class="tg-nt"><b>saved</b><span>numbness. today, 9:14 AM</span><span>read by AI, please check</span></span><span class="tg-undo">undo</span></div></div>
         <div class="tg-wrap">
           <span class="tg-hole"><svg class="tg-masc" data-tc="0" data-say="hey, help lil guy escape" viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mb" cx="40%" cy="32%" r="74%"><stop offset="0" stop-color="#FFF3EA"/><stop offset=".58" stop-color="#F6C9A9"/><stop offset="1" stop-color="#E29870"/></radialGradient></defs><path d="M59 21c-3.5-8 .5-14.5 9-16-.4 6.5-3.6 11.8-9 16z" fill="#E29870"/><path d="M60 20c23 0 39 19 39 45 0 23-16 39-39 39S21 88 21 65c0-26 16-45 39-45z" fill="url(#mb)"/><ellipse cx="39" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><ellipse cx="81" cy="72.5" rx="7" ry="4" fill="#EC8565" opacity=".55"/><path d="M43.5 63q4.5-6 9 0M67.5 63q4.5-6 9 0" stroke="#4A3226" stroke-width="3.2" stroke-linecap="round" fill="none"/><path d="M52.5 70.5q7.5 8.5 15 0z" fill="#4A3226"/></svg></span>
           <div class="tg-ring"></div>
           <div class="tg-line"><span class="tg-cam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.5h3.2L9 6h6l1.8 2.5H20v10H4z"/><circle cx="12" cy="13" r="3.2"/></svg></span><span class="tg-field"><span class="tg-ph">say or type</span><span class="tg-rec">recording</span><span class="tg-txt"></span><span class="tg-caret"></span></span><span class="tg-act"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3"/><path d="M6 11.5a6 6 0 0 0 12 0M12 17.5V21"/></svg><b>save</b><b class="st">stop</b></span></div>
         </div>
-        <div class="tg-voice"><span class="tg-vh"><b>listening</b><span class="tg-time">0:00</span></span><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-ai">✦ AI turns speech into text. It can mishear, so check before saving</span></div>
+        <div class="tg-voice"><b class="tg-vt">listening</b><span class="tg-time">0:00</span><span class="tg-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span class="tg-ai">the text appears in the input, you can fix it there</span></div>
       </div>
     </div>
     <figcaption class="stage-bar">
-      <span class="stage-cap"><b>the idea in one picture</b></span>
+      <span class="stage-cap"></span>
       <button class="icon-btn" id="genToggle" type="button" aria-label="Pause the animation">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path id="genIcon" d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
       </button>
@@ -711,11 +750,12 @@ body{padding-bottom:88px}
 
 <main>
   <div class="wrap title">
-    <h1 id="h1">tiho is my app for people with multiple sclerosis. I built it for the days when even a form is too much</h1>
+    <h1 id="h1">built tiho for people with multiple sclerosis</h1>
+    <p class="lead">A daily check-in for symptoms and meds. It takes about a minute, mostly taps. On a rough day the app switches itself to a simpler screen, and there’s always a two-week summary ready for the doctor.</p>
     <dl class="meta">
       <div><dt>role</dt><dd>everything: research, design, prototype in code</dd></div>
       <div><dt>when</dt><dd>September to December 2026</dd></div>
-      <div><dt>product</dt><dd>a companion app, not a medical one</dd></div>
+      <div><dt>product</dt><dd>a companion app</dd></div>
       <div><dt>status</dt><dd><a class="ulink" href="https://tihoapp.github.io/tiho/" target="_blank" rel="noopener">web prototype</a>, final version in testing</dd></div>
     </dl>
   </div>
@@ -723,7 +763,7 @@ body{padding-bottom:88px}
   <section id="why" class="wrap sec">
     <p class="label">why</p>
     <h2 data-reveal>this one is personal</h2>
-    <p data-reveal>I have an autoimmune condition myself, and I like being an advocate on this topic. So when I ran an accessibility design sprint about multiple sclerosis, I could not stop at the one flow the sprint asked for. I kept going and designed the whole product.</p>
+    <p data-reveal>I have an autoimmune condition myself, and I like being an advocate on this topic.</p>
     <p data-reveal>I started with one bold guess about the interface, tested it, and was half wrong. This case is that line of thinking, with the places where I changed my mind.</p>
   </section>
 
@@ -741,11 +781,11 @@ body{padding-bottom:88px}
 
       <article class="knot" data-reveal>
         <p class="kn">I guessed</p>
-        <h2>what if there is no form at all, only one line?</h2>
+        <h2>what if there is no form at all, only one input?</h2>
         <p>You say or type how you feel, the way you would text a friend. The app sorts it out: a symptom, a meal, a question for the doctor. Then the screen rebuilds itself around what you need right now. This is what people call generative UI.</p>
         <p>My theory was simple. A tired head cannot scan a screen and choose. So the lightest interface is almost no interface: nothing to read, nothing to pick, just say it.</p>
         <div class="phones-row">
-          <figure><div class="ph live" data-frames='[["img/v5_log.jpg", null], ["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", null]]'><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3 of the app. One input line at the bottom. A message above it says: saved, numb fingers, strong, today after a hot shower, with edit and undo buttons."></div><figcaption>one sentence in. the app saves a symptom, its strength and the context</figcaption></figure>
+          <figure><div class="ph live" data-frames='[["img/v5_log.jpg", null], ["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", null]]'><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3 of the app. One input at the bottom. A message above it says: saved, numb fingers, strong, today after a hot shower, with edit and undo buttons."></div><figcaption>one sentence in. the app saves a symptom, its strength and the context</figcaption></figure>
           <figure><div class="ph live" data-frames='[["img/v5_answer.jpg", null], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]'><img loading="lazy" src="img/v5_answer.jpg" width="600" height="1301" alt="The same screen after the question: when were my fingers numb last? The app shows a small card with the count for 30 days, a strip of days and the last time."></div><figcaption>a question in. the app builds an answer from your own entries</figcaption></figure>
         </div>
       </article>
@@ -756,14 +796,14 @@ body{padding-bottom:88px}
         <ul class="src">
           <li><a class="ulink" href="https://www.nngroup.com/articles/generative-ui/" target="_blank" rel="noopener">Nielsen Norman Group</a> describes the shift: the designer stops drawing every screen and starts setting goals and limits for the system. That matched my plan: a fixed frame, and an answer area built from a small set of ready parts.</li>
           <li><a class="ulink" href="https://research.google/blog/generative-ui-a-rich-custom-visual-interactive-user-experience-for-any-prompt/" target="_blank" rel="noopener">Google Research</a> tested it in 2025. People clearly preferred generated interfaces to a plain text answer. Screens made by human experts still scored highest.</li>
-          <li>And one old rule pulled the other way. <a class="ulink" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Recognition is easier than recall</a>. An empty line asks you to recall. I noted it and moved on. That was a mistake.</li>
+          <li>And one old rule pulled the other way. <a class="ulink" href="https://www.nngroup.com/articles/ten-usability-heuristics/" target="_blank" rel="noopener">Recognition is easier than recall</a>. An empty input asks you to recall. I noted it and moved on. That was a mistake.</li>
         </ul>
       </article>
 
       <article class="knot" data-reveal>
         <p class="kn">I tested</p>
         <h2>two people broke the idea in two different ways</h2>
-        <p>The first tester saw a text line at the bottom of a phone and expected a messenger. He looked for a history of messages. There was none, on purpose. But the screen promised one.</p>
+        <p>The first tester saw a text input at the bottom of a phone and expected a messenger. He looked for a history of messages. There was none, on purpose. But the screen promised one.</p>
         <p>Then a person with MS used the app for several days and told me what it was like. Her words, translated from Russian:</p>
         <div class="said">
           <blockquote><p>My eyes scatter. I feel I should say something. But what?</p></blockquote>
@@ -781,8 +821,8 @@ body{padding-bottom:88px}
         <p class="hint">tap a screen to see it large and watch it being used</p>
         <div class="vers" id="vers">
           <button type="button" class="ver on" data-frames='[["img/v1.jpg", [50, 85]], ["img/v1_1.jpg", [27, 59]], ["img/v1_2.jpg", null]]' data-cap="<b>version 1.</b> late September. wireframes: a big “Log” button and tiles to tap"><img src="img/v1.jpg" width="393" height="852" alt="Version 1: a grey wireframe with a large Log button."><span>1</span></button>
-          <button type="button" class="ver" data-frames='[["img/v4.jpg", [22.5, 35.7]], ["img/v4_1.jpg", null]]' data-cap="<b>version 2.</b> one card a day. the input line appears, next to tabs and cards"><img loading="lazy" src="img/v4.jpg" width="390" height="844" alt="Version 2: a question card, a list of entries and an input line above three tabs."><span>2</span></button>
-          <button type="button" class="ver" data-frames='[["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]' data-cap="<b>version 3.</b> early November. one screen, no tabs. the line does everything"><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3: one screen with one input line."><span>3</span></button>
+          <button type="button" class="ver" data-frames='[["img/v4.jpg", [22.5, 35.7]], ["img/v4_1.jpg", null]]' data-cap="<b>version 2.</b> one card a day. the input appears, next to tabs and cards"><img loading="lazy" src="img/v4.jpg" width="390" height="844" alt="Version 2: a question card, a list of entries and an input above three tabs."><span>2</span></button>
+          <button type="button" class="ver" data-frames='[["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]' data-cap="<b>version 3.</b> early November. one screen, no tabs. the input does everything"><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3: one screen with one input."><span>3</span></button>
           <button type="button" class="ver" data-frames='[["img/v6_0.jpg", [49.5, 94.4]], ["img/v6.jpg", null]]' data-cap="<b>version 4.</b> after the first tester: today’s entries stay on screen"><img loading="lazy" src="img/v6.jpg" width="600" height="1301" alt="Version 4: the entries of the day are listed inside the day card."><span>4</span></button>
           <button type="button" class="ver" data-frames='[["img/v10_home0.jpg", [50, 34.1]], ["img/v10_q1.jpg", [50, 36.2]], ["img/v10_q2.jpg", [50, 27.8]], ["img/v10_day.jpg", null]]' data-cap="<b>version 5, the final one.</b> December. after the second tester: a check-in by taps, one question per screen, and a simple screen for hard days"><img loading="lazy" src="img/v10_day.jpg" width="600" height="1300" alt="Version 5, the final one: the day screen with today’s check-in, each symptom with its level, and two medications."><span>5</span></button>
         </div>
@@ -792,9 +832,9 @@ body{padding-bottom:88px}
       <article class="knot" data-reveal>
         <p class="kn">the final version</p>
         <h2>taps first</h2>
-        <p>The line is still there. It just isn’t the whole app anymore. Everything below comes from something a tester said or did.</p>
+        <p>The input is still there. It just isn’t the whole app anymore. Everything below comes from something a tester said or did.</p>
         <div class="flow">
-          <figure><div class="ph live" data-frames='[["img/v10_ob1.jpg", [50, 81.8]], ["img/v10_ob2.jpg", [50, 93.6]], ["img/v10_ob3.jpg", [50, 93.6]], ["img/v10_home0.jpg", null]]'><img loading="lazy" src="img/v10_ob1.jpg" width="600" height="1300" alt="The first screen of the app. The mascot, the line: check in on how you are, in a minute a day, and two buttons: start and try with sample data. Then two setup steps: what bothers you, with symptoms as large chips, and what do you take, with two medications added."></div></figure>
+          <figure><div class="ph live" data-frames='[["img/v10_ob1.jpg", [50, 81.8]], ["img/v10_ob2.jpg", [50, 93.6]], ["img/v10_ob3.jpg", [50, 93.6]], ["img/v10_home0.jpg", null]]'><img loading="lazy" src="img/v10_ob1.jpg" width="600" height="1300" alt="The first screen of the app. The mascot, the title: check in on how you are, in a minute a day, and two buttons: start and try with sample data. Then two setup steps: what bothers you, with symptoms as large chips, and what do you take, with two medications added."></div></figure>
           <div class="ft">
             <h3>setup asks only what the check-in needs</h3>
             <dl>
@@ -804,12 +844,12 @@ body{padding-bottom:88px}
           </div>
         </div>
         <div class="flow">
-          <figure><div class="ph live" data-frames='[["img/v10_q1.jpg", [50, 36.2]], ["img/v10_q1s.jpg", null], ["img/v10_q2.jpg", [50, 27.8]], ["img/v10_done.jpg", null], ["img/v10_day.jpg", null]]'><img loading="lazy" src="img/v10_q1.jpg" width="600" height="1300" alt="The daily check-in, question 1 of 6: how are you today? Five large answers from very hard to good. Below, the input line says: or in your own words. After a tap the next question asks about numbness today, with answers no, mild, noticeable, strong and skip."></div></figure>
+          <figure><div class="ph live" data-frames='[["img/v10_q1.jpg", [50, 36.2]], ["img/v10_q1s.jpg", null], ["img/v10_q2.jpg", [50, 27.8]], ["img/v10_done.jpg", null], ["img/v10_day.jpg", null]]'><img loading="lazy" src="img/v10_q1.jpg" width="600" height="1300" alt="The daily check-in, question 1 of 6: how are you today? Five large answers from very hard to good. Below, the input says: or in your own words. After a tap the next question asks about numbness today, with answers no, mild, noticeable, strong and skip."></div></figure>
           <div class="ft">
             <h3>one question per screen</h3>
             <dl>
               <div><dt>decision</dt><dd>The day starts with a check-in built from your own list. One question per screen, answers from “no” to “strong”, and a symptom can be skipped. From the second day, one tap on “same as yesterday” repeats the last check-in.</dd></div>
-              <div><dt>why</dt><dd>“My eyes scatter. I feel I should say something. But what?” An empty line asks you to recall. A short list of answers only asks you to recognise.</dd></div>
+              <div><dt>why</dt><dd>“My eyes scatter. I feel I should say something. But what?” An empty input asks you to recall. A short list of answers only asks you to recognise.</dd></div>
             </dl>
           </div>
         </div>
@@ -847,22 +887,22 @@ body{padding-bottom:88px}
         <div class="dec">
           <h3>AI is marked wherever it reads</h3>
           <dl>
-            <div><dt>decision</dt><dd>You can also talk to it or take a photo of your plate. What you say shows up in the line as text, so you can fix it before you save. A photo comes back as a few guesses, and you tap off the ones that are wrong. Anything the app read this way is marked “read by AI, please check”.</dd></div>
+            <div><dt>decision</dt><dd>You can also talk to it or take a photo of your plate. What you say shows up in the input as text, so you can fix it before you save. A photo comes back as a few guesses, and you tap off the ones that are wrong. Anything the app read this way is marked “read by AI, please check”.</dd></div>
             <div><dt>why</dt><dd>Reading speech and photos is where the app can be wrong without the person noticing. So the result is always shown before or right after it is saved, with undo next to it.</dd></div>
           </dl>
         </div>
         <div class="phones-row">
-          <figure><div class="ph live" data-frames='[["img/v10_voice1.jpg", [84, 95.4]], ["img/v10_voice2.jpg", [83.8, 86.2]], ["img/v10_voice3.jpg", null]]'><img loading="lazy" src="img/v10_voice1.jpg" width="600" height="1300" alt="Voice input. The screen above the line says listening, with a timer, sound bars and a note: the text appears in the line, you can fix it there. The line says recording and its mic button has turned into stop. After stop the sentence sits in the line with a save button, and after save a note says: saved, numbness, read by AI, please check, with undo."></div></figure>
+          <figure><div class="ph live" data-frames='[["img/v10_voice1.jpg", [84, 95.4]], ["img/v10_voice2.jpg", [83.8, 86.2]], ["img/v10_voice3.jpg", null]]'><img loading="lazy" src="img/v10_voice1.jpg" width="600" height="1300" alt="Voice input. The screen above the input says listening, with a timer, sound bars and a note: the text appears in the input, you can fix it there. The input says recording and its mic button has turned into stop. After stop the sentence sits in the input with a save button, and after save a note says: saved, numbness, read by AI, please check, with undo."></div></figure>
           <figure><div class="ph live" data-frames='[["img/v10_photo1.jpg", [24.4, 66.4]], ["img/v10_photo2.jpg", [50, 83.6]], ["img/v10_photo3.jpg", null]]'><img loading="lazy" src="img/v10_photo1.jpg" width="600" height="1300" alt="Food photo. A sheet shows the photo and three guesses: pasta, tomatoes, herbs, each switched on, with the meal and time and a note: read by AI, please check. Herbs is removed with a tap, then the entry is saved as pasta, tomatoes, lunch."></div></figure>
         </div>
       </article>
 
       <article class="knot last" data-reveal>
         <p class="kn">what I think now</p>
-        <h2>the guess survived, in a smaller role</h2>
+        <h2>half of the guess survived</h2>
         <div class="princ two">
           <div><h3>kept: one way in</h3><p>Nobody chooses between a symptom form, a food form and a notes form. One sentence or a photo of lunch is enough. Both testers kept using that</p></div>
-          <div><h3>changed: taps first, the line second</h3><p>I wanted to bring the mental load to zero and went too far. An empty line does not remove the work, it hands it to the person. The check-in is now the default</p></div>
+          <div><h3>changed: taps first, the input second</h3><p>I wanted to bring the mental load to zero and went too far. An empty input does not remove the work, it hands it to the person. The check-in is now the default</p></div>
           <div><h3>kept: the screen follows the day</h3><p>On a very hard day the check-in gets shorter and the app becomes one question and one button. The interface still changes with what you need, now by a rule you can see and switch off</p></div>
           <div><h3>changed: no conclusions</h3><p>The app once connected two things that had nothing to do with each other. Now it only shows what happened together, and says when it could be a coincidence</p></div>
         </div>
@@ -1018,30 +1058,32 @@ body{padding-bottom:88px}
     }
   }
   function $(id){return document.getElementById(id);}
-  // tiho hero: type or speak into the line, save, the card above changes
+  // tiho hero: answer a question with a tap, see the day, mark a medication, then say one thing out loud
   function tihoGen(el){
-    var q=function(s){return el.querySelector(s);},card=q('.tg-card'),K=q('.tg-k'),T=q('.tg-t'),S=q('.tg-s'),field=q('.tg-field'),txt=q('.tg-txt'),act=q('.tg-act'),tm=q('.tg-time');
-    var steps=[{say:'pasta and salad for lunch',k:'saved',t:'lunch: pasta, salad',s:'today, 1:40 PM'},
-      {voice:1,say:'fingers really numb after a shower',k:'saved',t:'numb fingers, strong',s:'today, after a hot shower'},
-      {say:'when were my fingers numb last?',k:'from your entries',t:'yesterday, 8:47 PM',s:'3 times in 30 days, each time after heat'},
-      {say:'ask the doctor about heat',k:'for the doctor',t:'question added',s:'“is the numbness related to heat?”'}];
-    var tok=0,n=0;
+    var q=function(s){return el.querySelector(s);},card=q('.tg-card'),qt=q('.tg-qt'),opts=q('.tg-opts'),take=q('.tg-take'),sub=q('.tg-med small'),note=q('.tg-note'),field=q('.tg-field'),txt=q('.tg-txt'),act=q('.tg-act'),tm=q('.tg-time');
+    var Q=[['how are you today?',['very hard','worse than usual','as usual','better than usual','good'],2],['fatigue today?',['no','mild','noticeable','strong'],3]];
+    var SAY='my fingers went numb after a hot shower',tok=0;
     function wait(ms,t){return new Promise(function(ok,no){setTimeout(function(){t===tok?ok():no();},ms);});}
-    function tap(){act.classList.remove('tap');void act.offsetWidth;act.classList.add('tap');}
-    function clear(){txt.textContent='';field.classList.remove('typing');act.classList.remove('save','tap','stop');el.classList.remove('listen');tm.textContent='0:00';}
+    function tap(x){x.classList.remove('tap');void x.offsetWidth;x.classList.add('tap');setTimeout(function(){x.classList.remove('tap');},560);}
+    function ask(i){qt.textContent=Q[i][0];opts.innerHTML=Q[i][1].map(function(o){return '<span class="tg-o">'+o+'</span>';}).join('');}
+    function line(){txt.textContent='';field.classList.remove('typing');act.classList.remove('save','tap','stop');el.classList.remove('listen');tm.textContent='0:00';}
+    function med(){take.classList.remove('done','tap');sub.textContent='every day';}
+    function reset(){line();med();ask(0);note.classList.remove('on');card.setAttribute('data-v','q');card.classList.remove('out');}
+    async function swap(v,fn,t){card.classList.add('out');await wait(360,t);if(fn)fn();card.setAttribute('data-v',v);card.classList.remove('out');}
+    async function pick(i,t){var o=opts.children[Q[i][2]];await wait(1400,t);tap(o);o.classList.add('sel');await wait(800,t);}
     async function loop(t){
-      try{for(;;){var s=steps[n%steps.length];
-        await wait(900,t);
-        if(s.voice){tap();await wait(450,t);el.classList.add('listen');act.classList.add('stop');
-          for(var sec=1;sec<=3;sec++){await wait(1000,t);tm.textContent='0:0'+sec;}await wait(300,t);
-          tap();await wait(280,t);el.classList.remove('listen');act.classList.remove('stop');await wait(350,t);
-          field.classList.add('typing');txt.textContent=s.say;act.classList.add('save');await wait(1300,t);}
-        else{field.classList.add('typing');for(var c=1;c<=s.say.length;c++){txt.textContent=s.say.slice(0,c);if(c===1)act.classList.add('save');await wait(42,t);}await wait(700,t);}
-        tap();await wait(300,t);card.classList.add('out');await wait(360,t);
-        K.textContent=s.k;T.textContent=s.t;S.textContent=s.s;clear();card.classList.remove('out');n++;await wait(1700,t);}
+      try{for(;;){
+        await pick(0,t);await swap('q',function(){ask(1);},t);await pick(1,t);
+        await swap('day',null,t);await wait(1500,t);tap(take);take.classList.add('done');sub.textContent='at 9:12 AM';await wait(1700,t);
+        tap(act);await wait(450,t);el.classList.add('listen');act.classList.add('stop');
+        for(var sec=1;sec<=3;sec++){await wait(1000,t);tm.textContent='0:0'+sec;}await wait(300,t);
+        tap(act);await wait(280,t);el.classList.remove('listen');act.classList.remove('stop');await wait(350,t);
+        field.classList.add('typing');txt.textContent=SAY;act.classList.add('save');await wait(1500,t);
+        tap(act);await wait(300,t);line();note.classList.add('on');await wait(3000,t);
+        await swap('q',function(){ask(0);med();note.classList.remove('on');},t);}
       }catch(e){}
     }
-    return {play:function(){tok++;clear();loop(tok);},stop:function(){tok++;clear();}};
+    return {play:function(){tok++;reset();loop(tok);},stop:function(){tok++;reset();}};
   }
   (function(){
     var el=document.querySelector('.plate .tg'),tog=$('genToggle'),ico=$('genIcon');if(!el)return;
@@ -1097,12 +1139,14 @@ body{padding-bottom:88px}
   })();
   (function(){
     var pile=$('pile');if(!pile)return;var z=10;
-    all('.card',pile).forEach(function(c){var sx,sy,ox,oy,moved=false;
+    var calm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    all('.card',pile).forEach(function(c){var sx,sy,ox,oy,moved=false,lx=0,tt=null;
       function front(){c.style.zIndex=++z;}
-      c.addEventListener('pointerdown',function(e){front();sx=e.clientX;sy=e.clientY;ox=c.offsetLeft;oy=c.offsetTop;moved=false;c.setPointerCapture(e.pointerId);c.classList.add('drag');});
+      c.addEventListener('pointerdown',function(e){front();sx=lx=e.clientX;sy=e.clientY;c.classList.remove('drop');ox=c.offsetLeft;oy=c.offsetTop;moved=false;c.setPointerCapture(e.pointerId);c.classList.add('drag');});
       c.addEventListener('pointermove',function(e){if(!c.classList.contains('drag'))return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
+        if(!calm){c.style.setProperty('--tilt',Math.max(-7,Math.min(7,(e.clientX-lx)*.8))+'deg');lx=e.clientX;clearTimeout(tt);tt=setTimeout(function(){c.style.setProperty('--tilt','0deg');},90);}
         var nx=Math.max(-40,Math.min(pile.clientWidth-c.offsetWidth+40,ox+dx)),ny=Math.max(-30,Math.min(pile.clientHeight-80,oy+dy));c.style.left=nx+'px';c.style.top=ny+'px';});
-      function end(){c.classList.remove('drag');}
+      function end(){if(!c.classList.contains('drag'))return;c.classList.remove('drag');clearTimeout(tt);c.style.removeProperty('--tilt');if(moved&&!calm){c.classList.add('drop');setTimeout(function(){c.classList.remove('drop');},520);}}
       c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
       c.addEventListener('click',front);
       c.addEventListener('keydown',function(e){var d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();front();c.style.left=(c.offsetLeft+d[0])+'px';c.style.top=(c.offsetTop+d[1])+'px';});
@@ -1123,7 +1167,7 @@ body{padding-bottom:88px}
 })();
 </script>
 <nav class="dock" aria-label="Main"><a href="../../">works</a><a class="on" href="#" aria-current="page" title="back to the top">tiho</a><a href="../../about/">about</a></nav>
-<script src="../../toss.js?v=6"></script>
+<script src="../../toss.js?v=7"></script>
 <script src="../../side.js"></script>
 <script src="../../mail.js"></script>
 <link rel="stylesheet" href="../../chat.css">

@@ -484,7 +484,7 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .pile .card.wide-card{width:290px}
 .pile .card img{display:block;width:100%;height:auto;pointer-events:none;user-select:none}
 .pile .card:hover{transform:rotate(var(--r)) scale(1.03)}
-.pile .card.drag{cursor:grabbing;transform:rotate(var(--tilt,0deg)) scale(1.06);box-shadow:0 22px 44px rgba(11,31,75,.30);transition:transform .16s ease-out,box-shadow .2s var(--ease);animation:pilegrab .32s cubic-bezier(.34,1.56,.64,1)}
+.pile .card.drag{cursor:grabbing;transform:rotate(var(--tilt,0deg)) scale(1.06);box-shadow:0 22px 44px rgba(11,31,75,.30);transition:transform .34s cubic-bezier(.3,1.9,.5,1),box-shadow .2s var(--ease);animation:pilegrab .46s ease-out}
 .pile .card:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 
 .flow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:start;margin-top:40px}
@@ -573,9 +573,9 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .ph.live.buzz{animation:buzz .28s linear}
 @media (max-width:760px){.phones-row.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pile .card{width:150px}.thread{padding-left:28px}.knot::before{left:-28px}}
 /* a light bounce: a small pop when a card is picked up, it leans the way it is pulled, and it lands with a soft squash */
-.pile .card.drop{animation:piledrop .5s cubic-bezier(.3,.7,.3,1)}
-@keyframes pilegrab{0%{scale:1}55%{scale:1.045}100%{scale:1}}
-@keyframes piledrop{0%{scale:1}38%{scale:.955}70%{scale:1.014}100%{scale:1}}
+.pile .card.drop{animation:piledrop .62s ease-out}
+@keyframes pilegrab{0%{scale:.96}38%{scale:1.09}68%{scale:.985}100%{scale:1}}
+@keyframes piledrop{0%{scale:1;translate:0 0}30%{scale:.92;translate:0 5px}58%{scale:1.035;translate:0 -4px}80%{scale:.99;translate:0 1px}100%{scale:1;translate:0 0}}
 @media (prefers-reduced-motion:reduce){.pile .card{transition:none}.pile .card.drag,.pile .card.drop{animation:none}}
 /* tiho hero: the input line as in the app, and the voice screen above it */
 @font-face{font-family:"Onest";font-style:normal;font-display:swap;font-weight:400;src:url("../../fonts/onest-latin-400.woff2") format("woff2")}
@@ -935,8 +935,8 @@ body{padding-bottom:88px}
   <section id="fun" class="sec">
     <div class="wrap">
       <p class="label">fun fact</p>
-      <h2 data-reveal>the sprint this app grew out of was mine too</h2>
-      <p data-reveal>I organised it for Pixel Panic, a design community I co-founded. Two weeks, online, free. 65 designers signed up, 23 made it to the final, five mentors reviewed every project. No places and no prizes: every participant who reached the final got a card with a mentor’s comment, and four teams got a “mentors’ choice” mark.</p>
+      <h2 data-reveal>this app grew out of a sprint I ran</h2>
+      <p data-reveal>It was for Pixel Panic, a design community I co-founded. Two weeks, online, free to join. 65 designers signed up, 23 made it to the final, and five mentors reviewed every project. We didn’t rank anyone or hand out prizes. Everyone in the final got a card with a mentor’s comment, and four teams got a “mentors’ choice” mark.</p>
       <p class="hint" data-reveal>photos from the final call and the cards we made. drag them around</p>
     </div>
     <div class="wide">
@@ -1144,9 +1144,9 @@ body{padding-bottom:88px}
       function front(){c.style.zIndex=++z;}
       c.addEventListener('pointerdown',function(e){front();sx=lx=e.clientX;sy=e.clientY;c.classList.remove('drop');ox=c.offsetLeft;oy=c.offsetTop;moved=false;c.setPointerCapture(e.pointerId);c.classList.add('drag');});
       c.addEventListener('pointermove',function(e){if(!c.classList.contains('drag'))return;var dx=e.clientX-sx,dy=e.clientY-sy;if(Math.abs(dx)+Math.abs(dy)>4)moved=true;
-        if(!calm){c.style.setProperty('--tilt',Math.max(-7,Math.min(7,(e.clientX-lx)*.8))+'deg');lx=e.clientX;clearTimeout(tt);tt=setTimeout(function(){c.style.setProperty('--tilt','0deg');},90);}
+        if(!calm){c.style.setProperty('--tilt',Math.max(-11,Math.min(11,(e.clientX-lx)*1.1))+'deg');lx=e.clientX;clearTimeout(tt);tt=setTimeout(function(){c.style.setProperty('--tilt','0deg');},110);}
         var nx=Math.max(-40,Math.min(pile.clientWidth-c.offsetWidth+40,ox+dx)),ny=Math.max(-30,Math.min(pile.clientHeight-80,oy+dy));c.style.left=nx+'px';c.style.top=ny+'px';});
-      function end(){if(!c.classList.contains('drag'))return;c.classList.remove('drag');clearTimeout(tt);c.style.removeProperty('--tilt');if(moved&&!calm){c.classList.add('drop');setTimeout(function(){c.classList.remove('drop');},520);}}
+      function end(){if(!c.classList.contains('drag'))return;c.classList.remove('drag');clearTimeout(tt);c.style.removeProperty('--tilt');if(moved&&!calm){c.classList.add('drop');setTimeout(function(){c.classList.remove('drop');},640);}}
       c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
       c.addEventListener('click',front);
       c.addEventListener('keydown',function(e){var d={ArrowLeft:[-24,0],ArrowRight:[24,0],ArrowUp:[0,-24],ArrowDown:[0,24]}[e.key];if(!d)return;e.preventDefault();front();c.style.left=(c.offsetLeft+d[0])+'px';c.style.top=(c.offsetTop+d[1])+'px';});

@@ -9,13 +9,13 @@
 <meta name="theme-color" content="#18191b">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tiho: case study</title>
-<meta name="description" content="tiho is my own app for people with multiple sclerosis. I started with one bold guess about the interface, tested it, and was half wrong.">
+<meta name="description" content="tiho is my app for people with multiple sclerosis. I built it for the days when even a form is too much. Five versions, two testers, and what I changed after each.">
 <link rel="icon" type="image/png" href="../../favicon.png">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="julie s">
 <meta property="og:title" content="Tiho: case study">
-<meta property="og:description" content="tiho is my own app for people with multiple sclerosis. I started with one bold guess about the interface, tested it, and was half wrong.">
+<meta property="og:description" content="tiho is my app for people with multiple sclerosis. I built it for the days when even a form is too much. Five versions, two testers, and what I changed after each.">
 <meta property="og:url" content="https://julieworks.com/cases/tiho/">
 <meta property="og:image" content="https://julieworks.com/img/og/tiho.jpg">
 <meta property="og:image:width" content="1200">
@@ -487,6 +487,18 @@ blockquote footer{font-family:var(--font-body);font-size:14px;letter-spacing:0;c
 .pile .card.drag{cursor:grabbing;transform:rotate(0) scale(1.06);box-shadow:0 22px 44px rgba(11,31,75,.30);transition:none}
 .pile .card:focus-visible{outline:3px solid var(--signal);outline-offset:3px}
 
+.flow{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px;align-items:start;margin-top:40px}
+.flow figure{margin:0}
+.flow .ph{border:6px solid var(--ink);border-radius:32px;overflow:hidden;box-shadow:0 14px 30px rgba(11,31,75,.14);background:var(--ink)}
+.flow .ph img{display:block;width:100%;height:auto;border-radius:26px}
+.flow figcaption{font-size:14px;color:var(--muted);margin-top:12px}
+.flow .ft{padding-top:8px}
+.flow dl,.dec dl{display:grid;gap:14px;margin:14px 0 0}
+.flow dt,.dec dt{font-size:14px;font-weight:600;color:var(--signal)}
+.flow dd,.dec dd{margin:3px 0 0;font-size:16px;line-height:1.5;color:var(--muted);max-width:56ch}
+.dec{margin-top:48px}
+.dec+.phones-row{margin-top:20px}
+@media (max-width:640px){.flow{grid-template-columns:1fr;gap:18px;margin-top:36px}.flow figure{max-width:250px}.flow .ft{padding-top:0}}
 .said{display:grid;gap:10px;margin:18px 0 0}
 .said blockquote{margin:0;padding:14px 18px;border-radius:16px 16px 16px 4px;background:var(--tint);max-width:46ch}
 .said blockquote:nth-child(even){margin-left:28px}
@@ -699,12 +711,12 @@ body{padding-bottom:88px}
 
 <main>
   <div class="wrap title">
-    <h1 id="h1">tiho is my own app for people with multiple sclerosis. I started with one bold guess about the interface, tested it, and was half wrong</h1>
+    <h1 id="h1">tiho is my app for people with multiple sclerosis. I built it for the days when even a form is too much</h1>
     <dl class="meta">
       <div><dt>role</dt><dd>everything: research, design, prototype in code</dd></div>
       <div><dt>when</dt><dd>September to December 2026</dd></div>
       <div><dt>product</dt><dd>a companion app, not a medical one</dd></div>
-      <div><dt>status</dt><dd><a class="ulink" href="https://tihoapp.github.io/tiho/" target="_blank" rel="noopener">web prototype</a>, in testing</dd></div>
+      <div><dt>status</dt><dd><a class="ulink" href="https://tihoapp.github.io/tiho/" target="_blank" rel="noopener">web prototype</a>, final version in testing</dd></div>
     </dl>
   </div>
 
@@ -712,7 +724,7 @@ body{padding-bottom:88px}
     <p class="label">why</p>
     <h2 data-reveal>this one is personal</h2>
     <p data-reveal>I have an autoimmune condition myself, and I like being an advocate on this topic. So when I ran an accessibility design sprint about multiple sclerosis, I could not stop at the one flow the sprint asked for. I kept going and designed the whole product.</p>
-    <p data-reveal>This case is one line of thinking, with the places where I changed my mind.</p>
+    <p data-reveal>I started with one bold guess about the interface, tested it, and was half wrong. This case is that line of thinking, with the places where I changed my mind.</p>
   </section>
 
   <section id="thread" class="wrap sec thread-sec">
@@ -763,44 +775,96 @@ body{padding-bottom:88px}
       </article>
 
       <article class="knot" data-reveal>
-        <p class="kn">I changed it</p>
-        <h2>taps first. the line stays, as a second way in</h2>
-        <p>Version 5 opens with a short daily check-in. You choose up to five symptoms that are yours, once. Each day you answer with one tap per symptom. The line is still there for everything that does not fit a button.</p>
-        <div class="phones-row">
-          <figure><div class="ph live" data-frames='[["img/v7_checkin.jpg", [50, 53.7]], ["img/v7_q2.jpg", [50, 45]], ["img/v7_checkin.jpg", null]]'><img loading="lazy" src="img/v7_checkin.jpg" width="600" height="1301" alt="Version 5, daily check-in. The question: how are you today? Five large answers from very hard to good, one selected. Below, the input line says: or say it."></div><figcaption>one question at a time, large answers. or say it your way</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [78.4, 17.3]], ["img/v7_checkin.jpg", [50, 95.5]], ["img/v7_home.jpg", null]]'><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Version 5, the day screen titled with the weekday and date. A card with today’s check-in in one sentence, two medications marked as taken, and the entries of the day below."></div><figcaption>what I logged today is always on screen, pills included</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_coin.jpg", [83, 95.5]], ["img/v7_doctor.jpg", [50, 95.5]], ["img/v7_coin.jpg", null]]'><img loading="lazy" src="img/v7_coin.jpg" width="600" height="1301" alt="The patterns screen. Heat and numbness: on hot days 5 of 5, on other days 0 of 7. A note says there are few days so far and this may be chance."></div><figcaption>what happens together, never why. when there are few days, the app says so</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/v7_doctor.jpg", [50, 95.5]], ["img/v7_coin.jpg", [83, 95.5]], ["img/v7_doctor.jpg", null]]'><img loading="lazy" src="img/v7_doctor.jpg" width="600" height="1301" alt="The screen for the doctor. A large number: 12 of 14 days with a check-in. Below, bars for feeling by days and a highlighted worse-than-usual period."></div><figcaption>this is what the doctor never sees</figcaption></figure>
-        </div>
-        <p>The line keeps its two other ways in: voice and a photo of your plate. This is where AI works, so this is where the app says so. Every place where AI reads something carries the same note: it can be wrong, check it.</p>
-        <div class="phones-row">
-          <figure><div class="ph live" data-frames='[["img/v7_home.jpg", [87.8, 85.3]], ["img/h_voice0.jpg", [81.6, 85.3]], ["img/h_voice1.jpg", [84.2, 85.3]], ["img/h_voice2.jpg", null]]'><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Voice input. The screen above the line says listening, with a timer and a note that AI turns speech into text and can mishear. The line stays, its mic button turns into stop. After stop the sentence appears in the line, and after save the app shows what it understood, marked as read by AI."></div><figcaption>voice. the mic turns into stop, and the words land in the line, so you check them first</figcaption></figure>
-          <figure><div class="ph live" data-frames='[["img/h_photo0b.jpg", [17.9, 29.7]], ["img/h_photo1b.jpg", [50, 85.3]], ["img/h_photo2.jpg", null]]'><img loading="lazy" src="img/h_photo0b.jpg" width="600" height="1301" alt="Food photo. A sheet shows three guesses for the dish: pasta, tomatoes, rice, with a note that this is an AI guess and can be wrong. Rice is removed with a tap, then the entry is saved as pasta, tomatoes, lunch."></div><figcaption>a photo of food. AI guesses the dish and gets part of it wrong. one tap removes the wrong guess</figcaption></figure>
-        </div>
-      </article>
-
-      <article class="knot" data-reveal>
         <p class="kn">the whole road</p>
-        <h2>five versions in ten weeks</h2>
+        <h2>five versions, from September to December</h2>
+        <p>Each version answers what the one before got wrong. The fifth is the final one, and the rest of this case is about it.</p>
         <p class="hint">tap a screen to see it large and watch it being used</p>
         <div class="vers" id="vers">
           <button type="button" class="ver on" data-frames='[["img/v1.jpg", [50, 85]], ["img/v1_1.jpg", [27, 59]], ["img/v1_2.jpg", null]]' data-cap="<b>version 1.</b> late September. wireframes: a big “Log” button and tiles to tap"><img src="img/v1.jpg" width="393" height="852" alt="Version 1: a grey wireframe with a large Log button."><span>1</span></button>
           <button type="button" class="ver" data-frames='[["img/v4.jpg", [22.5, 35.7]], ["img/v4_1.jpg", null]]' data-cap="<b>version 2.</b> one card a day. the input line appears, next to tabs and cards"><img loading="lazy" src="img/v4.jpg" width="390" height="844" alt="Version 2: a question card, a list of entries and an input line above three tabs."><span>2</span></button>
           <button type="button" class="ver" data-frames='[["img/v5_0.jpg", [60, 94.4]], ["img/v5_log.jpg", [60, 94.4]], ["img/v5_answer.jpg", null]]' data-cap="<b>version 3.</b> early November. one screen, no tabs. the line does everything"><img loading="lazy" src="img/v5_log.jpg" width="600" height="1301" alt="Version 3: one screen with one input line."><span>3</span></button>
-          <button type="button" class="ver" data-frames='[["img/v6_0.jpg", [49.5, 94.4]], ["img/v6.jpg", null]]' data-cap="<b>version 4.</b> after the first tester: today’s entries stay on screen"><img loading="lazy" src="img/v6.jpg" width="600" height="1301" alt="Version 2: the entries of the day are listed inside the day card."><span>4</span></button>
-          <button type="button" class="ver" data-frames='[["img/v7_home.jpg", [78.4, 17.3]], ["img/v7_checkin.jpg", [50, 53.7]], ["img/v7_q2.jpg", [50, 95.5]], ["img/v7_coin.jpg", null]]' data-cap="<b>version 5.</b> after the second: a daily check-in by taps, and everything is larger"><img loading="lazy" src="img/v7_home.jpg" width="600" height="1301" alt="Version 5: today’s check-in, medications and three labelled tabs."><span>5</span></button>
+          <button type="button" class="ver" data-frames='[["img/v6_0.jpg", [49.5, 94.4]], ["img/v6.jpg", null]]' data-cap="<b>version 4.</b> after the first tester: today’s entries stay on screen"><img loading="lazy" src="img/v6.jpg" width="600" height="1301" alt="Version 4: the entries of the day are listed inside the day card."><span>4</span></button>
+          <button type="button" class="ver" data-frames='[["img/v10_home0.jpg", [50, 34.1]], ["img/v10_q1.jpg", [50, 36.2]], ["img/v10_q2.jpg", [50, 27.8]], ["img/v10_day.jpg", null]]' data-cap="<b>version 5, the final one.</b> December. after the second tester: a check-in by taps, one question per screen, and a simple screen for hard days"><img loading="lazy" src="img/v10_day.jpg" width="600" height="1300" alt="Version 5, the final one: the day screen with today’s check-in, each symptom with its level, and two medications."><span>5</span></button>
         </div>
         <p class="ver-cap" id="verCap" aria-live="off"><b>version 1.</b> late September. wireframes: a big “Log” button and tiles to tap</p>
       </article>
 
+      <article class="knot" data-reveal>
+        <p class="kn">the final version</p>
+        <h2>taps first</h2>
+        <p>The line is still there. It just isn’t the whole app anymore. Everything below comes from something a tester said or did.</p>
+        <div class="flow">
+          <figure><div class="ph live" data-frames='[["img/v10_ob1.jpg", [50, 81.8]], ["img/v10_ob2.jpg", [50, 93.6]], ["img/v10_ob3.jpg", [50, 93.6]], ["img/v10_home0.jpg", null]]'><img loading="lazy" src="img/v10_ob1.jpg" width="600" height="1300" alt="The first screen of the app. The mascot, the line: check in on how you are, in a minute a day, and two buttons: start and try with sample data. Then two setup steps: what bothers you, with symptoms as large chips, and what do you take, with two medications added."></div></figure>
+          <div class="ft">
+            <h3>setup asks only what the check-in needs</h3>
+            <dl>
+              <div><dt>decision</dt><dd>Two questions before the first entry: which symptoms are yours and which medications you take. The second one can be skipped. There is no account, and entries stay on the device.</dd></div>
+              <div><dt>why</dt><dd>Most people who had tried a tracker dropped it after one or two entries. Every setup screen is one more place to quit before the first one.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="flow">
+          <figure><div class="ph live" data-frames='[["img/v10_q1.jpg", [50, 36.2]], ["img/v10_q1s.jpg", null], ["img/v10_q2.jpg", [50, 27.8]], ["img/v10_done.jpg", null], ["img/v10_day.jpg", null]]'><img loading="lazy" src="img/v10_q1.jpg" width="600" height="1300" alt="The daily check-in, question 1 of 6: how are you today? Five large answers from very hard to good. Below, the input line says: or in your own words. After a tap the next question asks about numbness today, with answers no, mild, noticeable, strong and skip."></div></figure>
+          <div class="ft">
+            <h3>one question per screen</h3>
+            <dl>
+              <div><dt>decision</dt><dd>The day starts with a check-in built from your own list. One question per screen, answers from “no” to “strong”, and a symptom can be skipped. From the second day, one tap on “same as yesterday” repeats the last check-in.</dd></div>
+              <div><dt>why</dt><dd>“My eyes scatter. I feel I should say something. But what?” An empty line asks you to recall. A short list of answers only asks you to recognise.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="flow">
+          <figure><div class="ph live" data-frames='[["img/v10_day.jpg", [79.5, 60]], ["img/v10_day_taken.jpg", null]]'><img loading="lazy" src="img/v10_day.jpg" width="600" height="1300" alt="The day screen. A card says: as usual, with numbness mild, fatigue strong and brain fog no, each with a small three-step bar. Below, vitamin D is marked as taken and Copaxone has a take button."></div></figure>
+          <div class="ft">
+            <h3>the day is always on screen</h3>
+            <dl>
+              <div><dt>decision</dt><dd>The first screen is today: how you feel, each symptom with its level, each medication with the time it was taken. Every save shows a short note with undo.</dd></div>
+              <div><dt>why</dt><dd>“Did I log it or not? There is no way to tell.” Now the answer is on the first screen, and a wrong tap costs one more tap to take back.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="flow">
+          <figure><div class="ph live" data-frames='[["img/v10_hard.jpg", [50, 38.9]], ["img/v10_simple.jpg", [50, 60.1]], ["img/v10_simple_listen.jpg", [50, 64.5]], ["img/v10_simple_saved.jpg", null]]'><img loading="lazy" src="img/v10_hard.jpg" width="600" height="1300" alt="The check-in after the answer very hard. A note says: very hard, day 1, it goes into the doctor summary. Only one more question: what is strongest? The simple screen switch is on. Then the simple screen: the mascot with closed eyes, how are you now, one word is enough, one large round voice button, and answer by tapping at the bottom."></div></figure>
+          <div class="ft">
+            <h3>a simple screen for hard days</h3>
+            <dl>
+              <div><dt>decision</dt><dd>When the answer is “very hard”, the check-in shrinks to two questions and the app switches to a simple screen: one question and one large voice button. One word is enough. “Answer by tapping” and the way back to the regular screen are always there, and the next morning the app asks whether to keep it.</dd></div>
+              <div><dt>why</dt><dd>The worst days matter most to the doctor, and they are the days with the least energy to log anything. And for some people even speaking is hard, so voice is never the only way.</dd></div>
+            </dl>
+          </div>
+        </div>
+        <div class="dec">
+          <h3>it shows what happened, not why</h3>
+          <dl>
+            <div><dt>decision</dt><dd>A pattern is just two numbers next to each other. In the sample data, numbness showed up on 10 of 12 hot days and on 1 of 12 other days. When there aren’t many days yet, the card says it could be a coincidence. The doctor screen sums up the last two weeks, and you can copy it or open it in large type.</dd></div>
+            <div><dt>why</dt><dd>The earlier version tied a tester’s pain to her coffee, and she knew the real reason. A wrong cause costs more trust than no cause. And the doctor sees you months later, on a good day, so the summary has to speak for the bad ones.</dd></div>
+          </dl>
+        </div>
+        <div class="phones-row">
+          <figure><div class="ph live" data-frames='[["img/v10_pat.jpg", [81.9, 94.8]], ["img/v10_doctor.jpg", [50, 94.8]], ["img/v10_pat.jpg", null]]'><img loading="lazy" src="img/v10_pat.jpg" width="600" height="1300" alt="The patterns screen for a month of sample data. Heat and numbness: on hot days 10 of 12, on other days 1 of 12. Period and brain fog: 4 of 7 and 4 of 17, with a note: few days so far, this may be chance."></div></figure>
+          <figure><div class="ph live" data-frames='[["img/v10_doctor.jpg", [72.9, 86.2]], ["img/v10_doc_large.jpg", [11.7, 4.4]], ["img/v10_doctor.jpg", null]]'><img loading="lazy" src="img/v10_doctor.jpg" width="600" height="1300" alt="The screen for the doctor, two weeks of sample data. A highlighted worse-than-usual period with two dates, then counts: better than usual 4 days, as usual 7, worse than usual 2, medications taken, 13 of 14 days with a check-in. Buttons: copy and large."></div></figure>
+        </div>
+        <div class="dec">
+          <h3>AI is marked wherever it reads</h3>
+          <dl>
+            <div><dt>decision</dt><dd>You can also talk to it or take a photo of your plate. What you say shows up in the line as text, so you can fix it before you save. A photo comes back as a few guesses, and you tap off the ones that are wrong. Anything the app read this way is marked “read by AI, please check”.</dd></div>
+            <div><dt>why</dt><dd>Reading speech and photos is where the app can be wrong without the person noticing. So the result is always shown before or right after it is saved, with undo next to it.</dd></div>
+          </dl>
+        </div>
+        <div class="phones-row">
+          <figure><div class="ph live" data-frames='[["img/v10_voice1.jpg", [84, 95.4]], ["img/v10_voice2.jpg", [83.8, 86.2]], ["img/v10_voice3.jpg", null]]'><img loading="lazy" src="img/v10_voice1.jpg" width="600" height="1300" alt="Voice input. The screen above the line says listening, with a timer, sound bars and a note: the text appears in the line, you can fix it there. The line says recording and its mic button has turned into stop. After stop the sentence sits in the line with a save button, and after save a note says: saved, numbness, read by AI, please check, with undo."></div></figure>
+          <figure><div class="ph live" data-frames='[["img/v10_photo1.jpg", [24.4, 66.4]], ["img/v10_photo2.jpg", [50, 83.6]], ["img/v10_photo3.jpg", null]]'><img loading="lazy" src="img/v10_photo1.jpg" width="600" height="1300" alt="Food photo. A sheet shows the photo and three guesses: pasta, tomatoes, herbs, each switched on, with the meal and time and a note: read by AI, please check. Herbs is removed with a tap, then the entry is saved as pasta, tomatoes, lunch."></div></figure>
+        </div>
+      </article>
+
       <article class="knot last" data-reveal>
         <p class="kn">what I think now</p>
-        <h2>half of the guess was right</h2>
+        <h2>the guess survived, in a smaller role</h2>
         <div class="princ two">
-          <div><h3>right: one way in</h3><p>Nobody has to choose between a symptom form, a food form and a notes form. A photo of lunch or one sentence is enough. Both testers kept that</p></div>
-          <div><h3>wrong: “no interface”</h3><p>I wanted to bring the mental load to zero and went too far. An empty line does not remove the work</p></div>
-          <div><h3>right: generated answers</h3><p>“When were my fingers numb last?” gets a small card built from your own entries. Nobody has to remember</p></div>
-          <div><h3>wrong: generated conclusions</h3><p>The app connected two things that had nothing to do with each other. Now it only shows what happened together, and says when that may be chance</p></div>
+          <div><h3>kept: one way in</h3><p>Nobody chooses between a symptom form, a food form and a notes form. One sentence or a photo of lunch is enough. Both testers kept using that</p></div>
+          <div><h3>changed: taps first, the line second</h3><p>I wanted to bring the mental load to zero and went too far. An empty line does not remove the work, it hands it to the person. The check-in is now the default</p></div>
+          <div><h3>kept: the screen follows the day</h3><p>On a very hard day the check-in gets shorter and the app becomes one question and one button. The interface still changes with what you need, now by a rule you can see and switch off</p></div>
+          <div><h3>changed: no conclusions</h3><p>The app once connected two things that had nothing to do with each other. Now it only shows what happened together, and says when it could be a coincidence</p></div>
         </div>
       </article>
     </div>
@@ -811,12 +875,14 @@ body{padding-bottom:88px}
     <h2 data-reveal>built for numb fingers and a foggy head</h2>
     <p data-reveal>With MS, accessibility is two different things. Hands: numbness and tremor. Head: fatigue and brain fog. Each needs its own rules.</p>
     <div class="princ two">
-      <div data-reveal><h3>for the hands</h3><p>Main controls are 56 points and up, answers in the check-in are 64, and nothing is under 44. Body text is 20. Every tap answers three ways: a visible change, a short text and a haptic pulse. Haptics were in the first prototype and stay in every version</p></div>
-      <div data-reveal><h3>for the head</h3><p>One question on screen at a time. Options you recognise instead of words you have to find. Today’s entries always visible, so you never ask yourself “did I log it?”</p></div>
-      <div data-reveal><h3>no pressure</h3><p>No streaks: a streak punishes the sick day. A bad day is saved like any other. You can skip any question</p></div>
+      <div data-reveal><h3>for the hands</h3><p>Main buttons are 56 points, answers in the check-in are 60, small buttons are 48, and nothing is under 44. Every tap answers so that numb fingers can tell it landed: the button squeezes, then shakes and sends a ring out from under the finger. Android phones vibrate too. Haptics were in the first prototype and stay in every version</p></div>
+      <div data-reveal><h3>for the head</h3><p>One question on screen at a time. Options you recognise instead of words you have to find. Today’s entries always visible, so you never ask yourself “did I log it?”. On a very hard day the whole app becomes one question and one button</p></div>
+      <div data-reveal><h3>for the eyes</h3><p>Body text is 17 points, and 22 in large text mode. Light and dark themes. Icon buttons carry a text label for screen readers</p></div>
+      <div data-reveal><h3>no pressure</h3><p>No streaks: a streak punishes the sick day. A bad day is saved like any other. You can skip a symptom or check in later</p></div>
       <div data-reveal><h3>more than one way</h3><p>Speech can be hard with MS. So voice is never the only way in. Everything works by tap, by text and by voice</p></div>
+      <div data-reveal><h3>mistakes are cheap</h3><p>Every save shows a note with undo. Whatever the app read from speech or a photo is marked, so you know what to check</p></div>
     </div>
-    <p class="hint" data-reveal>an automatic WCAG 2.2 AA check finds no violations</p>
+    <p class="hint" data-reveal>an automatic WCAG 2.2 AA check of the main screens finds no violations</p>
   </section>
 
   <section id="freedom" class="wrap sec">
@@ -854,7 +920,7 @@ body{padding-bottom:88px}
     <h2 data-reveal>this is still in progress</h2>
     <p data-reveal>What you see is a web version. It is enough to test the idea, and not enough to live with.</p>
     <ol class="steps">
-      <li data-reveal><h3>another round of tests</h3><p>Nobody has tested the current final version. Five to eight people are next, and I expect to be wrong again somewhere</p></li>
+      <li data-reveal><h3>testing the final version</h3><p>It is in testing now with people who have MS. I will add what they say here, and I expect to be wrong again somewhere</p></li>
       <li data-reveal><h3>a native iPhone app</h3><p>Real haptics, voice and widgets need a native build. The plan is to release it in the App Store</p></li>
       <li data-reveal><h3>Apple Health</h3><p>Steps, sleep, cycle and medications should arrive by themselves, so there is even less to enter by hand</p></li>
       <li data-reveal><h3>a doctor and a lawyer</h3><p>The app gives no advice and no diagnosis. The wording of that line needs people who know where it is</p></li>

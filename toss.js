@@ -13,10 +13,10 @@
   var heads=[];
   function pulled(){if(tossed)return;tossed=true;heads.forEach(function(f){f(false);});}
 
-  // the head: the portrait from the contacts pops up in a bubble that points at a piece; the plate gets .call once (pieces glow).
+  // the hint: a text bubble (no portrait) that points at a piece; the plate gets .call once (pieces glow).
   // pick() gives the piece to point at, or null: then the bubble sits at the top centre of the plate. It hides after 7s
   function makeHead(plate,pick,say){
-    var me=null,ava=document.querySelector('.reach-ava img'),hideT=0;
+    var me=null,hideT=0;
     function place(){var g=pick();if(g===false){me.classList.remove('on');return false;}
       me.querySelector('span').textContent=(g&&g.getAttribute('data-say'))||say||'hey, pull this out';
       var pr=plate.getBoundingClientRect(),mw=me.offsetWidth,mh=me.offsetHeight,x,y,up=false,cx;
@@ -29,13 +29,13 @@
       // the tiho mascot: next to it, in the gap between the card and the input (to the right, or to the left on a narrow plate)
       var side=false,lft=false;if(g&&g.closest('.tg-hole')){var hr=g.closest('.tg-hole').getBoundingClientRect(),sx=hr.right-pr.left+8;if(sx+mw<=pr.width-8)side=true;else{sx=hr.left-pr.left-8-mw;if(sx>=2)side=lft=true;}
         if(side){x=sx;y=hr.top-pr.top+hr.height*.42-mh/2;up=false;}}
-      me.classList.toggle('side',side);me.classList.toggle('l',lft);
+      me.classList.toggle('beside',side);me.classList.toggle('lft',lft);
       me.style.left=x+'px';me.style.top=Math.max(8,y)+'px';me.classList.toggle('up',up);me.classList.toggle('free',!g);
       me.style.setProperty('--tx',Math.max(14,Math.min(mw-14,cx-x))+'px');return true;}
     function head(on){
       if(on&&tossed)return;
       if(on&&!me){me=document.createElement('div');me.className='toss-me';me.setAttribute('aria-hidden','true');
-        me.innerHTML=(ava?'<img alt="" src="'+ava.getAttribute('src')+'">':'')+'<span></span>';plate.appendChild(me);void me.offsetWidth;}
+        me.innerHTML='<span></span>';plate.appendChild(me);void me.offsetWidth;}
       if(!me)return;clearTimeout(hideT);
       if(on&&place()){me.classList.add('on');plate.classList.remove('call');void plate.offsetWidth;plate.classList.add('call');
         hideT=setTimeout(function(){me.classList.remove('on');},7000);}
